@@ -1,4 +1,4 @@
-# Donghyun P. — English Sanctuary
+# Donghyun P. â€” English Sanctuary
 
 Live page: https://log210788.github.io/Donghyun-P/
 
@@ -7,3 +7,4 @@ Lesson transcripts with hover translations (Korean), CEFR level and pronunciatio
 | Lesson | Date | Themes |
 | --- | --- | --- |
 | 01 (trial) | 19 Dec 2026 | Real conversation goals, glasses & golf, karaoke culture, Singapore chicken rice, Nha Trang, getting ready for Melbourne & the Australian Open |
+| 02 | 20 Dec 2026 | Networking at the Australian Open, Aussie slang, Vegemite, work idioms (rule out, settle in, get ahead of...), Christmas crackers |

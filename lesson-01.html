@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Student's Peaceful English Sanctuary | Lesson Transcript & Vocabulary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Student's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 01 • Conversation & Vocabulary
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
+        </div>
+      </div>
+
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
+
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
+
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Audio Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
+          </div>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">Flagged Words</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & translations</p>
+          </div>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">Cleaned Up</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted spelling errors & gentle phrasing tips</p>
+          </div>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Topics & Review</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Places & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Cultural notes, flashcards & gentle quiz</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Gentle Notes</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Cultural Places & Prompts</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Conversation — With Vocabulary Explained Right Where We Said It
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="student" id="opt-student-speaker">Student Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
+            </button>
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
+            </button>
+          </div>
+        </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold">Vocabulary Spotlight</span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">Translation:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
+          </div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
+      </div>
+
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CULTURAL PLACES & PROMPTS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Places, Topics & Visual Prompts from Our Conversation</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 text-xs font-semibold text-stone-700">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 text-xs font-semibold text-sage-800">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 text-xs font-semibold text-white">Next →</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Word to Our Conversation</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Next Lesson, Melbourne Prep &amp; Homework</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-stone-700 leading-relaxed">
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">ðŸ“… Next lessons</p>
+            <p>1. Small talk for Melbourne: greetings, natural reactions, follow-up questions.<br>2. Client dinners &amp; the Australian Open: the Aussie accent and keeping the chat flowing.</p></div>
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">ðŸ‡¦ðŸ‡º Aussie English starter pack</p>
+            <p><b>G'day!</b> = Hello!<br><b>How're you going?</b> = How are you?<br><b>No worries.</b> = No problem / you're welcome.<br><b>this arvo</b> = this afternoon<br><b>I reckonâ€¦</b> = I thinkâ€¦</p></div>
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">ðŸ  Homework (10 min)</p>
+            <p>1. Say your Nha Trang story out loud in 1 minute.<br>2. Write 3 questions you could ask an Australian at dinner.<br>3. Listen to 10 minutes of ABC Australia (abc.net.au/listen) for the accent.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // TODO FOR AI MODEL: POPULATE LESSON_CONFIG AND THE DATA OBJECTS BELOW
+    // =========================================================================
+    const LESSON_CONFIG = {
+ "studentName": "Donghyun",
+ "lessonNumber": "Lesson 01",
+ "lessonDate": "19 December 2026",
+ "lessonSubtitle": "First Lesson (Trial) â€¢ Real Conversation & Your Year",
+ "l1FlagAndLabel": "ðŸ‡°ðŸ‡· í•œêµ­ì–´:",
+ "heroHeadingHtml": "Welcome, Donghyun â€” Your <span class=\"text-autumn-700 italic font-semibold\">Peaceful Sanctuary<\/span> for English",
+ "heroIntroText": "Here is your tidy transcript from our first lesson, with timestamps. Hover over (or tap) a highlighted word to see its meaning, level and pronunciation, plus the word in Korean. The note-taker's hearing mistakes are fixed for you.",
+ "defaultSpotlightKey": "hospitable"
+};
+
+    const VOCAB_DB = {
+ "international": {
+  "word": "international company",
+  "ipa": "/ËŒÉªn.tÉ™ËˆnÃ¦Êƒ.É™n.É™l/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "01:05",
+  "turnId": "turn-10",
+  "cat": "work",
+  "def": "A company that works in many countries.",
+  "quote": "Donghyun (01:05): \"â€¦d to this job 4 years ago, yeah, my this job is, um, one of international companies. But I had been studying English for a long time. So yeah,â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· êµ­ì œì ì¸ íšŒì‚¬ / ì™¸êµ­ê³„ ê¸°ì—…"
+ },
+ "tutor": {
+  "word": "tutor",
+  "ipa": "/ËˆtjuË.tÉ™r/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "01:05",
+  "turnId": "turn-10",
+  "cat": "learning",
+  "def": "A private teacher.",
+  "quote": "Donghyun (01:05): \"â€¦. So yeah, I have started to study English. But I have some tutors in Korea at work and my priority tutor. So I learned from tâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê³¼ì™¸ ì„ ìƒë‹˜ / íŠœí„°"
+ },
+ "react": {
+  "word": "react",
+  "ipa": "/riËˆÃ¦kt/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "01:05",
+  "turnId": "turn-10",
+  "cat": "learning",
+  "def": "To answer or do something because of what someone said.",
+  "quote": "Donghyun (01:05): \"â€¦et real foreign people. Yeah, so, yeah, I don't know how to react, how to, I don't know how to greet and answer. So, yeah, soâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë°˜ì‘í•˜ë‹¤"
+ },
+ "cadence": {
+  "word": "cadence",
+  "ipa": "/ËˆkeÉª.dÉ™ns/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "02:26",
+  "turnId": "turn-11",
+  "cat": "learning",
+  "def": "The rhythm and rise and fall of your voice when you speak.",
+  "quote": "Louie (02:26): \"â€¦Sure, perfect, perfect. And just by hearing your cadence, your rhythm, it normally takes to mimic, to copy a nativeâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë§ì˜ ë¦¬ë“¬ / ì–µì–‘"
+ },
+ "mimic": {
+  "word": "mimic",
+  "ipa": "/ËˆmÉªm.Éªk/",
+  "pos": "verb",
+  "level": "B2",
+  "time": "02:26",
+  "turnId": "turn-11",
+  "cat": "learning",
+  "def": "To copy how someone speaks or moves.",
+  "quote": "Louie (02:26): \"â€¦by hearing your cadence, your rhythm, it normally takes to mimic, to copy a native speaker. You will notice in about six weeâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· í‰ë‚´ ë‚´ë‹¤ / ë”°ë¼ í•˜ë‹¤"
+ },
+ "comprehension": {
+  "word": "comprehension",
+  "ipa": "/ËŒkÉ’m.prÉªËˆhen.ÊƒÉ™n/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "02:48",
+  "turnId": "turn-13",
+  "cat": "learning",
+  "def": "How well you understand what you hear or read.",
+  "quote": "Louie (02:48): \"â€¦nd I will ask questions. Because I think you have very good comprehension. You have very good understanding. I think it's just the flâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì´í•´ë ¥"
+ },
+ "fluidity": {
+  "word": "fluidity / flow",
+  "ipa": "/fluËˆÉªd.É™.ti/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "02:48",
+  "turnId": "turn-13",
+  "cat": "learning",
+  "def": "Speaking smoothly, without stopping. Also: fluency.",
+  "quote": "Louie (02:48): \"â€¦on. You have very good understanding. I think it's just the fluidity. Okay, the flow. Okay. So I will ask. Yes, yes. And so justâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ìœ ì°½í•¨ / ë§ì˜ íë¦„"
+ },
+ "transcript": {
+  "word": "transcript",
+  "ipa": "/ËˆtrÃ¦n.skrÉªpt/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "02:48",
+  "turnId": "turn-13",
+  "cat": "learning",
+  "def": "A written copy of everything that was said.",
+  "quote": "Louie (02:48): \"â€¦get this. Okay, here we go. Okay. You will get this. It's a transcript. Okay. And here we go. It's a transcript of the, of the lesâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë…¹ì·¨ë¡ / ëŒ€í™” ê¸°ë¡"
+ },
+ "translation": {
+  "word": "translation",
+  "ipa": "/trÃ¦nsËˆleÉª.ÊƒÉ™n/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "04:11",
+  "turnId": "turn-15",
+  "cat": "learning",
+  "def": "Words changed from one language into another.",
+  "quote": "Louie (04:11): \"â€¦evel, when it was said, how to say it. Serendipity. And the translation as well. And it will be in the translation for you will beâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë²ˆì—­"
+ },
+ "useful": {
+  "word": "useful",
+  "ipa": "/ËˆjuËs.fÉ™l/",
+  "pos": "adjective",
+  "level": "A2",
+  "time": "04:11",
+  "turnId": "turn-15",
+  "cat": "everyday",
+  "def": "Helping you to do something.",
+  "quote": "Louie (04:11): \"â€¦want to know, because I love this question, what's the most useful thing you bought this year? Under say. What's the most usefâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ìœ ìš©í•œ / ì“¸ëª¨ ìžˆëŠ”"
+ },
+ "glasses": {
+  "word": "glasses",
+  "ipa": "/ËˆÉ¡lÉ‘Ë.sÉªz/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "05:45",
+  "turnId": "turn-18",
+  "cat": "everyday",
+  "def": "You wear them to see better. Always plural: a pair of glasses.",
+  "quote": "Donghyun (05:45): \"â€¦$30. Yeah, I bought glass, glasses. Yeah, I have very good eye, so yeah, I don't need to wearâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì•ˆê²½"
+ },
+ "worth-it": {
+  "word": "worth it",
+  "ipa": "/ËˆwÉœËÎ¸ Éªt/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "06:27",
+  "turnId": "turn-20",
+  "cat": "everyday",
+  "def": "Good enough for the money or time you spent.",
+  "quote": "Donghyun (06:27): \"â€¦not expensive. So, yeah, yeah, I thought, yeah, it was very worth it.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê·¸ë§Œí•œ ê°€ì¹˜ê°€ ìžˆëŠ”"
+ },
+ "sight": {
+  "word": "(good) eyesight",
+  "ipa": "/ËˆaÉª.saÉªt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "06:53",
+  "turnId": "turn-22",
+  "cat": "everyday",
+  "def": "How well you can see. Say: I have very good eyesight.",
+  "quote": "Donghyun (06:53): \"â€¦No, yeah, yeah. That's good. Yeah, sight.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì‹œë ¥"
+ },
+ "hobby": {
+  "word": "hobby",
+  "ipa": "/ËˆhÉ’b.i/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "07:14",
+  "turnId": "turn-24",
+  "cat": "everyday",
+  "def": "Something you enjoy doing in your free time.",
+  "quote": "Donghyun (07:14): \"â€¦Yeah, it's not new, it's not a new hobby, but yeah, I... Usually playing golf yeah so i i um learnedâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì·¨ë¯¸"
+ },
+ "client": {
+  "word": "client",
+  "ipa": "/ËˆklaÉª.É™nt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "07:14",
+  "turnId": "turn-24",
+  "cat": "work",
+  "def": "A person or company that pays for your services.",
+  "quote": "Donghyun (07:14): \"â€¦bby but um yeah from this year i go to um golf club with my client so i have had to um practice um playing golf a lot so yeahâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê³ ê° / ê±°ëž˜ì²˜"
+ },
+ "golf-course": {
+  "word": "golf course",
+  "ipa": "/ËˆÉ¡É’lf ËŒkÉ”Ës/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "07:52",
+  "turnId": "turn-25",
+  "cat": "everyday",
+  "def": "A big outdoor area where you play golf.",
+  "quote": "Louie (07:52): \"â€¦That's a pretty good hobby. In Oxford, where I'm from, the golf courses.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê³¨í”„ìž¥"
+ },
+ "countryside": {
+  "word": "countryside",
+  "ipa": "/ËˆkÊŒn.tri.saÉªd/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "08:22",
+  "turnId": "turn-31",
+  "cat": "travel",
+  "def": "Land with fields and farms, away from cities.",
+  "quote": "Louie (08:22): \"â€¦So you can jump off in the countryside it's really good, really good. Yeah, yeah.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì‹œê³¨ / ì „ì›"
+ },
+ "driving-range": {
+  "word": "golf range (driving range)",
+  "ipa": "/ËˆdraÉª.vÉªÅ‹ ËŒreÉªndÊ’/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "08:32",
+  "turnId": "turn-33",
+  "cat": "everyday",
+  "def": "A place to practise hitting golf balls. Natives usually say 'driving range'.",
+  "quote": "Louie (08:32): \"â€¦very nice golf is a great hobby. And so do you also go to a golf range?â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê³¨í”„ ì—°ìŠµìž¥"
+ },
+ "swing": {
+  "word": "swing",
+  "ipa": "/swÉªÅ‹/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "09:07",
+  "turnId": "turn-37",
+  "cat": "everyday",
+  "def": "The movement when you hit the golf ball.",
+  "quote": "Louie (09:07): \"â€¦Swings. Yeah, that's it. That's it. Swings, even better. Yeah. Weâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ìŠ¤ìœ™"
+ },
+ "karaoke": {
+  "word": "karaoke",
+  "ipa": "/ËŒkÃ¦r.iËˆÉ™ÊŠ.ki/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "09:35",
+  "turnId": "turn-39",
+  "cat": "everyday",
+  "def": "Singing songs with music and words on a screen.",
+  "quote": "Louie (09:35): \"â€¦h, yeah. For me, I, what did I start today? Like this year? Karaoke. Karaoke.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë…¸ëž˜ë°© / ê°€ë¼ì˜¤ì¼€"
+ },
+ "spare-time": {
+  "word": "spare time",
+  "ipa": "/ËŒspeÉ™ ËˆtaÉªm/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "09:56",
+  "turnId": "turn-41",
+  "cat": "everyday",
+  "def": "Free time, when you are not working.",
+  "quote": "Louie (09:56): \"â€¦used it a lot. So that's, that's what I've been doing in my spare time is making the karaoke system better and better. Now it's grâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì—¬ê°€ ì‹œê°„"
+ },
+ "culture": {
+  "word": "karaoke culture",
+  "ipa": "/ËˆkÊŒl.tÊƒÉ™r/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "12:43",
+  "turnId": "turn-51",
+  "cat": "travel",
+  "def": "The habits and traditions of a group of people.",
+  "quote": "Louie (12:43): \"â€¦were arguing. They were arguing because then we don't have karaoke culture. We don't have karaoke culture in England. It's very rare.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë¬¸í™”"
+ },
+ "curious": {
+  "word": "curious",
+  "ipa": "/ËˆkjÊŠÉ™.ri.É™s/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "11:51",
+  "turnId": "turn-48",
+  "cat": "everyday",
+  "def": "Wanting to know more about something.",
+  "quote": "Donghyun (11:51): \"â€¦Am very curious about that um when your friend come to vietnam and after diâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê¶ê¸ˆí•œ / í˜¸ê¸°ì‹¬ ìžˆëŠ”"
+ },
+ "nieces-nephews": {
+  "word": "nieces and nephews",
+  "ipa": "/ËˆniË.sÉªz É™n Ëˆnef.juËz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "16:02",
+  "turnId": "turn-53",
+  "cat": "family",
+  "def": "Your brother's or sister's daughters (nieces) and sons (nephews).",
+  "quote": "Louie (16:02): \"â€¦Next year, my nieces and nephews are coming to Japan. So every year we go to Japan on holidaâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì¡°ì¹´ë“¤"
+ },
+ "transit": {
+  "word": "transit",
+  "ipa": "/ËˆtrÃ¦n.zÉªt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "16:44",
+  "turnId": "turn-55",
+  "cat": "travel",
+  "def": "A stop in a country on the way to another country.",
+  "quote": "Louie (16:44): \"â€¦stop in South Korea. I stop in for about one day. I stop in transit for 24 hours. For.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ê²½ìœ  / í™˜ìŠ¹"
+ },
+ "brother-in-law": {
+  "word": "brother-in-law",
+  "ipa": "/ËˆbrÊŒÃ°.É™r.Éªn.lÉ”Ë/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "16:57",
+  "turnId": "turn-57",
+  "cat": "family",
+  "def": "Your sister's husband, or your husband's/wife's brother.",
+  "quote": "Louie (16:57): \"â€¦just have one day and then go to Japan. And then we have my brother-in-law's My brother-in-law's brother has Japanese in-laws, so we gâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ë§¤í˜• / ì²˜ë‚¨ / ì‹œì•„ì£¼ë²„ë‹ˆ"
+ },
+ "in-laws": {
+  "word": "in-laws",
+  "ipa": "/ËˆÉªn.lÉ”Ëz/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "16:57",
+  "turnId": "turn-57",
+  "cat": "family",
+  "def": "The family of your husband or wife.",
+  "quote": "Louie (16:57): \"â€¦y brother-in-law's My brother-in-law's brother has Japanese in-laws, so we go and see my niece's cousin's family in Japan onceâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì‚¬ëˆ / ì²˜ê°€ / ì‹œëŒ"
+ },
+ "cruise-ship": {
+  "word": "cruise ship",
+  "ipa": "/ËˆkruËz ËŒÊƒÉªp/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "18:06",
+  "turnId": "turn-63",
+  "cat": "travel",
+  "def": "A big ship for holidays at sea.",
+  "quote": "Louie (18:06): \"â€¦lives on a boat in Asia. He's an entertainment manager on a cruise ship. And so he's in Korea a lot, Japan, I don't know where elseâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· í¬ë£¨ì¦ˆì„  / ìœ ëžŒì„ "
+ },
+ "celebrations": {
+  "word": "celebrations",
+  "ipa": "/ËŒsel.É™ËˆbreÉª.ÊƒÉ™nz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "18:06",
+  "turnId": "turn-63",
+  "cat": "everyday",
+  "def": "Special events or parties for a happy occasion.",
+  "quote": "Louie (18:06): \"â€¦And so, it's coming to the end of the year. Do you have any celebrations at the end of the year? Are you celebrating the Christmas tâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì¶•í•˜ í–‰ì‚¬ / ê¸°ë…"
+ },
+ "cinema": {
+  "word": "cinema",
+  "ipa": "/ËˆsÉªn.É™.mÉ™/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "21:18",
+  "turnId": "turn-68",
+  "cat": "everyday",
+  "def": "UK word for movie theater.",
+  "quote": "Louie (21:18): \"â€¦so, and there's lots of movies coming out. Do you go to the cinema? Will you go and see any movies this Christmas?â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì˜í™”ê´€"
+ },
+ "regret": {
+  "word": "regret",
+  "ipa": "/rÉªËˆÉ¡ret/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "22:07",
+  "turnId": "turn-73",
+  "cat": "everyday",
+  "def": "To feel sorry about something you did. Say: I regret goingâ€¦",
+  "quote": "Donghyun (22:07): \"â€¦Very good. Yeah, someone told me, oh, I'm very regret to go to the theater. Yeah, because the story was not goodâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· í›„íšŒí•˜ë‹¤"
+ },
+ "traditional-dish": {
+  "word": "traditional dish",
+  "ipa": "/trÉ™ËˆdÉªÊƒ.É™n.É™l dÉªÊƒ/",
+  "pos": "noun phrase",
+  "level": "B1",
+  "time": "23:16",
+  "turnId": "turn-77",
+  "cat": "travel",
+  "def": "A famous food from a country's history.",
+  "quote": "Donghyun (23:16): \"â€¦e chicken rice yeah it was I think it was kind of Singapore traditional dish yeah it was really delicious.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì „í†µ ìŒì‹"
+ },
+ "business-trip": {
+  "word": "business trip",
+  "ipa": "/ËˆbÉªz.nÉªs ËŒtrÉªp/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "23:16",
+  "turnId": "turn-77",
+  "cat": "work",
+  "def": "Travel for your job.",
+  "quote": "Donghyun (23:16): \"â€¦s in Korea. But when I went to Singapore, last month for my business trip, yeah, I ate chicken rice yeah it was I think it was kind oâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì¶œìž¥"
+ },
+ "stressful": {
+  "word": "stressful",
+  "ipa": "/Ëˆstres.fÉ™l/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "26:20",
+  "turnId": "turn-95",
+  "cat": "work",
+  "def": "Making you feel worried or nervous.",
+  "quote": "Donghyun (26:20): \"â€¦It's very stressful because, yeah, I'm not good at speaking English, so I haveâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ìŠ¤íŠ¸ë ˆìŠ¤ê°€ ë§Žì€"
+ },
+ "unfamiliar": {
+  "word": "unfamiliar (with)",
+  "ipa": "/ËŒÊŒn.fÉ™ËˆmÉªl.i.É™r/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "26:20",
+  "turnId": "turn-95",
+  "cat": "work",
+  "def": "Not known to you; not used to something. Opposite: familiar with.",
+  "quote": "Donghyun (26:20): \"â€¦I have to meet Australian and Singaporeans. Yeah, they very unfamiliar with speaking English, but I'm not. So, oh, it's very stresâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ìµìˆ™í•˜ì§€ ì•Šì€ / ë‚¯ì„ "
+ },
+ "hospitable": {
+  "word": "hospitable",
+  "ipa": "/hÉ’sËˆpÉªt.É™.bÉ™l/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "26:40",
+  "turnId": "turn-96",
+  "cat": "travel",
+  "def": "Friendly and welcoming to guests.",
+  "quote": "Louie (26:40): \"â€¦e best. They're the best. They're very, they're very, kind, hospitable. They, they love to joke. They love that. They're relaxed aâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì†ë‹˜ì„ í™˜ëŒ€í•˜ëŠ” / ì¹œì ˆí•œ"
+ },
+ "recommendation": {
+  "word": "recommendation",
+  "ipa": "/ËŒrek.É™.menËˆdeÉª.ÊƒÉ™n/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "27:06",
+  "turnId": "turn-97",
+  "cat": "travel",
+  "def": "Telling someone something is good to try.",
+  "quote": "Donghyun (27:06): \"â€¦hey don't want to work hard. Yeah, they always told me that recommendation of their restaurants and dishes.â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì¶”ì²œ"
+ },
+ "accent": {
+  "word": "accent",
+  "ipa": "/ËˆÃ¦k.sÉ™nt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "28:19",
+  "turnId": "turn-100",
+  "cat": "travel",
+  "def": "The way people from one place pronounce words.",
+  "quote": "Louie (28:19): \"â€¦They do have quite a difficult accent. But not to worry because you can once you start talking toâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì–µì–‘ / ë§íˆ¬"
+ },
+ "patient": {
+  "word": "patient",
+  "ipa": "/ËˆpeÉª.ÊƒÉ™nt/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "28:19",
+  "turnId": "turn-100",
+  "cat": "travel",
+  "def": "Calm, and happy to wait or explain again.",
+  "quote": "Louie (28:19): \"â€¦nd them. Okay. It's very easy to learn because they're very patient. They're very patient people. Yeah, they realize their acceâ€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì¸ë‚´ì‹¬ ìžˆëŠ”"
+ },
+ "whereabouts": {
+  "word": "whereabouts",
+  "ipa": "/ËŒweÉ™.rÉ™ËˆbaÊŠts/",
+  "pos": "adverb",
+  "level": "B2",
+  "time": "29:07",
+  "turnId": "turn-104",
+  "cat": "travel",
+  "def": "Where, approximately. 'Whereabouts in Australia?'",
+  "quote": "Louie (29:07): \"â€¦Good, good. So in January, nice, nice. And whereabouts will you be going? Where?â€¦\"",
+  "l1": "ðŸ‡°ðŸ‡· ì–´ë””ì¯¤"
+ }
+};
+
+    // Rule 2: defensive helpers
+    function v(key, displayWord) {
+      const item = (typeof VOCAB_DB !== 'undefined' && VOCAB_DB[key]) ? VOCAB_DB[key] : null;
+      const label = displayWord || (item ? item.word : key);
+      return '<span class="vocab-mark" data-vkey="' + key + '" onclick="inspectVocab(\'' + key + '\')">' + label + '</span>';
+    }
+    function fixBadge(corrected, rawMistake) {
+      return '<span class="asr-fix-pill">âœ¨ Fixed: "' + corrected + '" <span class="text-stone-400">(note-taker wrote: "' + rawMistake + '")</span></span>';
+    }
+
+    const TRANSCRIPT_TURNS = [
+ {
+  "id": "turn-1",
+  "chapterId": "chap-0000",
+  "chapterTitle": "Chapter I â€¢ Hello from Korea & Vietnam",
+  "speaker": "Louie",
+  "time": "00:00",
+  "html": "Told me, how are you doing today? Hello. Hi, hi, my name's Lewis, and am I saying your name correct, Donghyun <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Donghyun' as 'Dong Heng'\">âœ¨ Fixed: \"Donghyun\" <span class=\"text-stone-400\">(note-taker wrote: \"Dong Heng\")<\/span><\/span>? Is that correct?"
+ },
+ {
+  "id": "turn-2",
+  "speaker": "Donghyun",
+  "time": "00:14",
+  "html": "Yeah, it's very similar. Yeah, Donghyun <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Donghyun' as 'Dong Heng'\">âœ¨ Fixed: \"Donghyun\" <span class=\"text-stone-400\">(note-taker wrote: \"Dong Heng\")<\/span><\/span> is yeah."
+ },
+ {
+  "id": "turn-3",
+  "speaker": "Louie",
+  "time": "00:19",
+  "html": "Oh, cool, cool. And how are you today?"
+ },
+ {
+  "id": "turn-4",
+  "speaker": "Donghyun",
+  "time": "00:22",
+  "html": "Yeah, it's good. How are you?"
+ },
+ {
+  "id": "turn-5",
+  "speaker": "Louie",
+  "time": "00:24",
+  "html": "Oh, very well, very well. Yes, I'm having a good morning. And may I ask, are you in Korea? Is that correct?"
+ },
+ {
+  "id": "turn-6",
+  "speaker": "Donghyun",
+  "time": "00:34",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-7",
+  "speaker": "Louie",
+  "time": "00:35",
+  "html": "Oh, nice, nice, nice. We're on kind of similar time zones. I'm in Vietnam. Which is."
+ },
+ {
+  "id": "turn-8",
+  "speaker": "Donghyun",
+  "time": "00:42",
+  "html": "Vietnam."
+ },
+ {
+  "id": "turn-9",
+  "speaker": "Louie",
+  "time": "00:43",
+  "html": "Yes, yes, yes, yeah. So it's quite similar. Yes. And thank you very much for taking the time this morning to meet with me. And I would just love to know, in your own words, I did go through your learning needs, but I would love to know why are we here today?"
+ },
+ {
+  "id": "turn-10",
+  "chapterId": "chap-0105",
+  "chapterTitle": "Chapter II â€¢ Why Real Conversation?",
+  "speaker": "Donghyun",
+  "time": "01:05",
+  "html": "Yes, yeah, I have been studying English for 4 years. Because I moved to this job 4 years ago, yeah, my this job is, um, one of <span class=\"vocab-mark\" data-vkey=\"international\" onclick=\"inspectVocab('international')\">international companies<\/span>. But I had been studying English for a long time. So yeah, I have started to study English. But I have some <span class=\"vocab-mark\" data-vkey=\"tutor\" onclick=\"inspectVocab('tutor')\">tutors<\/span> in Korea at work and my priority tutor. So I learned from teacher about grammar and vocabulary. Yeah, and so on. But I realized that I don't have enough experiences to meet real foreign people. Yeah, so, yeah, I don't know how to <span class=\"vocab-mark\" data-vkey=\"react\" onclick=\"inspectVocab('react')\">react<\/span>, how to, I don't know how to greet and answer. So, yeah, so I really wanted to meet you guys. Yeah, I, yeah, I want to learn real conversation and experiences."
+ },
+ {
+  "id": "turn-11",
+  "chapterId": "chap-0226",
+  "chapterTitle": "Chapter III â€¢ How Our Lessons Work",
+  "speaker": "Louie",
+  "time": "02:26",
+  "html": "Sure, perfect, perfect. And just by hearing your <span class=\"vocab-mark\" data-vkey=\"cadence\" onclick=\"inspectVocab('cadence')\">cadence<\/span>, your rhythm, it normally takes to <span class=\"vocab-mark\" data-vkey=\"mimic\" onclick=\"inspectVocab('mimic')\">mimic<\/span>, to copy a native speaker. You will notice in about six weeks, six to eight weeks, you will notice that you're speaking faster."
+ },
+ {
+  "id": "turn-12",
+  "speaker": "Donghyun",
+  "time": "02:47",
+  "html": "Oh, really?"
+ },
+ {
+  "id": "turn-13",
+  "speaker": "Louie",
+  "time": "02:48",
+  "html": "Yes, it's about 6 to 8 weeks <span class=\"asr-fix-pill\" title=\"Note-taker misheard '6 to 8 weeks' as '60 to 8 weeks'\">âœ¨ Fixed: \"6 to 8 weeks\" <span class=\"text-stone-400\">(note-taker wrote: \"60 to 8 weeks\")<\/span><\/span>. And you will start to copy me. Okay, this is what I tend to find. And that's just with talking. Okay, that's just with, that's not with studying. Because we will talk and I will ask questions. Because I think you have very good <span class=\"vocab-mark\" data-vkey=\"comprehension\" onclick=\"inspectVocab('comprehension')\">comprehension<\/span>. You have very good understanding. I think it's just the <span class=\"vocab-mark\" data-vkey=\"fluidity\" onclick=\"inspectVocab('fluidity')\">fluidity<\/span>. Okay, the flow. Okay. So I will ask. Yes, yes. And so just to let you know, so you can see the difference. Okay. I do not record the lessons. Okay. I do not record the lessons. However, I take notes for you. I take notes for you. So I'll quickly show you. So then we can relax and we can just talk, just talk. Okay. So I, here, let me show the screen. So at the end of the day, at the end of every day, you will get this. Okay, here we go. Okay. You will get this. It's a <span class=\"vocab-mark\" data-vkey=\"transcript\" onclick=\"inspectVocab('transcript')\">transcript<\/span>. Okay. And here we go. It's a transcript of the, of the lesson. Okay."
+ },
+ {
+  "id": "turn-14",
+  "speaker": "Donghyun",
+  "time": "04:10",
+  "html": "And."
+ },
+ {
+  "id": "turn-15",
+  "speaker": "Louie",
+  "time": "04:11",
+  "html": "When you put your mouse cursor over the words, it will say, on specific words, right? It will say the level, when it was said, how to say it. Serendipity. And the <span class=\"vocab-mark\" data-vkey=\"translation\" onclick=\"inspectVocab('translation')\">translation<\/span> as well. And it will be in the translation for you will be in Korean instead of this one's in Spanish. This one's in Spanish. So you'll get that at the end of every day. Because now we can talk. Now you don't really have to worry about taking notes. You know they'll always be taken. And also you get one URL, one link. Okay. So it gets updated every session. So you don't have to have loads of files or you don't have to have, you know, oh, where's this document? Where's that document? No, it's just updated automatically. And you have the one link. So notes are always being taken for you. Obviously, you can take your own notes, but just so we can talk. Amazing. Thank you very much. Sorry. My first question to you is, it's been a big year. You know, it's coming to the end of the year. And I want to know, because I love this question, what's the most <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">useful<\/span> thing you bought this year? Under say. What's the most useful thing you bought this year that's under."
+ },
+ {
+  "id": "turn-16",
+  "chapterId": "chap-0540",
+  "chapterTitle": "Chapter IV â€¢ Your Year: Glasses & Golf",
+  "speaker": "Donghyun",
+  "time": "05:40",
+  "html": "Under $30."
+ },
+ {
+  "id": "turn-17",
+  "speaker": "Louie",
+  "time": "05:42",
+  "html": "Yes, yes, yeah."
+ },
+ {
+  "id": "turn-18",
+  "speaker": "Donghyun",
+  "time": "05:45",
+  "html": "$30. Yeah, I bought glass, <span class=\"vocab-mark\" data-vkey=\"glasses\" onclick=\"inspectVocab('glasses')\">glasses<\/span>. Yeah, I have very good eye, so yeah, I don't need to wear glasses, but sometimes my eyes are very, very, I'm tired, so yeah, I bought it. Its design is very, yeah, very good. So, yeah, someone, yeah, told me that wow, yeah, you are very looks like smart."
+ },
+ {
+  "id": "turn-19",
+  "speaker": "Louie",
+  "time": "06:26",
+  "html": "Because."
+ },
+ {
+  "id": "turn-20",
+  "speaker": "Donghyun",
+  "time": "06:27",
+  "html": "Of the <span class=\"vocab-mark\" data-vkey=\"glasses\" onclick=\"inspectVocab('glasses')\">glasses<\/span>. So, yeah, I think that's that's about. Yeah, so it's not not expensive. So, yeah, yeah, I thought, yeah, it was very <span class=\"vocab-mark\" data-vkey=\"worth-it\" onclick=\"inspectVocab('worth-it')\">worth it<\/span>."
+ },
+ {
+  "id": "turn-21",
+  "speaker": "Louie",
+  "time": "06:44",
+  "html": "Oh, very good. Very and earlier you said you have very good eye. Are you a pirate? Arr, you said. No."
+ },
+ {
+  "id": "turn-22",
+  "speaker": "Donghyun",
+  "time": "06:53",
+  "html": "No, yeah, yeah. That's good. Yeah, <span class=\"vocab-mark\" data-vkey=\"sight\" onclick=\"inspectVocab('sight')\">sight<\/span>."
+ },
+ {
+  "id": "turn-23",
+  "speaker": "Louie",
+  "time": "07:00",
+  "html": "Yeah, good <span class=\"vocab-mark\" data-vkey=\"sight\" onclick=\"inspectVocab('sight')\">sight<\/span>, good eyes. Good eyes. Yeah, good eyes. Ah, okay. And so did you do any new hobbies this year? Did you start anything new this year?"
+ },
+ {
+  "id": "turn-24",
+  "speaker": "Donghyun",
+  "time": "07:14",
+  "html": "Yeah, it's not new, it's not a new <span class=\"vocab-mark\" data-vkey=\"hobby\" onclick=\"inspectVocab('hobby')\">hobby<\/span>, but yeah, I... Usually playing golf yeah so i i um learned um playing golf four years ago so it's not new new hobby but um yeah from this year i go to um golf club with my <span class=\"vocab-mark\" data-vkey=\"client\" onclick=\"inspectVocab('client')\">client<\/span> so i have had to um practice um playing golf a lot so yeah it became my hobby."
+ },
+ {
+  "id": "turn-25",
+  "speaker": "Louie",
+  "time": "07:52",
+  "html": "Nice, nice. That's a good <span class=\"vocab-mark\" data-vkey=\"hobby\" onclick=\"inspectVocab('hobby')\">hobby<\/span> to have. That's a pretty good hobby. In Oxford, where I'm from, the <span class=\"vocab-mark\" data-vkey=\"golf-course\" onclick=\"inspectVocab('golf-course')\">golf courses<\/span>."
+ },
+ {
+  "id": "turn-26",
+  "speaker": "Donghyun",
+  "time": "08:04",
+  "html": "Have."
+ },
+ {
+  "id": "turn-27",
+  "speaker": "Louie",
+  "time": "08:05",
+  "html": "Stations, train stations."
+ },
+ {
+  "id": "turn-28",
+  "speaker": "Donghyun",
+  "time": "08:07",
+  "html": "Train stations?"
+ },
+ {
+  "id": "turn-29",
+  "speaker": "Louie",
+  "time": "08:08",
+  "html": "What does it mean? So you know a train station, like you get on a train. And so the train stops in the middle of the <span class=\"vocab-mark\" data-vkey=\"golf-course\" onclick=\"inspectVocab('golf-course')\">golf course<\/span>."
+ },
+ {
+  "id": "turn-30",
+  "speaker": "Donghyun",
+  "time": "08:20",
+  "html": "Oh, very. Yeah."
+ },
+ {
+  "id": "turn-31",
+  "speaker": "Louie",
+  "time": "08:22",
+  "html": "So you can jump off in the <span class=\"vocab-mark\" data-vkey=\"countryside\" onclick=\"inspectVocab('countryside')\">countryside<\/span> it's really good, really good. Yeah, yeah."
+ },
+ {
+  "id": "turn-32",
+  "speaker": "Donghyun",
+  "time": "08:28",
+  "html": "Wow. It might be very big course."
+ },
+ {
+  "id": "turn-33",
+  "speaker": "Louie",
+  "time": "08:32",
+  "html": "Yes, yes, they're quite big, yes. And it's just fields and countrysides. Oh, very nice golf is a great <span class=\"vocab-mark\" data-vkey=\"hobby\" onclick=\"inspectVocab('hobby')\">hobby<\/span>. And so do you also go to a <span class=\"vocab-mark\" data-vkey=\"driving-range\" onclick=\"inspectVocab('driving-range')\">golf range<\/span>?"
+ },
+ {
+  "id": "turn-34",
+  "speaker": "Donghyun",
+  "time": "08:46",
+  "html": "Oh, yes. Sometimes I go to <span class=\"vocab-mark\" data-vkey=\"driving-range\" onclick=\"inspectVocab('driving-range')\">golf range<\/span> because I wanted to see my real ball. Yeah."
+ },
+ {
+  "id": "turn-35",
+  "speaker": "Louie",
+  "time": "08:57",
+  "html": "Yeah. You want to check your not your hits, your strokes, right? Your strokes. Yeah, yeah."
+ },
+ {
+  "id": "turn-36",
+  "speaker": "Donghyun",
+  "time": "09:07",
+  "html": "Strokes."
+ },
+ {
+  "id": "turn-37",
+  "speaker": "Louie",
+  "time": "09:07",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"swing\" onclick=\"inspectVocab('swing')\">Swings<\/span>. Yeah, that's it. That's it. Swings, even better. Yeah. We do not have much golf ranges in England. We do not have many. We have more <span class=\"vocab-mark\" data-vkey=\"golf-course\" onclick=\"inspectVocab('golf-course')\">golf courses<\/span> ranges are rarer unfortunately. Yeah, yeah, we have to go in London. It's hard to, you know, I would love to go on top of a building and just hit golf balls."
+ },
+ {
+  "id": "turn-38",
+  "speaker": "Donghyun",
+  "time": "09:34",
+  "html": "Oh, on the building."
+ },
+ {
+  "id": "turn-39",
+  "chapterId": "chap-0935",
+  "chapterTitle": "Chapter V â€¢ Karaoke Culture",
+  "speaker": "Louie",
+  "time": "09:35",
+  "html": "I would love to. I would love to. Like in Japan, but we do not have it. We do not have it. Yeah. So, yeah, yeah. For me, I, what did I start today? Like this year? <span class=\"vocab-mark\" data-vkey=\"karaoke\" onclick=\"inspectVocab('karaoke')\">Karaoke<\/span>. Karaoke."
+ },
+ {
+  "id": "turn-40",
+  "speaker": "Donghyun",
+  "time": "09:55",
+  "html": "Sing a song."
+ },
+ {
+  "id": "turn-41",
+  "speaker": "Louie",
+  "time": "09:56",
+  "html": "Yes, yes. I got annoyed because there's some people from America and England and they're very bad at organizing <span class=\"vocab-mark\" data-vkey=\"karaoke\" onclick=\"inspectVocab('karaoke')\">karaoke<\/span>. So I, this year I made my own karaoke system. Oh, really? Yeah, yeah, yeah. With crazy stuff and it's been very good and we've used it a lot. So that's, that's what I've been doing in my <span class=\"vocab-mark\" data-vkey=\"spare-time\" onclick=\"inspectVocab('spare-time')\">spare time<\/span> is making the karaoke system better and better. Now it's great. Now I don't need to add anything else. But."
+ },
+ {
+  "id": "turn-42",
+  "speaker": "Donghyun",
+  "time": "10:39",
+  "html": "Easy in your house."
+ },
+ {
+  "id": "turn-43",
+  "speaker": "Louie",
+  "time": "10:42",
+  "html": "Oh, no, it's on my GitHub. You know, it's the program. Yeah, yeah, yeah. So what it is, is it's lets my guests, lets my guests choose the songs from their phone. And it directly downloads it and adds it to my server. And then, um, it scores them, it remembers them. And it has, do you know, TikTok, you know, like, um, uh, fire chat, like when you can send likes. And messages so when someone's singing la la la la la um you can send messages it comes up on the screen and likes and emojis."
+ },
+ {
+  "id": "turn-44",
+  "speaker": "Donghyun",
+  "time": "11:32",
+  "html": "Live."
+ },
+ {
+  "id": "turn-45",
+  "speaker": "Louie",
+  "time": "11:34",
+  "html": "Yeah it's great it's great yeah so it looks like it looks like you're on tiktok live and everyone loves it yeah it's good fun it's just fun."
+ },
+ {
+  "id": "turn-46",
+  "speaker": "Donghyun",
+  "time": "11:43",
+  "html": "Engineer wow."
+ },
+ {
+  "id": "turn-47",
+  "speaker": "Louie",
+  "time": "11:45",
+  "html": "No no no no no no no it was quite easy it was quite easy it was okay i."
+ },
+ {
+  "id": "turn-48",
+  "speaker": "Donghyun",
+  "time": "11:51",
+  "html": "Am very <span class=\"vocab-mark\" data-vkey=\"curious\" onclick=\"inspectVocab('curious')\">curious<\/span> about that um when your friend come to vietnam and after dinner and you guys want to sing yeah i mean you and then you show your system and sing a song is it right."
+ },
+ {
+  "id": "turn-49",
+  "speaker": "Louie",
+  "time": "12:14",
+  "html": "Yes yes um the reason i had to make it is because in vietnam we share You sing, I sing, granddad sings, my girlfriend sings. Everyone sings. But my English friends and my American friends, they keep the mic. No, no, no, no, no. They don't share. They don't share."
+ },
+ {
+  "id": "turn-50",
+  "speaker": "Donghyun",
+  "time": "12:41",
+  "html": "Wow."
+ },
+ {
+  "id": "turn-51",
+  "speaker": "Louie",
+  "time": "12:43",
+  "html": "Yeah, so my friends were arguing. They were arguing because then we don't have <span class=\"vocab-mark\" data-vkey=\"karaoke\" onclick=\"inspectVocab('karaoke')\">karaoke<\/span> culture. We don't have <span class=\"vocab-mark\" data-vkey=\"culture\" onclick=\"inspectVocab('culture')\">karaoke culture<\/span> in England. It's very rare. Very rare. You sing karaoke at 3 o'clock in the morning. Drunk. Yeah, yeah. Completely drunk. In England, it's very rare. Very, very rare. Very rare. Yeah, yeah. But it's good. Interesting. So if you could, if you could do the year again, okay, if you could do one day, actually, one day of this year again, which day would you do again of this year?"
+ },
+ {
+  "id": "turn-52",
+  "chapterId": "chap-1327",
+  "chapterTitle": "Chapter VI â€¢ Family & Travel in Asia",
+  "speaker": "Note",
+  "time": "13:27",
+  "html": "(A personal part of our conversation is not included here.)"
+ },
+ {
+  "id": "turn-53",
+  "speaker": "Louie",
+  "time": "16:02",
+  "html": "Next year, my <span class=\"vocab-mark\" data-vkey=\"nieces-nephews\" onclick=\"inspectVocab('nieces-nephews')\">nieces and nephews<\/span> are coming to Japan. So every year we go to Japan on holiday."
+ },
+ {
+  "id": "turn-54",
+  "speaker": "Donghyun",
+  "time": "16:43",
+  "html": "Really?"
+ },
+ {
+  "id": "turn-55",
+  "speaker": "Louie",
+  "time": "16:44",
+  "html": "Yeah, yeah. Actually, I stop in South Korea. I stop in for about one day. I stop in <span class=\"vocab-mark\" data-vkey=\"transit\" onclick=\"inspectVocab('transit')\">transit<\/span> for 24 hours. For."
+ },
+ {
+  "id": "turn-56",
+  "speaker": "Donghyun",
+  "time": "16:57",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"transit\" onclick=\"inspectVocab('transit')\">Transit<\/span>."
+ },
+ {
+  "id": "turn-57",
+  "speaker": "Louie",
+  "time": "16:57",
+  "html": "Yeah, just have one day and then go to Japan. And then we have my <span class=\"vocab-mark\" data-vkey=\"brother-in-law\" onclick=\"inspectVocab('brother-in-law')\">brother-in-law<\/span>'s My brother-in-law's brother has Japanese <span class=\"vocab-mark\" data-vkey=\"in-laws\" onclick=\"inspectVocab('in-laws')\">in-laws<\/span>, so we go and see my niece's cousin's family in Japan once a year."
+ },
+ {
+  "id": "turn-58",
+  "speaker": "Donghyun",
+  "time": "17:19",
+  "html": "Ah, okay. Yeah, your <span class=\"vocab-mark\" data-vkey=\"brother-in-law\" onclick=\"inspectVocab('brother-in-law')\">brother-in-law<\/span> is not Japanese. No."
+ },
+ {
+  "id": "turn-59",
+  "speaker": "Louie",
+  "time": "17:25",
+  "html": "No, not at all. But his brother has a Japanese wife."
+ },
+ {
+  "id": "turn-60",
+  "speaker": "Donghyun",
+  "time": "17:29",
+  "html": "Ah, okay."
+ },
+ {
+  "id": "turn-61",
+  "speaker": "Louie",
+  "time": "17:30",
+  "html": "Yeah, yeah, yeah. So, oh, I think we might be going to South Korea as well. I don't know, but I think my sister wants to go to South Korea. So, yes, yes, yes. So I just get told what to do because I'm the uncle."
+ },
+ {
+  "id": "turn-62",
+  "speaker": "Donghyun",
+  "time": "17:51",
+  "html": "Good news. That's good. Very interested in your family's living Asia."
+ },
+ {
+  "id": "turn-63",
+  "speaker": "Louie",
+  "time": "18:06",
+  "html": "My sister used to live in Japan. She used to, yes, yes, yes. My brother lives on a boat in Asia. He's an entertainment manager on a <span class=\"vocab-mark\" data-vkey=\"cruise-ship\" onclick=\"inspectVocab('cruise-ship')\">cruise ship<\/span>. And so he's in Korea a lot, Japan, I don't know where else, Singapore. He's constantly moving around. And then I have another brother who lives in Spain. Another brother who lives in Spain. Wow. Yeah, yeah. Crazy guy, crazy guy. And so, it's coming to the end of the year. Do you have any <span class=\"vocab-mark\" data-vkey=\"celebrations\" onclick=\"inspectVocab('celebrations')\">celebrations<\/span> at the end of the year? Are you celebrating the Christmas time, New Year's?"
+ },
+ {
+  "id": "turn-64",
+  "chapterId": "chap-1900",
+  "chapterTitle": "Chapter VII â€¢ A Quiet Christmas & New Films",
+  "speaker": "Donghyun",
+  "time": "19:00",
+  "html": "Oh, yes. We usually celebrate the end of the year and Christmas, but this year we will just take a rest at home."
+ },
+ {
+  "id": "turn-65",
+  "speaker": "Note",
+  "time": "19:22",
+  "html": "(A personal part of our conversation is not included here.)"
+ },
+ {
+  "id": "turn-66",
+  "speaker": "Louie",
+  "time": "20:33",
+  "html": "And okay, very nice, very nice. You can have a relaxed Christmas, nice, relaxed Christmas. Very relaxed. Yes. And will you see your parents over Christmas? Will they come and visit you?"
+ },
+ {
+  "id": "turn-67",
+  "speaker": "Donghyun",
+  "time": "20:49",
+  "html": "Yeah, my parents live in Busan, in Korea, so Busan is very far from Seoul. So, yeah, I think won't come here. So I think we can't meet this year."
+ },
+ {
+  "id": "turn-68",
+  "speaker": "Louie",
+  "time": "21:18",
+  "html": "And so will you, it's the end of the year also, and there's lots of movies coming out. Do you go to the <span class=\"vocab-mark\" data-vkey=\"cinema\" onclick=\"inspectVocab('cinema')\">cinema<\/span>? Will you go and see any movies this Christmas?"
+ },
+ {
+  "id": "turn-69",
+  "speaker": "Donghyun",
+  "time": "21:33",
+  "html": "Oh, yes, I saw very new newly released <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'newly released' as 'Lunch-O'\">âœ¨ Fixed: \"newly released\" <span class=\"text-stone-400\">(note-taker wrote: \"Lunch-O\")<\/span><\/span> movies like Avengers and Dune. Yeah, that's very good movies for us, but I think have to ask my wife. To go to theater."
+ },
+ {
+  "id": "turn-70",
+  "speaker": "Louie",
+  "time": "21:56",
+  "html": "I saw Dune yesterday."
+ },
+ {
+  "id": "turn-71",
+  "speaker": "Donghyun",
+  "time": "21:59",
+  "html": "Oh."
+ },
+ {
+  "id": "turn-72",
+  "speaker": "Louie",
+  "time": "22:00",
+  "html": "Really? Yes. How was that? It was good. I really liked it. It's my favorite one. It's my favorite one."
+ },
+ {
+  "id": "turn-73",
+  "speaker": "Donghyun",
+  "time": "22:07",
+  "html": "Very good. Yeah, someone told me, oh, I'm very <span class=\"vocab-mark\" data-vkey=\"regret\" onclick=\"inspectVocab('regret')\">regret<\/span> to go to the theater. Yeah, because the story was not good for me. Someone told me."
+ },
+ {
+  "id": "turn-74",
+  "speaker": "Louie",
+  "time": "22:24",
+  "html": "Yeah, I think I was surprised. I thought Dune would be bad. I thought it would be terrible. But it was good. It was good. Yeah. But I haven't seen Marvel. I don't think I will."
+ },
+ {
+  "id": "turn-75",
+  "speaker": "Donghyun",
+  "time": "22:39",
+  "html": "Oh, really?"
+ },
+ {
+  "id": "turn-76",
+  "speaker": "Louie",
+  "time": "22:40",
+  "html": "Yeah, I don't think I will. It doesn't look that good, I think. It doesn't look that good. Yeah, yeah. And so this year, because it's the end of the year, I'd love to know what people have done, what people have thought. Did you eat with anyone interesting? Did you have any good dinners this year? Did you have a lovely dinner that you remember from this year? Or business clients at all?"
+ },
+ {
+  "id": "turn-77",
+  "chapterId": "chap-2316",
+  "chapterTitle": "Chapter VIII â€¢ Chicken Rice, Nha Trang & Vietnam",
+  "speaker": "Donghyun",
+  "time": "23:16",
+  "html": "Yeah, I told you that didn't go out for dinner with my wife a lot. So, yeah, I don't remember any specific dishes in Korea. But when I went to Singapore, last month for my <span class=\"vocab-mark\" data-vkey=\"business-trip\" onclick=\"inspectVocab('business-trip')\">business trip<\/span>, yeah, I ate chicken rice yeah it was I think it was kind of Singapore <span class=\"vocab-mark\" data-vkey=\"traditional-dish\" onclick=\"inspectVocab('traditional-dish')\">traditional dish<\/span> yeah it was really delicious."
+ },
+ {
+  "id": "turn-78",
+  "speaker": "Louie",
+  "time": "23:55",
+  "html": "Yeah very nice very nice I don't eat I hadn't been to Singapore in about two years I haven't been I should go I should go again but Japan first Japan is the first one and have you ever been to Vietnam."
+ },
+ {
+  "id": "turn-79",
+  "speaker": "Donghyun",
+  "time": "24:14",
+  "html": "At all Vietnam huh yes I I've been to Nha Trang <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Nha Trang' as 'Natron Natron'\">âœ¨ Fixed: \"Nha Trang\" <span class=\"text-stone-400\">(note-taker wrote: \"Natron Natron\")<\/span><\/span> how to."
+ },
+ {
+  "id": "turn-80",
+  "speaker": "Louie",
+  "time": "24:25",
+  "html": "Say oh yes."
+ },
+ {
+  "id": "turn-81",
+  "speaker": "Donghyun",
+  "time": "24:26",
+  "html": "Nha Trang, yeah, Nha Trang. I met my wife in Nha Trang."
+ },
+ {
+  "id": "turn-82",
+  "speaker": "Louie",
+  "time": "24:32",
+  "html": "No way that's crazy what that's oh wow I."
+ },
+ {
+  "id": "turn-83",
+  "speaker": "Donghyun",
+  "time": "24:40",
+  "html": "I went to Nha Trang with my brother, and my wife went to Nha Trang with her friend, and we met. Yeah, so."
+ },
+ {
+  "id": "turn-84",
+  "speaker": "Louie",
+  "time": "24:52",
+  "html": "We say in Vietnamese, Trá»i Æ¡i, trá»i Æ¡i <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Trá»i Æ¡i, trá»i Æ¡i' as 'Choy oy, Choy oy'\">âœ¨ Fixed: \"Trá»i Æ¡i, trá»i Æ¡i\" <span class=\"text-stone-400\">(note-taker wrote: \"Choy oy, Choy oy\")<\/span><\/span>, which means, oh my, oh my, oh my, whoa, yeah, yeah, yeah. Oh."
+ },
+ {
+  "id": "turn-85",
+  "speaker": "Donghyun",
+  "time": "25:06",
+  "html": "You can speak in Vietnamese well."
+ },
+ {
+  "id": "turn-86",
+  "speaker": "Louie",
+  "time": "25:11",
+  "html": "Studying at university, so that's why I'm in Vietnam. Yeah, yeah, yeah. Interesting. Thank you. Yeah, I've been here two, two years, so I'm coming up to my third year in May. I'll be here three years."
+ },
+ {
+  "id": "turn-87",
+  "speaker": "Donghyun",
+  "time": "25:27",
+  "html": "Really?"
+ },
+ {
+  "id": "turn-88",
+  "speaker": "Louie",
+  "time": "25:28",
+  "html": "Yeah, yeah, yeah. So, yeah, the idea is how can I say study Vietnamese and then continue to do business from Vietnam and England and now a Europe as well. It's America as well. It looks like it's getting better, the trade. It's getting better. Yeah."
+ },
+ {
+  "id": "turn-89",
+  "speaker": "Donghyun",
+  "time": "25:52",
+  "html": "Sounds great. Yeah."
+ },
+ {
+  "id": "turn-90",
+  "speaker": "Louie",
+  "time": "25:54",
+  "html": "Plus the food is very good. I love."
+ },
+ {
+  "id": "turn-91",
+  "speaker": "Donghyun",
+  "time": "25:58",
+  "html": "Vietnam. Yeah, this is like noodles. Yeah."
+ },
+ {
+  "id": "turn-92",
+  "chapterId": "chap-2603",
+  "chapterTitle": "Chapter IX â€¢ Getting Ready for Melbourne",
+  "speaker": "Louie",
+  "time": "26:03",
+  "html": "Oh, wow. So you travel quite a lot. So for business and for pleasure?"
+ },
+ {
+  "id": "turn-93",
+  "speaker": "Donghyun",
+  "time": "26:09",
+  "html": "Yeah, sometimes I went, I go to <span class=\"vocab-mark\" data-vkey=\"business-trip\" onclick=\"inspectVocab('business-trip')\">business trip<\/span>, so next month I will go to Australia."
+ },
+ {
+  "id": "turn-94",
+  "speaker": "Louie",
+  "time": "26:19",
+  "html": "Wow."
+ },
+ {
+  "id": "turn-95",
+  "speaker": "Donghyun",
+  "time": "26:20",
+  "html": "It's very <span class=\"vocab-mark\" data-vkey=\"stressful\" onclick=\"inspectVocab('stressful')\">stressful<\/span> because, yeah, I'm not good at speaking English, so I have to meet Australian and Singaporeans. Yeah, they very <span class=\"vocab-mark\" data-vkey=\"unfamiliar\" onclick=\"inspectVocab('unfamiliar')\">unfamiliar<\/span> with speaking English, but I'm not. So, oh, it's very stressful."
+ },
+ {
+  "id": "turn-96",
+  "speaker": "Louie",
+  "time": "26:40",
+  "html": "Oh, Australia. I can understand why. But Australians are lovely. They're so lovely. Oh, they're the best. They're the best. They're very, they're very, kind, <span class=\"vocab-mark\" data-vkey=\"hospitable\" onclick=\"inspectVocab('hospitable')\">hospitable<\/span>. They, they love to joke. They love that. They're relaxed as well. They're very."
+ },
+ {
+  "id": "turn-97",
+  "speaker": "Donghyun",
+  "time": "27:06",
+  "html": "Relaxed. Yes. Yeah, I know that. Yeah, they are very relaxed people. So, yeah, they don't want to work hard. Yeah, they always told me that <span class=\"vocab-mark\" data-vkey=\"recommendation\" onclick=\"inspectVocab('recommendation')\">recommendation<\/span> of their restaurants and dishes."
+ },
+ {
+  "id": "turn-98",
+  "speaker": "Louie",
+  "time": "27:25",
+  "html": "And a big part of their culture is drinking. So they love to have a beer and they love to read the newspaper, have a beer, chill out, watch the football, watch the rugby, watch the cricket. So they're very similar, obviously, to the English. We use drinking not to get drunk, but to relax and do our work, you know, and relax in the pub. Relax in the pub."
+ },
+ {
+  "id": "turn-99",
+  "speaker": "Donghyun",
+  "time": "28:02",
+  "html": "Wow, that's very helpful. Yeah. Yeah, I haven't met Australian a lot. So, yeah, I don't know. Yeah, how to work, how to think. Yeah, Australian culture."
+ },
+ {
+  "id": "turn-100",
+  "speaker": "Louie",
+  "time": "28:19",
+  "html": "They do have quite a difficult <span class=\"vocab-mark\" data-vkey=\"accent\" onclick=\"inspectVocab('accent')\">accent<\/span>. But not to worry because you can once you start talking to them, it'll be difficult, but then you will understand them. Okay. It's very easy to learn because they're very <span class=\"vocab-mark\" data-vkey=\"patient\" onclick=\"inspectVocab('patient')\">patient<\/span>. They're very patient people. Yeah, they realize their accent is difficult. They realize. Very easy. Very easy. Yes. Oh, when are you going to Australia?"
+ },
+ {
+  "id": "turn-101",
+  "speaker": "Donghyun",
+  "time": "29:01",
+  "html": "The end of Jan."
+ },
+ {
+  "id": "turn-102",
+  "speaker": "Louie",
+  "time": "29:03",
+  "html": "Yeah, yeah, yeah."
+ },
+ {
+  "id": "turn-103",
+  "speaker": "Donghyun",
+  "time": "29:04",
+  "html": "Yeah, last week of January."
+ },
+ {
+  "id": "turn-104",
+  "speaker": "Louie",
+  "time": "29:07",
+  "html": "Good, good. So in January, nice, nice. And <span class=\"vocab-mark\" data-vkey=\"whereabouts\" onclick=\"inspectVocab('whereabouts')\">whereabouts<\/span> will you be going? Where?"
+ },
+ {
+  "id": "turn-105",
+  "speaker": "Donghyun",
+  "time": "29:15",
+  "html": "Melbourne. Because of Australian Open."
+ },
+ {
+  "id": "turn-106",
+  "speaker": "Louie",
+  "time": "29:20",
+  "html": "Yes, yes."
+ },
+ {
+  "id": "turn-107",
+  "speaker": "Donghyun",
+  "time": "29:22",
+  "html": "I wear a company, my <span class=\"vocab-mark\" data-vkey=\"client\" onclick=\"inspectVocab('client')\">client<\/span> CEO. So, yeah, it will be very hard <span class=\"vocab-mark\" data-vkey=\"business-trip\" onclick=\"inspectVocab('business-trip')\">business trip<\/span>."
+ },
+ {
+  "id": "turn-108",
+  "speaker": "Louie",
+  "time": "29:37",
+  "html": "Oh, wow. That's great. That's great. Well, unfortunately, Donghyun, <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Donghyun,' as 'Dom,'\">âœ¨ Fixed: \"Donghyun,\" <span class=\"text-stone-400\">(note-taker wrote: \"Dom,\")<\/span><\/span> I do have to leave, I'm afraid. I have to go to my next session. But I have really enjoyed talking to you today."
+ },
+ {
+  "id": "turn-109",
+  "speaker": "Donghyun",
+  "time": "29:50",
+  "html": "Taking our time."
+ },
+ {
+  "id": "turn-110",
+  "speaker": "Louie",
+  "time": "29:52",
+  "html": "Oh, no, it's your time. Thank you very much. I will send the <span class=\"vocab-mark\" data-vkey=\"transcript\" onclick=\"inspectVocab('transcript')\">transcript<\/span> over to you later, so you'll get your link as well. If you have any questions at all, just let me know, and I hope you and your family have an easy, relaxing Christmas period. But yeah, thank you very much for your time, and I hope to see you soon. I hope to see you soon."
+ },
+ {
+  "id": "turn-111",
+  "speaker": "Donghyun",
+  "time": "30:20",
+  "html": "I hope to see you soon, too. Yeah, thank you."
+ },
+ {
+  "id": "turn-112",
+  "speaker": "Louie",
+  "time": "30:23",
+  "html": "Thank you very much. Have a lovely day. Thank you."
+ },
+ {
+  "id": "turn-113",
+  "speaker": "Donghyun",
+  "time": "30:25",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-114",
+  "speaker": "Louie",
+  "time": "30:26",
+  "html": "Bye-bye. Goodbye."
+ }
+];
+
+    const STUDENT_STRENGTHS = [
+ {
+  "time": "01:05",
+  "phrase": "\"I realized that I don't have enough experience to meet real foreign people.\"",
+  "note": "You explained your goal clearly and honestly. That's exactly what a tutor needs to hear!"
+ },
+ {
+  "time": "08:28",
+  "phrase": "\"It might be a very big course.\"",
+  "note": "Great use of 'might' to guess. Natives do this all the time."
+ },
+ {
+  "time": "11:51",
+  "phrase": "\"I am very curious about thatâ€¦ when your friends come to Vietnam, after dinnerâ€¦\"",
+  "note": "You asked a real follow-up question. This is the #1 skill for small talk."
+ },
+ {
+  "time": "17:19",
+  "phrase": "\"Ah, okay. Your brother-in-law is not Japanese.\"",
+  "note": "You checked that you understood a complicated family story. Very natural!"
+ },
+ {
+  "time": "23:16",
+  "phrase": "\"When I went to Singapore last month for my business trip, I ate chicken rice.\"",
+  "note": "A perfect past-tense story: when + went + ate."
+ },
+ {
+  "time": "27:06",
+  "phrase": "\"They always told me recommendations of their restaurants and dishes.\"",
+  "note": "You shared a real experience with Australians. Great for your trip."
+ }
+];
+
+    const GENTLE_POLISHES = [
+ {
+  "time": "05:45",
+  "topic": "Eyes and eyesight",
+  "said": "I have very good eye.",
+  "natural": "I have very good eyesight.",
+  "why": "'Good eye' sounds like you only have one eye (a pirate! ðŸ´â€â˜ ï¸). Use 'eyesight'."
+ },
+ {
+  "time": "05:45",
+  "topic": "look + adjective",
+  "said": "You are very looks like smart.",
+  "natural": "You look very smart.",
+  "why": "look + adjective (look smart, look tired). 'Look like' + noun (look like a teacher)."
+ },
+ {
+  "time": "01:05",
+  "topic": "Still true now: present perfect",
+  "said": "I had been studying English for a long time.",
+  "natural": "I have been studying English for a long time.",
+  "why": "You are still studying, so use 'have been' (not 'had been')."
+ },
+ {
+  "time": "01:05",
+  "topic": "Experience (uncountable)",
+  "said": "I don't have enough experiences to meet real foreign people.",
+  "natural": "I haven't had much experience talking with people from other countries.",
+  "why": "'Experience' (skill) is uncountable. 'Foreign people' can sound cold; 'people from other countries' is friendlier."
+ },
+ {
+  "time": "26:20",
+  "topic": "familiar vs unfamiliar",
+  "said": "They very unfamiliar with speaking English, but I'm not.",
+  "natural": "They're very used to speaking English, but I'm not.",
+  "why": "'Unfamiliar' means NOT used to. You meant the opposite: they are used to it."
+ },
+ {
+  "time": "21:33",
+  "topic": "New films",
+  "said": "I saw very new Lunch-O movies like Avengers and Dune.",
+  "natural": "I saw some new releases, like Avengers and Dune.",
+  "why": "'New release' = a film that has just come out."
+ },
+ {
+  "time": "22:07",
+  "topic": "regret + -ing",
+  "said": "I'm very regret to go to the theater.",
+  "natural": "I really regret going to the cinema.",
+  "why": "'Regret' is a verb: I regret + -ing. No 'am'."
+ },
+ {
+  "time": "11:51",
+  "topic": "Plural agreement",
+  "said": "When your friend come to Vietnamâ€¦",
+  "natural": "When your friends come to Vietnamâ€¦",
+  "why": "friends (plural) + come; one friend + comes."
+ },
+ {
+  "time": "27:06",
+  "topic": "Diplomatic English for business",
+  "said": "They don't want to work hard.",
+  "natural": "They have a really good work-life balance.",
+  "why": "In Melbourne, say it this way. Australians will laugh and agree!"
+ },
+ {
+  "time": "29:22",
+  "topic": "Accompany",
+  "said": "I wear a company, my client CEO.",
+  "natural": "I'll be accompanying my client's CEO.",
+  "why": "accompany = go with someone. Possessive: my client's CEO."
+ },
+ {
+  "time": "20:49",
+  "topic": "Negative 'think'",
+  "said": "I think won't come here.",
+  "natural": "I don't think they'll come here.",
+  "why": "English puts the 'not' on 'think': I don't think they willâ€¦"
+ },
+ {
+  "time": "08:46",
+  "topic": "Golf range",
+  "said": "I go to golf range because I wanted to see my real ball.",
+  "natural": "I go to the driving range because I want to see where my ball really goes.",
+  "why": "the + place; present tense for habits; 'see where my ball goes'."
+ }
+];
+
+    const ASR_FIXES = [
+ {
+  "time": "00:00",
+  "speaker": "Louie",
+  "wrong": "Dong Heng",
+  "right": "Donghyun",
+  "note": "The note-taker wrote your name as 'Dong Heng'."
+ },
+ {
+  "time": "02:48",
+  "speaker": "Louie",
+  "wrong": "60 to 8 weeks",
+  "right": "6 to 8 weeks",
+  "note": "Louie said six to eight weeks, not sixty!"
+ },
+ {
+  "time": "24:14",
+  "speaker": "Donghyun",
+  "wrong": "Natron Natron",
+  "right": "Nha Trang",
+  "note": "The note-taker heard the Vietnamese beach city Nha Trang as 'Natron'."
+ },
+ {
+  "time": "24:52",
+  "speaker": "Louie",
+  "wrong": "Choy oy, Choy oy",
+  "right": "Trá»i Æ¡i, trá»i Æ¡i",
+  "note": "Vietnamese for 'Oh my goodness!'"
+ },
+ {
+  "time": "21:33",
+  "speaker": "Donghyun",
+  "wrong": "Lunch-O",
+  "right": "newly released",
+  "note": "Probably 'newly released' (new release) movies."
+ },
+ {
+  "time": "29:37",
+  "speaker": "Louie",
+  "wrong": "Dom,",
+  "right": "Donghyun,",
+  "note": "Louie said your name; the note-taker heard 'Dom'."
+ }
+];
+
+    const CULTURAL_PLACES = [
+ {
+  "meta": "07:14 â€“ 09:35",
+  "badge": "Hobby",
+  "title": "1. Golf: from Seoul to Oxford",
+  "desc": "You started golf four years ago and now play with clients. In Oxford, some golf courses are so big they have train stations! In England there are more golf courses than driving ranges.",
+  "quote": "\"From this year I go to golf club with my clientâ€¦ so it became my hobby.\"",
+  "tags": [
+   "golf-course",
+   "driving-range"
+  ]
+ },
+ {
+  "meta": "09:35 â€“ 13:10",
+  "badge": "Culture",
+  "title": "2. Karaoke: Vietnam vs England",
+  "desc": "In Vietnam everyone shares the mic. In England karaoke is rare: usually 3 a.m. and not very sober! Louie built his own karaoke system where guests choose songs from their phones.",
+  "quote": "\"We don't have karaoke culture in England. It's very rare.\"",
+  "tags": [
+   "karaoke",
+   "culture"
+  ]
+ },
+ {
+  "meta": "23:16 â€“ 23:55",
+  "badge": "Food",
+  "title": "3. Singapore: chicken rice",
+  "desc": "On your business trip last month you tried Hainanese chicken rice, Singapore's national dish.",
+  "quote": "\"I think it was kind of Singapore traditional dish. It was really delicious.\"",
+  "tags": [
+   "traditional-dish",
+   "business-trip"
+  ]
+ },
+ {
+  "meta": "24:14 â€“ 25:06",
+  "badge": "Travel Story",
+  "title": "4. Nha Trang, Vietnam",
+  "desc": "The beach city where you met your wife! A great story to tell at a business dinner.",
+  "quote": "\"I went to Nha Trang with my brother, and my wife went with her friend, and we met.\"",
+  "tags": []
+ },
+ {
+  "meta": "26:09 â€“ 29:37",
+  "badge": "Business Trip",
+  "title": "5. Melbourne & the Australian Open",
+  "desc": "Last week of January, with your client's CEO. Australians are relaxed, hospitable and patient, and they love a joke. The accent is hard at first, but you will tune in quickly.",
+  "quote": "\"They're very kind, hospitable. They love to joke.\"",
+  "tags": [
+   "hospitable",
+   "accent",
+   "patient"
+  ]
+ }
+];
+
+    const FLASHCARD_KEYS = ['hospitable','unfamiliar','accent','business-trip','stressful','regret','sight','worth-it','client','driving-range','in-laws','whereabouts'].filter(k => VOCAB_DB[k]);
+    const QUIZ_QUESTIONS = [
+ {
+  "q": "1. My eyes are fine. I have very good ______.",
+  "options": [
+   "eyesight",
+   "eye",
+   "eyes sight"
+  ],
+  "correct": 0,
+  "explain": "eyesight = how well you see."
+ },
+ {
+  "q": "2. With your new glasses you ______ very smart.",
+  "options": [
+   "look",
+   "look like",
+   "are looks"
+  ],
+  "correct": 0,
+  "explain": "look + adjective."
+ },
+ {
+  "q": "3. I ______ English for four years (and I still am).",
+  "options": [
+   "have been studying",
+   "had been studying",
+   "study"
+  ],
+  "correct": 0,
+  "explain": "Still true now â†’ present perfect."
+ },
+ {
+  "q": "4. I really regret ______ that movie.",
+  "options": [
+   "watching",
+   "to watch",
+   "watch"
+  ],
+  "correct": 0,
+  "explain": "regret + -ing."
+ },
+ {
+  "q": "5. Australians are used to speaking English. They're not ______ with it.",
+  "options": [
+   "unfamiliar",
+   "hospitable",
+   "patient"
+  ],
+  "correct": 0,
+  "explain": "unfamiliar = not used to."
+ },
+ {
+  "q": "6. I practise my golf swing at the ______.",
+  "options": [
+   "driving range",
+   "golf train",
+   "cinema"
+  ],
+  "correct": 0,
+  "explain": "driving range = golf practice place."
+ },
+ {
+  "q": "7. I don't think my parents ______ this year.",
+  "options": [
+   "will come",
+   "won't come",
+   "not come"
+  ],
+  "correct": 0,
+  "explain": "The 'not' goes on 'think'."
+ },
+ {
+  "q": "8. Next month I'll be ______ my client's CEO to Melbourne.",
+  "options": [
+   "accompanying",
+   "wearing",
+   "following up"
+  ],
+  "correct": 0,
+  "explain": "accompany = go with."
+ }
+];
+
+    // =========================================================================
+    // CORE APPLICATION ENGINE (DO NOT REMOVE)
+    // =========================================================================
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • Conversation & Vocabulary`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Flagged`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🌸 ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      if (typeof tippy === 'function') initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || item.es || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || item.es || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || item.es || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || item.es || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      document.getElementById('student-strengths-grid').innerHTML = STUDENT_STRENGTHS.map(s => `
+        <div class="p-3 rounded-xl bg-white/90 border border-sage-200">
+          <span class="font-mono text-[11px] text-sage-700">${s.time}</span>
+          <div class="font-bold text-slatewarm-900 mt-0.5">${s.phrase}</div>
+          <p class="text-stone-600 mt-0.5">${s.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('gentle-polishes-grid').innerHTML = GENTLE_POLISHES.map(p => `
+        <div class="sanctuary-subcard rounded-2xl p-5 space-y-2.5 border-l-4 border-l-sage-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-sage-800">${p.topic}</span>
+            <span class="px-2 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600">🕒 ${p.time}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600">
+            <span class="font-semibold text-autumn-800">In the moment:</span> "${p.said}"
+          </div>
+          <div class="p-2.5 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+            <div><span class="font-semibold text-sage-800">Natural Polish:</span> <strong>"${p.natural}"</strong></div>
+            <button onclick="speakWord('${p.natural.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-white text-sage-700">🔊</button>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${p.why}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('asr-fixes-grid').innerHTML = ASR_FIXES.map(f => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2 border-t-2 border-t-autumn-400">
+          <div class="flex items-center justify-between text-[11px] font-mono text-stone-500">
+            <span>${f.speaker}</span><span>🕒 ${f.time}</span>
+          </div>
+          <div class="text-xs line-through text-stone-400">Note-taker wrote: "${f.wrong}"</div>
+          <div class="text-sm font-serif font-bold text-sage-800">Actually said: "${f.right}"</div>
+          <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('cultural-places-grid').innerHTML = CULTURAL_PLACES.map(c => `
+        <div class="sanctuary-subcard rounded-2xl p-6 space-y-3 border-l-4 border-l-autumn-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-autumn-700 font-semibold">${c.meta}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium">${c.badge}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-slatewarm-900">${c.title}</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200 text-xs italic text-stone-700">${c.quote}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || item.es || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      if (!canvas) return;
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      const lbl = document.getElementById('leaves-label');
+      if (lbl) lbl.textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    function safeRender(name, fn) { try { fn(); } catch (err) { console.error('Error rendering ' + name, err); } }
+    window.addEventListener('DOMContentLoaded', () => {
+      safeRender('Header', initHeaderAndHero);
+      safeRender('Transcript', renderTranscript);
+      safeRender('Vocabulary', renderVocabGrid);
+      safeRender('Fixes & Places', renderFixesAndPlaces);
+      safeRender('Flashcards', renderFlashcard);
+      safeRender('Quiz', renderQuiz);
+      safeRender('Spotlight', () => { if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey); });
+      safeRender('Leaves', () => { rebuildLeaves(); animateLeaves(); });
+      safeRender('Icons', () => { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); });
+    });
+  </script>
+</body>
+</html>
