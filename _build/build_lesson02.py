@@ -298,7 +298,7 @@ def build():
     p = out.index('id="tab-panel-practice"')
     end = out.index("</section>", p)
     out = out[:end] + EXTRA_PRACTICE_CARD + "    " + out[end:]
-    (ROOT / "index.html").write_text(out, encoding="utf-8")
+    (ROOT / "lesson-02.html").write_text(out, encoding="utf-8")  # archived when lesson 3 became index.html
 
     assert not [x for x in ("â€", "ðŸ", "Ã¤") if x in out], "mojibake"
     keys = set(re.findall(r'data-vkey=\\?"([\w-]+)', out)) - {"${key}"}

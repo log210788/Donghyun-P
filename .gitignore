@@ -2,3 +2,8 @@ teacher/
 transcripts/
 *.zip
 *.webm
+jeopardy.html
+jeopardy_app.js
+jeopardy_styles.css
+Lesson_*.html
+Lesson_*.md
