@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Student's Peaceful English Sanctuary | Lesson Transcript & Vocabulary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Student's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 01 • Conversation & Vocabulary
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
+        </div>
+      </div>
+
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
+
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
+
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Audio Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
+          </div>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">Flagged Words</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & translations</p>
+          </div>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">Cleaned Up</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted spelling errors & gentle phrasing tips</p>
+          </div>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Topics & Review</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Places & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Cultural notes, flashcards & gentle quiz</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Gentle Notes</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Cultural Places & Prompts</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Conversation — With Vocabulary Explained Right Where We Said It
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="student" id="opt-student-speaker">Student Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
+            </button>
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
+            </button>
+          </div>
+        </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold">Vocabulary Spotlight</span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">Translation:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
+          </div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
+      </div>
+
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CULTURAL PLACES & PROMPTS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Places, Topics & Visual Prompts from Our Conversation</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 text-xs font-semibold text-stone-700">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 text-xs font-semibold text-sage-800">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 text-xs font-semibold text-white">Next →</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Word to Our Conversation</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Your Homework &amp; Key Phrases</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-stone-700 leading-relaxed"><div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🍷 Say it to a client</p><p><b>Shall we get a bottle of Primitivo? It goes well with everything.</b><br><b>I'm really into cava at the moment.</b><br><b>I believe it's corked.</b></p></div><div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🍸 The daiquiri trick</p><p>"Let's get two daiquiris." "Why?" "<b>It's a good way to understand the bartender's palate.</b>"</p></div><div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🏠 Homework (10 min)</p><p>1. Say your three client phrases aloud.<br>2. Write 3 sentences: my <b>vice</b>, my <b>repertoire</b>, my <b>entry wine</b>.<br>3. Look at one real wine menu. What can you see through?</p></div></div><p class="text-sm text-stone-600">📚 Other lessons: <a class="underline text-sage-800" href="index.html">Lesson 05 · 23 Dec (evening)</a> · <a class="underline text-sage-800" href="lesson-03.html">Lesson 03 · 21 Dec</a> · <a class="underline text-sage-800" href="lesson-02.html">Lesson 02 · 20 Dec</a> · <a class="underline text-sage-800" href="lesson-01.html">Lesson 01 · 19 Dec</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // TODO FOR AI MODEL: POPULATE LESSON_CONFIG AND THE DATA OBJECTS BELOW
+    // =========================================================================
+    const LESSON_CONFIG = {
+ "studentName": "Donghyun",
+ "lessonNumber": "Lesson 04",
+ "lessonDate": "23 December 2026 (morning)",
+ "lessonSubtitle": "Wine, Cava, Daiquiris & Hosting Clients",
+ "l1FlagAndLabel": "🇰🇷 한국어:",
+ "heroHeadingHtml": "Welcome back, Donghyun — Your <span class=\"text-autumn-700 italic font-semibold\">Peaceful Sanctuary<\/span> for English",
+ "heroIntroText": "This morning was a masterclass in hosting clients: which wine to choose, why you really taste it, and what a daiquiri tells you about a bartender. 38 new words are highlighted. Hover over (or tap) a word to see its meaning, level and pronunciation, plus the word in Korean.",
+ "defaultSpotlightKey": "corked"
+};
+
+    const VOCAB_DB = {
+ "vice": {
+  "word": "vice",
+  "ipa": "/vaɪs/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "07:33",
+  "turnId": "turn-37",
+  "cat": "everyday",
+  "def": "A bad habit that you enjoy, like whisky or chocolate.",
+  "quote": "Louie (07:33): \"…I hope you don't take this the wrong way. But do you have a vice? Do you have a vice?…\"",
+  "l1": "나쁜 습관 (알지만 즐기는 것)"
+ },
+ "guilty-pleasure": {
+  "word": "guilty pleasure",
+  "ipa": "/ˌɡɪl.ti ˈpleʒ.ər/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "07:54",
+  "turnId": "turn-39",
+  "cat": "everyday",
+  "def": "Something you enjoy but feel a little bad about.",
+  "quote": "Louie (07:54): \"…Mean? So a vice is a guilty pleasure. Guilty pleasure but it's something that is bad for you but…\"",
+  "l1": "길티 플레저 (죄책감이 드는 즐거움)"
+ },
+ "unwind": {
+  "word": "unwind",
+  "ipa": "/ʌnˈwaɪnd/",
+  "pos": "verb",
+  "level": "B2",
+  "time": "05:00",
+  "turnId": "turn-23",
+  "cat": "everyday",
+  "def": "To relax after work or stress.",
+  "quote": "Louie (05:00): \"…what do you do? What do you do to relax? What do you do to unwind?…\"",
+  "l1": "긴장을 풀다"
+ },
+ "major-in": {
+  "word": "major in",
+  "ipa": "/ˈmeɪ.dʒər ɪn/",
+  "pos": "phrasal verb",
+  "level": "B1",
+  "time": "03:52",
+  "turnId": "turn-18",
+  "cat": "work",
+  "def": "To study something as your main subject at university.",
+  "quote": "Donghyun (03:52): \"…Not artist. She majored in design, but not artist. Yeah, she, Have a t-shirt. Cage sin…\"",
+  "l1": "~을 전공하다"
+ },
+ "arts-and-crafts": {
+  "word": "arts and crafts",
+  "ipa": "/ˌɑːts ən ˈkrɑːfts/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "01:31",
+  "turnId": "turn-7",
+  "cat": "everyday",
+  "def": "Making things by hand: painting, drawing, paper models.",
+  "quote": "Louie (01:31): \"…Very nice. She has an academy and she does like arts and crafts, paintings, drawings. Stuff like that. Wow.  Yeah. How mess…\"",
+  "l1": "미술 공예"
+ },
+ "caddy-bag": {
+  "word": "caddy bag",
+  "ipa": "/ˈkæd.i bæɡ/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "06:04",
+  "turnId": "turn-29",
+  "cat": "everyday",
+  "def": "The bag that holds golf clubs. (In English: golf bag.)",
+  "quote": "Louie (06:04): \"…Yeah. And when I went in the area, there's just golf bags, caddy bags everywhere. And the people in the building, they have their…\"",
+  "l1": "골프백"
+ },
+ "hardly-ever": {
+  "word": "hardly ever",
+  "ipa": "/ˈhɑːd.li ˈev.ər/",
+  "pos": "adverb",
+  "level": "B1",
+  "time": "08:44",
+  "turnId": "turn-41",
+  "cat": "everyday",
+  "def": "Almost never. 'I hardly ever drink now.'",
+  "quote": "Louie (08:44): \"…l beer on Last Saturday, I think, with dinner?- In Hanoi, I hardly drink. I hardly ever drink. But in Hue, I drink with my girlfrien…\"",
+  "l1": "거의 ~하지 않다"
+ },
+ "primitivo": {
+  "word": "Primitivo",
+  "ipa": "/ˌprɪm.ɪˈtiː.vəʊ/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "10:50",
+  "turnId": "turn-47",
+  "cat": "food",
+  "def": "A soft, slightly sweet Italian red wine. A safe choice for clients.",
+  "quote": "Louie (10:50): \"…u have to forgive my spelling here. My Italian is terrible. Primitivo. Primitivo. Primitivo is a red wine. And it goes well with…\"",
+  "l1": "프리미티보 (이탈리아 레드 와인)"
+ },
+ "goes-well-with": {
+  "word": "goes well with",
+  "ipa": "/ɡəʊz ˈwel wɪð/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "10:50",
+  "turnId": "turn-47",
+  "cat": "food",
+  "def": "Tastes good together with something.",
+  "quote": "Louie (10:50): \"…ible. Primitivo. Primitivo. Primitivo is a red wine. And it goes well with everything.…\"",
+  "l1": "~와 잘 어울리다"
+ },
+ "chalky": {
+  "word": "chalky",
+  "ipa": "/ˈtʃɔː.ki/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "11:14",
+  "turnId": "turn-49",
+  "cat": "food",
+  "def": "Dry and powdery in the mouth, like chalk.",
+  "quote": "Louie (11:14): \"…s sugar content is a little bit higher than usual. It's not chalky or dry. And it's a very good price. Is non-expensive red wi…\"",
+  "l1": "텁텁한 / 분필 같은 질감의"
+ },
+ "entry-wine": {
+  "word": "entry wine",
+  "ipa": "/ˈen.tri waɪn/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "11:14",
+  "turnId": "turn-49",
+  "cat": "food",
+  "def": "An easy wine for beginners.",
+  "quote": "Louie (11:14): \"…wine, or... They're not used to drinking wine. It's a good entry wine.…\"",
+  "l1": "입문용 와인"
+ },
+ "knowledgeable": {
+  "word": "knowledgeable",
+  "ipa": "/ˈnɒl.ɪ.dʒə.bəl/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "11:14",
+  "turnId": "turn-49",
+  "cat": "work",
+  "def": "Knowing a lot about a subject.",
+  "quote": "Louie (11:14): \"…advise Primitivo, especially if they..... They're not that knowledgeable about wine, or... They're not used to drinking wine. It's a…\"",
+  "l1": "아는 것이 많은"
+ },
+ "well-balanced": {
+  "word": "well balanced",
+  "ipa": "/ˌwel ˈbæl.ənst/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "12:58",
+  "turnId": "turn-51",
+  "cat": "food",
+  "def": "Not too sweet, dry or strong.",
+  "quote": "Louie (12:58): \"…ianti can be too dry, too chalky, but the Primitivo is very well balanced. It's great. So if you're with a client and you're out for…\"",
+  "l1": "균형 잡힌"
+ },
+ "niche": {
+  "word": "niche",
+  "ipa": "/niːʃ/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "15:42",
+  "turnId": "turn-59",
+  "cat": "work",
+  "def": "A small, special area that only some people know.",
+  "quote": "Louie (15:42): \"…Yeah, this is a niche. It is a niche. Yes. Yes. And then they still even the star…\"",
+  "l1": "틈새"
+ },
+ "cava": {
+  "word": "cava",
+  "ipa": "/ˈkɑː.və/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "17:32",
+  "turnId": "turn-63",
+  "cat": "food",
+  "def": "Spanish sparkling wine, made like champagne but much cheaper.",
+  "quote": "Louie (17:32): \"…Yeah. Suggest again is  so basically Spanish champagne Cava.…\"",
+  "l1": "카바 (스페인 스파클링 와인)"
+ },
+ "undervalued": {
+  "word": "undervalued",
+  "ipa": "/ˌʌn.dəˈvæl.juːd/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "17:50",
+  "turnId": "turn-65",
+  "cat": "work",
+  "def": "Worth more than people think. Opposite: overvalued.",
+  "quote": "Louie (17:50): \"…ish wines. They're so unique.\" They are unique and they are undervalued because of champagne. Champagne is overvalued in the spot.…\"",
+  "l1": "저평가된"
+ },
+ "outstanding": {
+  "word": "outstanding",
+  "ipa": "/ˌaʊtˈstæn.dɪŋ/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "19:05",
+  "turnId": "turn-67",
+  "cat": "work",
+  "def": "Extremely good.",
+  "quote": "Louie (19:05): \"…mpagne is appropriate or when someone really does something outstanding in your family. Right? Something absolutely outstanding. Bu…\"",
+  "l1": "뛰어난"
+ },
+ "repertoire": {
+  "word": "repertoire",
+  "ipa": "/ˈrep.ə.twɑːr/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "21:39",
+  "turnId": "turn-71",
+  "cat": "work",
+  "def": "All the things you know how to do or talk about.",
+  "quote": "Louie (21:39): \"…lot of meetings, you go out for dinner a lot. What is your repertoire? What do you do when you take out a client?…\"",
+  "l1": "레퍼토리"
+ },
+ "supplier": {
+  "word": "supplier",
+  "ipa": "/səˈplaɪ.ər/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "24:17",
+  "turnId": "turn-75",
+  "cat": "work",
+  "def": "A company that sells products to a business.",
+  "quote": "Louie (24:17): \"…u had a company, And you know that you let your one of your suppliers determine what you sell. Sounds crazy. But that's what happ…\"",
+  "l1": "공급업체"
+ },
+ "apprehensive": {
+  "word": "apprehensive",
+  "ipa": "/ˌæp.rɪˈhen.sɪv/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "25:36",
+  "turnId": "turn-77",
+  "cat": "everyday",
+  "def": "A little worried about something you have to do.",
+  "quote": "Louie (25:36): \"…Yes. So never be apprehensive when you look at a wine list. Because a wine list is not a…\"",
+  "l1": "걱정되는 / 불안한"
+ },
+ "negotiation-tactics": {
+  "word": "negotiation tactics",
+  "ipa": "/nɪˌɡəʊ.ʃiˈeɪ.ʃən ˈtæk.tɪks/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "25:36",
+  "turnId": "turn-77",
+  "cat": "work",
+  "def": "Clever ways to get a good deal.",
+  "quote": "Louie (25:36): \"…gn of the restaurant's integrity, skill. It's more of their negotiation tactics with the supplier. So that's why I think it's very importan…\"",
+  "l1": "협상 전술"
+ },
+ "by-the-glass": {
+  "word": "by the glass",
+  "ipa": "/baɪ ðə ˈɡlɑːs/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "25:36",
+  "turnId": "turn-77",
+  "cat": "food",
+  "def": "Sold one glass at a time. Opposite: by the bottle.",
+  "quote": "Louie (25:36): \"…hoice of wine So the price is the same. Then you can get it by the glass as well. You don't have to. Every wine I do, you can get by…\"",
+  "l1": "잔으로 (판매)"
+ },
+ "afterthought": {
+  "word": "afterthought",
+  "ipa": "/ˈɑːf.tə.θɔːt/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "25:36",
+  "turnId": "turn-77",
+  "cat": "work",
+  "def": "Something added later without much care.",
+  "quote": "Louie (25:36): \"…rmal wine menu, yes, exactly, yes. A normal wine menu is an afterthought. It's not done by the restaurant. It's done by the supplier…\"",
+  "l1": "나중에 덧붙인 것"
+ },
+ "see-through": {
+  "word": "see through",
+  "ipa": "/siː ˈθruː/",
+  "pos": "phrasal verb",
+  "level": "B2",
+  "time": "28:18",
+  "turnId": "turn-81",
+  "cat": "everyday",
+  "def": "To understand what is really happening.",
+  "quote": "Louie (28:18): \"…Yeah. Yeah, because you look at a menu and you see through it. You see through it and you can offer real choice and guida…\"",
+  "l1": "꿰뚫어 보다"
+ },
+ "price-range": {
+  "word": "price range",
+  "ipa": "/ˈpraɪs reɪndʒ/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "28:36",
+  "turnId": "turn-84",
+  "cat": "work",
+  "def": "From the lowest to the highest price.",
+  "quote": "Donghyun (28:36): \"…But you know, there were a lot of wines and have Different. Price range very expensive one and very cheap one. So I just focus on p…\"",
+  "l1": "가격대"
+ },
+ "oxidized": {
+  "word": "oxidized",
+  "ipa": "/ˈɒk.sɪ.daɪzd/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "31:18",
+  "turnId": "turn-87",
+  "cat": "food",
+  "def": "Damaged by air.",
+  "quote": "Louie (31:18): \"…Make sure it's not oxidized Yeah, so you're not checking if you like, what you were doi…\"",
+  "l1": "산화된"
+ },
+ "corked": {
+  "word": "corked",
+  "ipa": "/kɔːkt/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "31:18",
+  "turnId": "turn-87",
+  "cat": "food",
+  "def": "Wine that has gone bad because of a damaged cork. 'I believe it's corked.'",
+  "quote": "Louie (31:18): \"…n the waiter lets you taste, you're checking that it hasn't corked.…\"",
+  "l1": "코르크 때문에 변질된"
+ },
+ "tainted": {
+  "word": "tainted",
+  "ipa": "/ˈteɪn.tɪd/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "32:38",
+  "turnId": "turn-92",
+  "cat": "food",
+  "def": "Spoiled by something bad.",
+  "quote": "Donghyun (32:38): \"…Okay, I see. That is just like taint And Tainted wine.…\"",
+  "l1": "오염된 / 변질된"
+ },
+ "misconception": {
+  "word": "misconception",
+  "ipa": "/ˌmɪs.kənˈsep.ʃən/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "34:24",
+  "turnId": "turn-101",
+  "cat": "everyday",
+  "def": "A wrong idea that many people believe.",
+  "quote": "Louie (34:24): \"…you know why we do it, right? When now you can imagine the misconception, right? Can you taste the wine, please? If you don't know a…\"",
+  "l1": "오해"
+ },
+ "tampered-with": {
+  "word": "tampered with",
+  "ipa": "/ˈtæm.pəd wɪð/",
+  "pos": "phrasal verb",
+  "level": "C1",
+  "time": "35:03",
+  "turnId": "turn-105",
+  "cat": "everyday",
+  "def": "Touched or changed when it should not be.",
+  "quote": "Louie (35:03): \"…d. Yeah. It means... The bottle has been, the cork has been tampered with. Cool. That's really what you're looking for. And you will…\"",
+  "l1": "함부로 건드린 / 조작된"
+ },
+ "sommelier": {
+  "word": "sommelier",
+  "ipa": "/sɒmˈel.i.eɪ/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "37:48",
+  "turnId": "turn-111",
+  "cat": "food",
+  "def": "The wine expert in a restaurant.",
+  "quote": "Louie (37:48): \"…the... The cocktail bartender's taste. I'd like to know the sommelier's taste. I'd love to know. And so when I go to a cocktail bar…\"",
+  "l1": "소믈리에"
+ },
+ "daiquiri": {
+  "word": "daiquiri",
+  "ipa": "/ˈdæk.ɪ.ri/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "37:48",
+  "turnId": "turn-111",
+  "cat": "food",
+  "def": "A cocktail of rum, lime and sugar, named after a town in Cuba.",
+  "quote": "Louie (37:48): \"…en I go to a cocktail bar, for example, I ask for a classic daiquiri. Okay, so it's just a classic daiquiri. I'll show it to you…\"",
+  "l1": "다이키리"
+ },
+ "palate": {
+  "word": "palate",
+  "ipa": "/ˈpæl.ət/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "40:10",
+  "turnId": "turn-116",
+  "cat": "food",
+  "def": "A person's sense of taste.",
+  "quote": "Louie (40:10): \"…goes, \"Well, it's a good way to understand the bartender's palate.\" How? Yes, because there's nowhere to hide. There's not lo…\"",
+  "l1": "미각 / 입맛"
+ },
+ "nowhere-to-hide": {
+  "word": "nowhere to hide",
+  "ipa": "/ˈnəʊ.weər tə haɪd/",
+  "pos": "phrase",
+  "level": "B2",
+  "time": "40:10",
+  "turnId": "turn-116",
+  "cat": "everyday",
+  "def": "Mistakes are easy to see.",
+  "quote": "Louie (40:10): \"…derstand the bartender's palate.\" How? Yes, because there's nowhere to hide. There's not lots of ingredients. There's not a blender. It…\"",
+  "l1": "숨을 곳이 없다"
+ },
+ "sweet-tooth": {
+  "word": "sweet tooth",
+  "ipa": "/ˌswiːt ˈtuːθ/",
+  "pos": "idiom",
+  "level": "B2",
+  "time": "40:50",
+  "turnId": "turn-118",
+  "cat": "food",
+  "def": "You love sweet things. 'He has a sweet tooth.'",
+  "quote": "Louie (40:50): \"…k So if it's too sweet, you know, yeah, the bartender has a sweet tooth. If the drink is potent, right, potent, like high in alcoho…\"",
+  "l1": "단것을 좋아함"
+ },
+ "potent": {
+  "word": "potent",
+  "ipa": "/ˈpəʊ.tənt/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "40:50",
+  "turnId": "turn-118",
+  "cat": "food",
+  "def": "Very strong.",
+  "quote": "Louie (40:50): \"…now, yeah, the bartender has a sweet tooth. If the drink is potent, right, potent, like high in alcohol, you know that the dri…\"",
+  "l1": "독한 / 강한"
+ },
+ "play-it-safe": {
+  "word": "play it safe",
+  "ipa": "/pleɪ ɪt ˈseɪf/",
+  "pos": "idiom",
+  "level": "B2",
+  "time": "40:50",
+  "turnId": "turn-118",
+  "cat": "everyday",
+  "def": "To avoid risks.",
+  "quote": "Louie (40:50): \"…ght? Maybe the drink is balanced, right? And this bartender plays it safe, which is not a problem. For example, Japanese bartenders a…\"",
+  "l1": "안전하게 하다"
+ },
+ "likewise": {
+  "word": "likewise",
+  "ipa": "/ˈlaɪk.waɪz/",
+  "pos": "adverb",
+  "level": "B2",
+  "time": "47:48",
+  "turnId": "turn-140",
+  "cat": "everyday",
+  "def": "'Me too' or 'the same to you'.",
+  "quote": "Louie (47:48): \"…Likewise. So what's your plans for the rest of the day? It's the 23r…\"",
+  "l1": "저도 마찬가지예요"
+ }
+};
+
+    const TRANSCRIPT_TURNS = [
+ {
+  "id": "turn-1",
+  "chapterId": "chap-1",
+  "chapterTitle": "Chapter I • Cupcakes & Your Wife's Art Academy",
+  "speaker": "Louie",
+  "time": "00:00",
+  "html": "Hello, how are you doing today? Right, so I'm just gonna change My headphones. Okay. Sorry. There we go. Sorry, I thought I had my headphones connected. Sorry about that. And how are you today?"
+ },
+ {
+  "id": "turn-2",
+  "speaker": "Donghyun",
+  "time": "00:22",
+  "html": "Yeah, Biscuit, how are you?"
+ },
+ {
+  "id": "turn-3",
+  "speaker": "Louie",
+  "time": "00:24",
+  "html": "Yeah. All the better for seeing you. All the better for seeing you. And how was your day yesterday? Did you do anything interesting?"
+ },
+ {
+  "id": "turn-4",
+  "speaker": "Donghyun",
+  "time": "00:34",
+  "html": "Yesterday, interesting. I don't think so. It's very common. Because I was on holiday <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"on Harley day\")<\/span><\/span>, so I just supported my wife because, you know, my wife is running her own academy. The academy class was making a cooking. Cooking a cupcake. So. Yeah, so they needed some strawberries and creams and bread so I bought and I brought it."
+ },
+ {
+  "id": "turn-5",
+  "speaker": "Louie",
+  "time": "01:19",
+  "html": "Very nice. And what kind of academy is it? What kind of academy?"
+ },
+ {
+  "id": "turn-6",
+  "speaker": "Donghyun",
+  "time": "01:26",
+  "html": "for art for kids."
+ },
+ {
+  "id": "turn-7",
+  "speaker": "Louie",
+  "time": "01:31",
+  "html": "Very nice. She has an academy and she does like <span class=\"vocab-mark\" data-vkey=\"arts-and-crafts\" onclick=\"inspectVocab('arts-and-crafts')\">arts and crafts<\/span>, paintings, drawings. Stuff like that. Wow.  Yeah. How messy did it get yesterday?"
+ },
+ {
+  "id": "turn-8",
+  "speaker": "Donghyun",
+  "time": "01:49",
+  "html": "Yeah, so they finished it. At 8 o'clock 8 pm yes, because..."
+ },
+ {
+  "id": "turn-9",
+  "speaker": "Louie",
+  "time": "01:59",
+  "html": "And did they actually bake the cupcakes?"
+ },
+ {
+  "id": "turn-10",
+  "speaker": "Donghyun",
+  "time": "02:07",
+  "html": "Hey, I'm Saturday. They have Same classes. So they are making Yeah. Cupcake every day."
+ },
+ {
+  "id": "turn-11",
+  "speaker": "Louie",
+  "time": "02:23",
+  "html": "Okay, so it's So every class is doing the same activity? Is it different classes? Yes. And so it means that you're going to eat lots of cupcakes."
+ },
+ {
+  "id": "turn-12",
+  "speaker": "Donghyun",
+  "time": "02:36",
+  "html": "No, because The kids made their own cupcakes and they brought it home <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"they brought it They're harmed\")<\/span><\/span>. So their parents and they are celebrating their cupcake."
+ },
+ {
+  "id": "turn-13",
+  "speaker": "Louie",
+  "time": "03:16",
+  "html": "And how long has your wife been running her own academy? How long has she been doing that?"
+ },
+ {
+  "id": "turn-14",
+  "speaker": "Donghyun",
+  "time": "03:25",
+  "html": "She has been running for five years."
+ },
+ {
+  "id": "turn-15",
+  "speaker": "Louie",
+  "time": "03:31",
+  "html": "Wow, quite a long time. And so your wife is an artist. Sorry, I can't hear you, sorry."
+ },
+ {
+  "id": "turn-16",
+  "speaker": "Donghyun",
+  "time": "03:43",
+  "html": "Yes, yeah, I can hear you."
+ },
+ {
+  "id": "turn-17",
+  "speaker": "Louie",
+  "time": "03:46",
+  "html": "I'm sorry. And your wife is an artist."
+ },
+ {
+  "id": "turn-18",
+  "speaker": "Donghyun",
+  "time": "03:52",
+  "html": "Not artist. She <span class=\"vocab-mark\" data-vkey=\"major-in\" onclick=\"inspectVocab('major-in')\">majored in<\/span> design, but not artist. Yeah, she, Have a t-shirt. Cage since she was a university student. She, her main job was a teacher Yeah, for art."
+ },
+ {
+  "id": "turn-19",
+  "speaker": "Louie",
+  "time": "04:20",
+  "html": "And so she taught, children since university what age did she teach?"
+ },
+ {
+  "id": "turn-20",
+  "speaker": "Donghyun",
+  "time": "04:28",
+  "html": "Very young kids Two. Elementary school. Yeah. And you're... 13 years old. That is a maximum."
+ },
+ {
+  "id": "turn-21",
+  "chapterId": "chap-2",
+  "chapterTitle": "Chapter II • How Do You Unwind? Netflix & Golf",
+  "speaker": "Louie",
+  "time": "04:46",
+  "html": "Are you artistic?"
+ },
+ {
+  "id": "turn-22",
+  "speaker": "Donghyun",
+  "time": "04:49",
+  "html": "No. Me? No. I studied economics. Yes, we are very different."
+ },
+ {
+  "id": "turn-23",
+  "speaker": "Louie",
+  "time": "05:00",
+  "html": "And so what do you do? What do you do to relax? What do you do to <span class=\"vocab-mark\" data-vkey=\"unwind\" onclick=\"inspectVocab('unwind')\">unwind<\/span>?"
+ },
+ {
+  "id": "turn-24",
+  "speaker": "Donghyun",
+  "time": "05:08",
+  "html": "Relax. I just watch TV show on Netflix and YouTube is my main hobby. Yeah, in my free time. And then I usually practice my Golf. Yeah."
+ },
+ {
+  "id": "turn-25",
+  "speaker": "Louie",
+  "time": "05:32",
+  "html": "You know what's funny? I have a virtual golf range in the apartment building."
+ },
+ {
+  "id": "turn-26",
+  "speaker": "Donghyun",
+  "time": "05:39",
+  "html": "Really? Yeah. That sounds great. That sounds great."
+ },
+ {
+  "id": "turn-27",
+  "speaker": "Louie",
+  "time": "05:44",
+  "html": "Yeah. I think I might book a session next week. I thought it wasn't working. I thought They have it here and they advertise it. But I thought, it's Vietnam. They don't have it running. However, I saw someone using the area."
+ },
+ {
+  "id": "turn-28",
+  "speaker": "Donghyun",
+  "time": "06:02",
+  "html": "Wow. Yeah. Wow. Really?"
+ },
+ {
+  "id": "turn-29",
+  "speaker": "Louie",
+  "time": "06:04",
+  "html": "Yeah. Yeah. And when I went in the area, there's just golf bags, <span class=\"vocab-mark\" data-vkey=\"caddy-bag\" onclick=\"inspectVocab('caddy-bag')\">caddy bags<\/span> everywhere. And the people in the building, they have their equipment Yeah."
+ },
+ {
+  "id": "turn-30",
+  "speaker": "Donghyun",
+  "time": "06:14",
+  "html": "There. Really?"
+ },
+ {
+  "id": "turn-31",
+  "speaker": "Louie",
+  "time": "06:17",
+  "html": "Yeah. Yeah. I was like, that's quite interesting. For sure."
+ },
+ {
+  "id": "turn-32",
+  "speaker": "Donghyun",
+  "time": "06:20",
+  "html": "Are you going to go to, yeah."
+ },
+ {
+  "id": "turn-33",
+  "speaker": "Louie",
+  "time": "06:25",
+  "html": "Next week. We have like a concierge kind of person. See when I can book in. But yeah, I completely forgot to tell you about this. The building is for business people. Yeah."
+ },
+ {
+  "id": "turn-34",
+  "speaker": "Donghyun",
+  "time": "07:00",
+  "html": "Yeah. I think we need Yeah, your building is very new or very great."
+ },
+ {
+  "id": "turn-35",
+  "speaker": "Louie",
+  "time": "07:10",
+  "html": "Yeah, it's okay. It's okay. It's got, you know, it's built for Vietnamese people that commute to work because I commute to study. Yes. In the middle of Vietnam, but I can't... I come here every... I go home maybe every week or every two weeks I will go home."
+ },
+ {
+  "id": "turn-36",
+  "speaker": "Donghyun",
+  "time": "07:31",
+  "html": "Normally."
+ },
+ {
+  "id": "turn-37",
+  "chapterId": "chap-3",
+  "chapterTitle": "Chapter III • Do You Have a Vice?",
+  "speaker": "Louie",
+  "time": "07:33",
+  "html": "In a normal week, normal month. And then come back here. And may I ask, I hope you don't take this the wrong way. But do you have a <span class=\"vocab-mark\" data-vkey=\"vice\" onclick=\"inspectVocab('vice')\">vice<\/span>? Do you have a vice?"
+ },
+ {
+  "id": "turn-38",
+  "speaker": "Donghyun",
+  "time": "07:51",
+  "html": "Nice. What does <span class=\"vocab-mark\" data-vkey=\"vice\" onclick=\"inspectVocab('vice')\">vice<\/span>."
+ },
+ {
+  "id": "turn-39",
+  "speaker": "Louie",
+  "time": "07:54",
+  "html": "Mean? So a <span class=\"vocab-mark\" data-vkey=\"vice\" onclick=\"inspectVocab('vice')\">vice<\/span> is a <span class=\"vocab-mark\" data-vkey=\"guilty-pleasure\" onclick=\"inspectVocab('guilty-pleasure')\">guilty pleasure<\/span>. Guilty pleasure but it's something that is bad for you but you enjoy it so for example my vice is I love whiskey <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"my advice is I love whiskey\")<\/span><\/span>. So what is, I think you said that you like whiskey, but what, do you have advice for."
+ },
+ {
+  "id": "turn-40",
+  "speaker": "Donghyun",
+  "time": "08:18",
+  "html": "Yes. Yeah, very same thing. Yeah, I love drinking. So... I try to Not to drink a lot. Because my wife doesn't like because of me. So yeah, that is my one of my <span class=\"vocab-mark\" data-vkey=\"vice\" onclick=\"inspectVocab('vice')\">vices<\/span>."
+ },
+ {
+  "id": "turn-41",
+  "speaker": "Louie",
+  "time": "08:44",
+  "html": "One of your buying yeah, sorry, your <span class=\"vocab-mark\" data-vkey=\"vice\" onclick=\"inspectVocab('vice')\">vice<\/span>, yeah, one of your vice. But I'm the same. I hardly ever drink now. So I think I had one small beer on Last Saturday, I think, with dinner?- In Hanoi, I <span class=\"vocab-mark\" data-vkey=\"hardly-ever\" onclick=\"inspectVocab('hardly-ever')\">hardly drink<\/span>. I hardly ever drink. But in Hue, I drink with my girlfriend's father."
+ },
+ {
+  "id": "turn-42",
+  "speaker": "Donghyun",
+  "time": "09:15",
+  "html": "Every day. Every day."
+ },
+ {
+  "id": "turn-43",
+  "speaker": "Louie",
+  "time": "09:19",
+  "html": "Three days. Three days. Ooh, but it's okay."
+ },
+ {
+  "id": "turn-44",
+  "speaker": "Donghyun",
+  "time": "09:25",
+  "html": "Yeah. Yeah, but... Yeah, I learned how drink drinking wine recently. So Yeah, I... Yeah, I hadn't. I didn't like wine <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"I, didn't like a WISE\")<\/span><\/span>  Yeah. As I... As I get older, wine is getting great <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Order. Order. As I order. Yeah, one is getting great\")<\/span><\/span>. And other, yeah. Korean soju or other alcohol Because next day is very hard."
+ },
+ {
+  "id": "turn-45",
+  "chapterId": "chap-4",
+  "chapterTitle": "Chapter IV • Primitivo: The Safe Wine for Clients",
+  "speaker": "Louie",
+  "time": "10:09",
+  "html": "Yes. Yes, we're so true. And what wine do you drink? Why?"
+ },
+ {
+  "id": "turn-46",
+  "speaker": "Donghyun",
+  "time": "10:16",
+  "html": "I started very low priced wine. Yeah, because I don't know... Specific flavor so yeah i started very low price wine by convenience store. It's like... Five or six USD, US dollar. Very cheap."
+ },
+ {
+  "id": "turn-47",
+  "speaker": "Louie",
+  "time": "10:50",
+  "html": "I knew one time your and you want to have a wine that you think they would enjoy You have to forgive my spelling here. My Italian is terrible. <span class=\"vocab-mark\" data-vkey=\"primitivo\" onclick=\"inspectVocab('primitivo')\">Primitivo<\/span>. Primitivo. Primitivo is a red wine. And it <span class=\"vocab-mark\" data-vkey=\"goes-well-with\" onclick=\"inspectVocab('goes-well-with')\">goes well with<\/span> everything."
+ },
+ {
+  "id": "turn-48",
+  "speaker": "Donghyun",
+  "time": "11:13",
+  "html": "Really?"
+ },
+ {
+  "id": "turn-49",
+  "speaker": "Louie",
+  "time": "11:14",
+  "html": "Yes, so Why does it <span class=\"vocab-mark\" data-vkey=\"goes-well-with\" onclick=\"inspectVocab('goes-well-with')\">go well with<\/span> everything and why for a client? So. The wine is, its sugar content is a little bit higher than usual. It's not <span class=\"vocab-mark\" data-vkey=\"chalky\" onclick=\"inspectVocab('chalky')\">chalky<\/span> or dry. And it's a very good price. Is non-expensive red wine, but it's still an Italian wine. And it's tasty. It is tasty... It's safe. It's very safe. And so when I used to build restaurants, I would put this in there because everyone likes it. If we had lots of different dishes, tapas, we would on the menu and we would recommend it and everybody likes it. It performs well for the cost. Okay. If you ever have clients, I would definitely advise <span class=\"vocab-mark\" data-vkey=\"primitivo\" onclick=\"inspectVocab('primitivo')\">Primitivo<\/span>, especially if they..... They're not that <span class=\"vocab-mark\" data-vkey=\"knowledgeable\" onclick=\"inspectVocab('knowledgeable')\">knowledgeable<\/span> about wine, or... They're not used to drinking wine. It's a good <span class=\"vocab-mark\" data-vkey=\"entry-wine\" onclick=\"inspectVocab('entry-wine')\">entry wine<\/span>."
+ },
+ {
+  "id": "turn-50",
+  "speaker": "Donghyun",
+  "time": "12:33",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"entry-wine\" onclick=\"inspectVocab('entry-wine')\">Entry wine<\/span>. Entry wine. Yeah. I haven't used Entry wine word. Yeah, entry wine means very Starter, for a starter, Beginners."
+ },
+ {
+  "id": "turn-51",
+  "speaker": "Louie",
+  "time": "12:58",
+  "html": "Something like a Chianti. This is a red wine. A Chianti can be too dry, too <span class=\"vocab-mark\" data-vkey=\"chalky\" onclick=\"inspectVocab('chalky')\">chalky<\/span>, but the <span class=\"vocab-mark\" data-vkey=\"primitivo\" onclick=\"inspectVocab('primitivo')\">Primitivo<\/span> is very <span class=\"vocab-mark\" data-vkey=\"well-balanced\" onclick=\"inspectVocab('well-balanced')\">well balanced<\/span>. It's great. So if you're with a client and you're out for dinner and you want to be safe, and they say they don't drink wine, Primitivo."
+ },
+ {
+  "id": "turn-52",
+  "speaker": "Donghyun",
+  "time": "13:28",
+  "html": "Yeah, I have never heard about that. Yeah, because I'm not familiar with Italian wine. Because I just, yeah, because very cheap. wines are from New Zealand <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Y's are from New Zealand\")<\/span><\/span> or Australia. And to it. Yeah, those were very cheap."
+ },
+ {
+  "id": "turn-53",
+  "speaker": "Louie",
+  "time": "13:58",
+  "html": "You'll find that This is quite cheap for an Italian wine. It's quite cheap. Because Italians prefer a <span class=\"vocab-mark\" data-vkey=\"chalky\" onclick=\"inspectVocab('chalky')\">chalkier<\/span> flavour. But this is a good one just to remember for clients. For those little dinners. Little dinners when a bottle of wine is appropriate. But maybe... You know, wine drinkers are a little bit rarer in Asia, but people want to drink wine, I think. For example, for my birthday last year My girlfriend took me to a winery. So we had... We had... Her family and my friends. It was a surprise party, but it was a winery and we had a private dining on top of the winery."
+ },
+ {
+  "id": "turn-54",
+  "speaker": "Donghyun",
+  "time": "15:01",
+  "html": "Which country?"
+ },
+ {
+  "id": "turn-55",
+  "speaker": "Louie",
+  "time": "15:04",
+  "html": "In Vietnam."
+ },
+ {
+  "id": "turn-56",
+  "speaker": "Donghyun",
+  "time": "15:05",
+  "html": "Vietnam. Are there wineries in Vietnam? Yeah."
+ },
+ {
+  "id": "turn-57",
+  "speaker": "Louie",
+  "time": "15:12",
+  "html": "It's becoming popular, yes. And I'm in Da Nang. I don't live in Da Nang now. I live in Hue. We moved. But I was part of a wine club, two wine clubs. So it's becoming popular even now. In Vietnam. Why? Yes."
+ },
+ {
+  "id": "turn-58",
+  "speaker": "Donghyun",
+  "time": "15:31",
+  "html": "I thought they are... We're not wineries in Vietnam because Vietnam is very hot."
+ },
+ {
+  "id": "turn-59",
+  "speaker": "Louie",
+  "time": "15:42",
+  "html": "Yeah, this is a <span class=\"vocab-mark\" data-vkey=\"niche\" onclick=\"inspectVocab('niche')\">niche<\/span>. It is a niche. Yes. Yes. And then they still even the star did not have the culture of drinking wine. So. Yes, sometimes it's to be a good on a business trip. Yes. It's quite wise to... Show someone how to do something. Not necessarily tell them, but to guide them. <span class=\"vocab-mark\" data-vkey=\"primitivo\" onclick=\"inspectVocab('primitivo')\">Primitivo<\/span> is the <span class=\"vocab-mark\" data-vkey=\"entry-wine\" onclick=\"inspectVocab('entry-wine')\">entry wine<\/span>."
+ },
+ {
+  "id": "turn-60",
+  "speaker": "Donghyun",
+  "time": "16:15",
+  "html": "Yes, so... I will give it a try. Okay. Thanks. Because, yeah, I don't know. What? Wine is very famous I just heard about that. One from France is Yeah. Right. Yeah, not bad. Yeah, always not bad. So yeah, I just chose French wine. But yeah, I sometimes very well known person I met they recommended Sometimes Italian wine. Or new areas I'm lying. And Chile. New Zealand. But I didn't know that. I just drank tea."
+ },
+ {
+  "id": "turn-61",
+  "chapterId": "chap-5",
+  "chapterTitle": "Chapter V • Cava: The Secret Champagne",
+  "speaker": "Louie",
+  "time": "17:15",
+  "html": "Another one, you may come across it, Bye. Do you like sparkling wine?"
+ },
+ {
+  "id": "turn-62",
+  "speaker": "Donghyun",
+  "time": "17:22",
+  "html": "Yeah. I don't hate it, but I don't like it."
+ },
+ {
+  "id": "turn-63",
+  "speaker": "Louie",
+  "time": "17:32",
+  "html": "Yeah. Suggest again is a very low price cava, Spanish cava <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"a very low price car carver Spanish carver\")<\/span><\/span> so basically Spanish champagne <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">Cava<\/span>."
+ },
+ {
+  "id": "turn-64",
+  "speaker": "Donghyun",
+  "time": "17:43",
+  "html": "Spanish from <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">Cava<\/span>. Yeah, I heard about that."
+ },
+ {
+  "id": "turn-65",
+  "speaker": "Louie",
+  "time": "17:50",
+  "html": "Prosecco was the Italian version. And it's sweet and wet. Okay the viscosity is quite wet whereas cava is quite similar to champagne it's and it smells very lovely. And so cava is a great, again, in a meeting, sorry, a dinner with clients. It's nice to... It's good to say to the client, \"Hey, I just really into <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">cavas<\/span> at the moment, Spanish wines. They're so unique.\" They are unique and they are <span class=\"vocab-mark\" data-vkey=\"undervalued\" onclick=\"inspectVocab('undervalued')\">undervalued<\/span> because of champagne. Champagne is overvalued in the spot. Yeah. Yeah. The price reflects that. Whereas cava is like a secret that there is all these great cavas and the price is so low. Really? Yes, it's quite a nice drink after a business meal with a client. Let me check the spelling of Kaka. Spanish."
+ },
+ {
+  "id": "turn-66",
+  "speaker": "Donghyun",
+  "time": "19:03",
+  "html": "That's nice."
+ },
+ {
+  "id": "turn-67",
+  "speaker": "Louie",
+  "time": "19:05",
+  "html": "And so yeah, to keep the cost down and you want to wine and dine someone, <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">cava<\/span> from Spain, Sparkling Wine, is a great one. See it on the menu it means that you get a lot of you get a lot for what you pay for example sometimes you want something bubbly Maybe you're celebrating something, but you don't want to... Champagne is too far. Champagne is way too far. Champagne is for your daughter's birthday when she's 18 or something. That's when champagne is appropriate or when someone really does something <span class=\"vocab-mark\" data-vkey=\"outstanding\" onclick=\"inspectVocab('outstanding')\">outstanding<\/span> in your family. Right? Something absolutely outstanding. But cava is when you're with clients and you're showing your preference for things that you've discovered."
+ },
+ {
+  "id": "turn-68",
+  "speaker": "Donghyun",
+  "time": "20:03",
+  "html": "I understand. Champagne is... Yeah. Everyone already knows that. Yeah, it's celebration. Yes. But <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">cava<\/span> is showing my choice well. Yeah. And I let them know about it."
+ },
+ {
+  "id": "turn-69",
+  "chapterId": "chap-6",
+  "chapterTitle": "Chapter VI • Your Repertoire with Clients",
+  "speaker": "Louie",
+  "time": "20:34",
+  "html": "Yeah, it's quite, I think it's, I don't know about you, I'd love to know how you like to do meetings, but I always, sorry, not meetings. Client events or something I always like to share I think it's always quite interesting to share these little things. You know, do you ever do that? Do you ever like to share?"
+ },
+ {
+  "id": "turn-70",
+  "speaker": "Donghyun",
+  "time": "20:55",
+  "html": "Yeah. That's very helpful for me because, you know, I have a lot of meetings, lunch meetings and dinner meetings. I meet a lot of people every day. It's very helpful. So I really want to know the whisky or wines. So yeah, you taught me a lot of information within our classes."
+ },
+ {
+  "id": "turn-71",
+  "speaker": "Louie",
+  "time": "21:39",
+  "html": "It's okay. Australia is quite on my mind because you're going to Australia. That's probably why I'm bringing it up quite a lot. You just told me that you have a lot of meetings, you go out for dinner a lot. What is your <span class=\"vocab-mark\" data-vkey=\"repertoire\" onclick=\"inspectVocab('repertoire')\">repertoire<\/span>? What do you do when you take out a client?"
+ },
+ {
+  "id": "turn-72",
+  "speaker": "Donghyun",
+  "time": "22:09",
+  "html": "Yes, our main purpose is knowing their needs regarding our business. You know, we can't ask them directly. So yeah, we start very soft topic, like their kids' education or the Korean economy, politics. Very important thing is a very specific topic, like <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">cava<\/span> or wines or golf. Yeah, cars."
+ },
+ {
+  "id": "turn-73",
+  "speaker": "Louie",
+  "time": "23:01",
+  "html": "And so when they ask you, what food are you into? So we all are exploring things, right? We're all exploring movies, art, entertainment. Currently, what are you exploring? In the food domain."
+ },
+ {
+  "id": "turn-74",
+  "speaker": "Donghyun",
+  "time": "23:21",
+  "html": "It's not food, but I'm into wine right now because I don't know that, and one is you know very broad You know, yeah. Wraiths. And white and red or, you know, sparkling, gava and champagne. And All right. Very Food with wine. Very different. Yeah, from the what is what wine is. So Yeah, it's very... Interesting So I, I've learned from Yeah, my boss sits and my co-workers."
+ },
+ {
+  "id": "turn-75",
+  "chapterId": "chap-7",
+  "chapterTitle": "Chapter VII • The Truth About Wine Menus",
+  "speaker": "Louie",
+  "time": "24:17",
+  "html": "And... Speaking of wine then, because it's something that you quite enjoy. You know, when you look at a wine menu, what do you, sorry, I shouldn't, I should say more clearly. A wine menu is a very strange thing because you would think a wine menu is made by an expert. But it's not. It's not. So a wine menu is made by the supplier. Which is very bad. Because imagine if you had a company, And you know that you let your one of your <span class=\"vocab-mark\" data-vkey=\"supplier\" onclick=\"inspectVocab('supplier')\">suppliers<\/span> determine what you sell. Sounds crazy. But that's what happens in restaurants. So a wine menu is really the deal between the restaurant and the supplier. For example of the deal, The restaurant will go, if you put these wines on, We will give you this much free and we will give you retroactive deals. So, for example, at the end of the month or the end of the year, if you sell a thousand bottles of this, we will give you a thousand dollars back."
+ },
+ {
+  "id": "turn-76",
+  "speaker": "Donghyun",
+  "time": "25:34",
+  "html": "Really?"
+ },
+ {
+  "id": "turn-77",
+  "speaker": "Louie",
+  "time": "25:36",
+  "html": "Yes. So never be <span class=\"vocab-mark\" data-vkey=\"apprehensive\" onclick=\"inspectVocab('apprehensive')\">apprehensive<\/span> when you look at a wine list. Because a wine list is not a sign of the restaurant's integrity, skill. It's more of their <span class=\"vocab-mark\" data-vkey=\"negotiation-tactics\" onclick=\"inspectVocab('negotiation-tactics')\">negotiation tactics<\/span> with the <span class=\"vocab-mark\" data-vkey=\"supplier\" onclick=\"inspectVocab('supplier')\">supplier<\/span>. So that's why I think it's very important for people like yourself, when you're entertaining, to have a strong opinion of what you like. Because the restaurant is not actually showcasing what they believe a wine list should be. Okay. I'll give you an example. I'll give you an example. So when you look at a wine list, it's got lots and lots of wines. Yeah. Right. It's because obviously it's beneficial to the supplier to have to advertise, to have as many of the products on the, on that page, because then he can sell more obviously. Right. That's what a wine menu is. However, when I build my cocktail bars and restaurants, the ones that I used to 100% own, I did the opposite. I only put three reds. Three whites. Re-sparkling and they all cost the same price. Yeah, because I put the thought into the menu and I do not want my customers, my guests to be, how can I say, punished for choosing a wine. Okay. You want this wine because you think it's better because it's got a higher price tag whereas I've carefully selected each wine for a purpose and For what they do. Onto the menu and you and I believe people should be punished for their choice of wine So the price is the same. Then you can get it <span class=\"vocab-mark\" data-vkey=\"by-the-glass\" onclick=\"inspectVocab('by-the-glass')\">by the glass<\/span> as well. You don't have to. Every wine I do, you can get by the glass so you can swap and change. Obviously, you can still get it by the bottle. And I think that's how a wine menu actually should be. That's when the owner cares about the wine to food pairing. Whereas A normal wine menu, yes, exactly, yes. A normal wine menu is an <span class=\"vocab-mark\" data-vkey=\"afterthought\" onclick=\"inspectVocab('afterthought')\">afterthought<\/span>. It's not done by the restaurant. It's done by the supplier. And they're not chefs."
+ },
+ {
+  "id": "turn-78",
+  "speaker": "Donghyun",
+  "time": "28:04",
+  "html": "Wow."
+ },
+ {
+  "id": "turn-79",
+  "speaker": "Louie",
+  "time": "28:05",
+  "html": "That's why I think that it's great that you're into wine and it's great to have an opinion about what you like. And it means so much more."
+ },
+ {
+  "id": "turn-80",
+  "speaker": "Donghyun",
+  "time": "28:17",
+  "html": "Right."
+ },
+ {
+  "id": "turn-81",
+  "speaker": "Louie",
+  "time": "28:18",
+  "html": "Yeah. Yeah, because you look at a menu and you <span class=\"vocab-mark\" data-vkey=\"see-through\" onclick=\"inspectVocab('see-through')\">see through it<\/span>. You see through it and you can offer real choice and guidance to the people you're with."
+ },
+ {
+  "id": "turn-82",
+  "speaker": "Donghyun",
+  "time": "28:32",
+  "html": "Bye."
+ },
+ {
+  "id": "turn-83",
+  "speaker": "Louie",
+  "time": "28:34",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-84",
+  "speaker": "Donghyun",
+  "time": "28:36",
+  "html": "Yeah, that's very great information. Yeah. I'm trying now because When I went to very big restaurant They showed me their wine list But you know, there were a lot of wines and have Different. <span class=\"vocab-mark\" data-vkey=\"price-range\" onclick=\"inspectVocab('price-range')\">Price range<\/span> very expensive one and very cheap one. So I just focus on price. So yeah, I didn't know what wine is great for me or I like it. So I just chose it. I recently found a very nice wine bar, very small wine bar. Because I have in our meeting with your client, they who like wines, So at a time Chef. Came over And He asked me What do you like? What kind of wines do you like? So I don't like, I don't know. And then he brought three bottles of wine And then it is blah This one is blah. This one and choose it. So I can choose, I could choose it because Yeah, I don't know. How to say without anything but he recommended some flavors So, I like this flavor. Yeah, so I could choose it. So there is very good experience for me. And then Yeah, I... I could yeah, recommend \"."
+ },
+ {
+  "id": "turn-85",
+  "chapterId": "chap-8",
+  "chapterTitle": "Chapter VIII • Why You Taste the Wine: Corked!",
+  "speaker": "Louie",
+  "time": "30:50",
+  "html": "Do you know why you taste the wine? Bye. Not in that case. So when the chef came over and let you taste different wines, that's different. But do you know why you taste the wine when you order a bottle? So any restaurant you're at, the waiter, the waitress, they pour a little bit of wine and you taste it. Do you know why?"
+ },
+ {
+  "id": "turn-86",
+  "speaker": "Donghyun",
+  "time": "31:15",
+  "html": "Do you know what? I don't know."
+ },
+ {
+  "id": "turn-87",
+  "speaker": "Louie",
+  "time": "31:18",
+  "html": "Make sure it's not <span class=\"vocab-mark\" data-vkey=\"oxidized\" onclick=\"inspectVocab('oxidized')\">oxidized<\/span> Yeah, so you're not checking if you like, what you were doing with the chef that you are checking if you like the wine, he's saying what do you like, but normally in a restaurant, you're not actually, when the waiter lets you taste, you're checking that it hasn't <span class=\"vocab-mark\" data-vkey=\"corked\" onclick=\"inspectVocab('corked')\">corked<\/span>."
+ },
+ {
+  "id": "turn-88",
+  "speaker": "Donghyun",
+  "time": "31:22",
+  "html": "Oxidant."
+ },
+ {
+  "id": "turn-89",
+  "speaker": "Louie",
+  "time": "31:38",
+  "html": "We call it \"cork\". And <span class=\"vocab-mark\" data-vkey=\"corked\" onclick=\"inspectVocab('corked')\">corked<\/span> is when the seal of the bottle has been damaged. And air has got in, An oxidation has occurred. So. Some people do not know that at that point with a normal waiter, you're not asking if you like the wine, you're asking if the wine has been damaged."
+ },
+ {
+  "id": "turn-90",
+  "speaker": "Donghyun",
+  "time": "32:01",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-91",
+  "speaker": "Louie",
+  "time": "32:03",
+  "html": "Yeah. Just so you know. And, and you will know If you ever taste a cork wine, obviously it's not quite common. It happens with wine with a cork, right? Modern wine comes with a... A twisty cap which eliminates this. Okay. But <span class=\"vocab-mark\" data-vkey=\"corked\" onclick=\"inspectVocab('corked')\">corked<\/span> wine with a cork can become <span class=\"vocab-mark\" data-vkey=\"oxidized\" onclick=\"inspectVocab('oxidized')\">oxidized<\/span>. It ruins the wine. And so that's what you're doing when you're tasting the wine."
+ },
+ {
+  "id": "turn-92",
+  "speaker": "Donghyun",
+  "time": "32:38",
+  "html": "Okay, I see. That is just like taint And <span class=\"vocab-mark\" data-vkey=\"tainted\" onclick=\"inspectVocab('tainted')\">Tainted<\/span> wine."
+ },
+ {
+  "id": "turn-93",
+  "speaker": "Louie",
+  "time": "32:45",
+  "html": "Tainted wine <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Painted line\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-94",
+  "speaker": "Donghyun",
+  "time": "32:48",
+  "html": "Okay, so I should check it."
+ },
+ {
+  "id": "turn-95",
+  "speaker": "Louie",
+  "time": "32:50",
+  "html": "Yeah, you should taste it just to check that the bottle, if it's got a cork. You taste it, right? And you just check if it's been cooked. And you can do this with sparkling wine."
+ },
+ {
+  "id": "turn-96",
+  "speaker": "Donghyun",
+  "time": "33:03",
+  "html": "Really?"
+ },
+ {
+  "id": "turn-97",
+  "speaker": "Louie",
+  "time": "33:04",
+  "html": "Yes. Normally you check sparkling wine as well to make sure it hasn't been, the cork hasn't been damaged and it has interfered. With the protection. So that's why it's okay to taste wine and check that it's okay for your guests."
+ },
+ {
+  "id": "turn-98",
+  "speaker": "Donghyun",
+  "time": "33:27",
+  "html": "Thank you. Yeah. I thought sparkling wine wouldn't go bad because of the carbonation."
+ },
+ {
+  "id": "turn-99",
+  "speaker": "Louie",
+  "time": "33:37",
+  "html": "But it can go bad because maybe the part of the cork is disintegrated or something. In a place that knows what they're doing, they let you taste the Prosecco, the <span class=\"vocab-mark\" data-vkey=\"cava\" onclick=\"inspectVocab('cava')\">Cava<\/span>, the Champagne, because it may have been interfered with. In some way."
+ },
+ {
+  "id": "turn-100",
+  "speaker": "Donghyun",
+  "time": "34:00",
+  "html": "Yeah. Everyone. Every I don't know how to say. Waiters. Yeah, waiters. They have asked me Yeah. Did you test it? So, yeah, I don't know. Why I have to So. It's okay. Yeah, go ahead. Yeah."
+ },
+ {
+  "id": "turn-101",
+  "speaker": "Louie",
+  "time": "34:24",
+  "html": "Most people don't, right? Most people, because when they say, can you take, now you know why we do it, right? When now you can imagine the <span class=\"vocab-mark\" data-vkey=\"misconception\" onclick=\"inspectVocab('misconception')\">misconception<\/span>, right? Can you taste the wine, please? If you don't know about the corking. You think, they're asking me if I like the wine."
+ },
+ {
+  "id": "turn-102",
+  "speaker": "Donghyun",
+  "time": "34:44",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-103",
+  "speaker": "Louie",
+  "time": "34:45",
+  "html": "Really? It's not if you like the wine, it's if it's been damaged."
+ },
+ {
+  "id": "turn-104",
+  "speaker": "Donghyun",
+  "time": "34:50",
+  "html": "If the price was Bad. I should.. Yes, I should say. Yeah, it's <span class=\"vocab-mark\" data-vkey=\"tainted\" onclick=\"inspectVocab('tainted')\">tainted<\/span> wine."
+ },
+ {
+  "id": "turn-105",
+  "speaker": "Louie",
+  "time": "35:03",
+  "html": "You can say, I believe it's <span class=\"vocab-mark\" data-vkey=\"corked\" onclick=\"inspectVocab('corked')\">corked<\/span>. Corked. Yeah. It means... The bottle has been, the cork has been <span class=\"vocab-mark\" data-vkey=\"tampered-with\" onclick=\"inspectVocab('tampered-with')\">tampered with<\/span>. Cool. That's really what you're looking for. And you will know. You will know the taste. You will be like, that is definitely corked. I."
+ },
+ {
+  "id": "turn-106",
+  "speaker": "Donghyun",
+  "time": "35:30",
+  "html": "Should test Tested. Yeah. I didn't know that because I just... What flavor is you just check it I Understood. It's not. Yeah, I have to check Is it corked wine or not <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Is it cork twine or not\")<\/span><\/span>?"
+ },
+ {
+  "id": "turn-107",
+  "speaker": "Louie",
+  "time": "35:51",
+  "html": "Yes. And now you know about <span class=\"vocab-mark\" data-vkey=\"corked\" onclick=\"inspectVocab('corked')\">corked<\/span> wine if it's a twisty top, right? So say you're out with friends, maybe not a client, and some wines, it's very modern, they come with a twisty top. And the waiter pours you some wine, you can actually refuse to taste it. You go, no, it's okay. Because you know it's not corked. Right, you know, it's not cause because the manufacturing process is superior. I Yeah, it's superior. So you don't really need to taste it's very unusual, but I've never tasted caught a wine from a twisty bottle. And so that's why manufacturers do it. Because of To save on, because if the wine is caught, what happens is, You say the wine is corked and it's a cork bottle. They seal it. And they give it back to the <span class=\"vocab-mark\" data-vkey=\"supplier\" onclick=\"inspectVocab('supplier')\">supplier<\/span>."
+ },
+ {
+  "id": "turn-108",
+  "speaker": "Donghyun",
+  "time": "36:49",
+  "html": "And they Okay, I."
+ },
+ {
+  "id": "turn-109",
+  "speaker": "Louie",
+  "time": "36:50",
+  "html": "Get their money back. See. Yes. So I've never ever had, I'm not saying it can't happen, but a <span class=\"vocab-mark\" data-vkey=\"tainted\" onclick=\"inspectVocab('tainted')\">tainted<\/span> or <span class=\"vocab-mark\" data-vkey=\"corked\" onclick=\"inspectVocab('corked')\">corked<\/span> bottle with a twisty top. The manufacturing process is just superior. So even I may say, it's okay. If the waiter asks me to taste the wine and it's a twisty, I'll say, it's okay. It's good. It's good. Because it will be super unlikely that it's contaminated, <span class=\"vocab-mark\" data-vkey=\"oxidized\" onclick=\"inspectVocab('oxidized')\">oxidized<\/span> or something like that."
+ },
+ {
+  "id": "turn-110",
+  "speaker": "Donghyun",
+  "time": "37:28",
+  "html": "Okay, I see. Wow, I understand because I don't have to feel bad about that because it's, that the <span class=\"vocab-mark\" data-vkey=\"supplier\" onclick=\"inspectVocab('supplier')\">suppliers<\/span> responsibility So Yeah, I see ya."
+ },
+ {
+  "id": "turn-111",
+  "chapterId": "chap-9",
+  "chapterTitle": "Chapter IX • The Daiquiri Test",
+  "speaker": "Louie",
+  "time": "37:48",
+  "html": "Yeah. It's great to know these little things, I think. And I suppose the biggest thing the cheaper ones. Because Now, the cheaper wines are more important. Because I think they're the wine that the restaurant predicts will sell the most So I think a restaurant will actually put more attention into what they put as their base price wine. So I'm always interested in the base price wine because if you think about it like this, it's like we need to get the right product at the right price to be okay. So if there's any time tasting a wine, it's on that one. So, a thing I like to do is, I love taste, right? I love taste. I love going to restaurants like everybody, and I like to know the chef's taste. I like to know the... The cocktail bartender's taste. I'd like to know the <span class=\"vocab-mark\" data-vkey=\"sommelier\" onclick=\"inspectVocab('sommelier')\">sommelier's<\/span> taste. I'd love to know. And so when I go to a cocktail bar, for example, I ask for a classic <span class=\"vocab-mark\" data-vkey=\"daiquiri\" onclick=\"inspectVocab('daiquiri')\">daiquiri<\/span>. Okay, so it's just a classic daiquiri. I'll show it to you here. It's a drink from Cuba. It's named, Daiquiri is named after a mining town in Cuba called Daiquiri."
+ },
+ {
+  "id": "turn-112",
+  "speaker": "Louie",
+  "time": "39:21",
+  "html": "Let me close the canvas."
+ },
+ {
+  "id": "turn-113",
+  "speaker": "Donghyun",
+  "time": "39:25",
+  "html": "Is it a core name? Is it alcohol named?"
+ },
+ {
+  "id": "turn-114",
+  "speaker": "Louie",
+  "time": "39:34",
+  "html": "The <span class=\"vocab-mark\" data-vkey=\"daiquiri\" onclick=\"inspectVocab('daiquiri')\">daiquiri<\/span> is just the name of the town, but a classic daiquiri is made of rum, lime, and sugar. I'll just share it now. It's just three ingredients. Now, why is this drink great and why is it great with clients? Okay, so here we go. Here's the drink. Images So here we go. So why is it? Why is this drink great? Okay, continue. So the reason this drink is great is it only has three ingredients, okay?"
+ },
+ {
+  "id": "turn-115",
+  "speaker": "Donghyun",
+  "time": "40:08",
+  "html": "And."
+ },
+ {
+  "id": "turn-116",
+  "speaker": "Louie",
+  "time": "40:10",
+  "html": "And these three ingredients can be served at different measurements and using different methodologies. And when you're with a client at the bar, I would go to the bar and say, let's get two <span class=\"vocab-mark\" data-vkey=\"daiquiri\" onclick=\"inspectVocab('daiquiri')\">daiquiris<\/span> straight away. And they'll go, why? They'll go, \"Why?\" The person you're with, they'll ask you why. He goes, \"Well, it's a good way to understand the bartender's <span class=\"vocab-mark\" data-vkey=\"palate\" onclick=\"inspectVocab('palate')\">palate<\/span>.\" How? Yes, because there's <span class=\"vocab-mark\" data-vkey=\"nowhere-to-hide\" onclick=\"inspectVocab('nowhere-to-hide')\">nowhere to hide<\/span>. There's not lots of ingredients. There's not a blender. It's just bartending, cocktail bartending at its purest. There's only one pure drink, and that's the martini."
+ },
+ {
+  "id": "turn-117",
+  "speaker": "Donghyun",
+  "time": "40:48",
+  "html": "Martin."
+ },
+ {
+  "id": "turn-118",
+  "speaker": "Louie",
+  "time": "40:50",
+  "html": "Gin martini and vodka martini is the ultimate way to understand a bartender's taste palette.  really?  Yes, how they make it. So what I do is when I go to any cocktail bar, the best cocktail bars in the world, And this is what everyone, most people do that know about cocktails. They'll order a <span class=\"vocab-mark\" data-vkey=\"daiquiri\" onclick=\"inspectVocab('daiquiri')\">daiquiri<\/span> to understand why. The <span class=\"vocab-mark\" data-vkey=\"palate\" onclick=\"inspectVocab('palate')\">palate<\/span> of the bartender, then you know where to go with your next drink So if it's too sweet, you know, yeah, the bartender has a <span class=\"vocab-mark\" data-vkey=\"sweet-tooth\" onclick=\"inspectVocab('sweet-tooth')\">sweet tooth<\/span>. If the drink is <span class=\"vocab-mark\" data-vkey=\"potent\" onclick=\"inspectVocab('potent')\">potent<\/span>, right, potent, like high in alcohol, you know that the drinks here are, I would say, adult worthy. And they are, you can be careful with your drinks or maybe go for an old fashioned. Or something like that because you know you're going to get an extreme, right? Maybe the drink is <span class=\"vocab-mark\" data-vkey=\"well-balanced\" onclick=\"inspectVocab('well-balanced')\">balanced<\/span>, right? And this bartender <span class=\"vocab-mark\" data-vkey=\"play-it-safe\" onclick=\"inspectVocab('play-it-safe')\">plays it safe<\/span>, which is not a problem. For example, Japanese bartenders are ridiculously safe. They always balance. They always balance it. English bartenders go to the extremes. Because we believe that... Showcasing the extreme. If you can deliver the idea of a drink in the extreme, you're truly talented. Right? So a daiquiri <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"So a DAC read\")<\/span><\/span> is a very good thing to have at a cocktail bar with a client, plus the reason is amazing. I have the daiquiri so I can understand the bartender's palate <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"understand the bots in this palette\")<\/span><\/span> and where to go next. Okay. Very nice little thing. And it's quick. A daiquiri is quick and bartenders, all bartenders can make them. They come out quick and They refresh you. Which is a huge thing. So if you have a daiquiri, they're short, easy to drink, and they refresh you. It's like a towel on your face. The alcohol picks you up, the lime refreshes you, and the sugar gives you the kick, right?"
+ },
+ {
+  "id": "turn-119",
+  "speaker": "Donghyun",
+  "time": "42:53",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-120",
+  "chapterId": "chap-10",
+  "chapterTitle": "Chapter X • Why Is It Called a Cocktail?",
+  "speaker": "Louie",
+  "time": "43:00",
+  "html": "Yes. So I should say one more thing. Do you know why I why a cocktail is called a cocktail."
+ },
+ {
+  "id": "turn-121",
+  "speaker": "Donghyun",
+  "time": "43:10",
+  "html": "I don't know. Yeah. So."
+ },
+ {
+  "id": "turn-122",
+  "speaker": "Louie",
+  "time": "43:12",
+  "html": "Here we go. So... Yeah. In England, so the word cocktail comes from England. And in England, in the past, about 100, 200 years ago."
+ },
+ {
+  "id": "turn-123",
+  "speaker": "Donghyun",
+  "time": "43:23",
+  "html": "Yeah. Yes, very old."
+ },
+ {
+  "id": "turn-124",
+  "speaker": "Louie",
+  "time": "43:25",
+  "html": "Yeah, England has strong cocktail culture. That's why in England, everyone, my mom, my granddad had a cocktail bar. He used to build them as well. And How can I say? When you sell a horse, In England, maybe you have a really bad horse. It doesn't have that much years left, like a calf. It's pretty bad. But you want to make it look strong you get ginger."
+ },
+ {
+  "id": "turn-125",
+  "speaker": "Donghyun",
+  "time": "43:54",
+  "html": "You guys seen it?  Yeah."
+ },
+ {
+  "id": "turn-126",
+  "speaker": "Louie",
+  "time": "43:57",
+  "html": "You put it in the horse's bum Boom. Yeah, and it's spicy, right? Ginger's spicy. And the horse, hoo-hoo! wakes up. It's... Tail Fox. Fox, this is Fox. Yeah."
+ },
+ {
+  "id": "turn-127",
+  "speaker": "Donghyun",
+  "time": "44:15",
+  "html": "My god."
+ },
+ {
+  "id": "turn-128",
+  "speaker": "Louie",
+  "time": "44:17",
+  "html": "Yeah. So a cocktail. So this is when you cock something like a gun, you cock a gun, right? You cock a tail. Cocktail."
+ },
+ {
+  "id": "turn-129",
+  "speaker": "Donghyun",
+  "time": "44:27",
+  "html": "So Horace woke up. And their care is up."
+ },
+ {
+  "id": "turn-130",
+  "speaker": "Louie",
+  "time": "44:34",
+  "html": "Yes, because you put G-Nerd up. Yeah, ginger. Ginger. Yeah. He's Spicy, well, to sell a horse and it's bad, you put it in its bum to wake it up."
+ },
+ {
+  "id": "turn-131",
+  "speaker": "Donghyun",
+  "time": "44:41",
+  "html": "Very standard."
+ },
+ {
+  "id": "turn-132",
+  "speaker": "Louie",
+  "time": "44:49",
+  "html": "You want a good price."
+ },
+ {
+  "id": "turn-133",
+  "speaker": "Donghyun",
+  "time": "44:49",
+  "html": "To get There is original cocktail"
+ },
+ {
+  "id": "turn-134",
+  "speaker": "Louie",
+  "time": "44:51",
+  "html": "Yeah. So the Cocktails are  the name cocktails is a strange one because the word cocktail existed before. Sorry. We don't know what we used to call cocktails. We don't know. Be close. Because we didn't have mass printing We didn't have mass printing. Mass printing? Yes, newspapers, magazines. Okay. As soon as it was invented in England, mass printing.. The word cocktail came about and Because of this the first cocktail printed is an old-fashioned cocktail So, but we don't know the name of the old fashioned. They just said, this is a recipe for an old fashioned cocktail. We don't know the name. We just referring to it. As what it actually is. The old fashioned is the first documented cocktail old fashioned. Very But only because there wasn't the medium, the format to record cocktails in."
+ },
+ {
+  "id": "turn-135",
+  "speaker": "Donghyun",
+  "time": "46:05",
+  "html": "Old fashioned. Old fashioned."
+ },
+ {
+  "id": "turn-136",
+  "speaker": "Louie",
+  "time": "46:15",
+  "html": "Mass printing hadn't happened yet."
+ },
+ {
+  "id": "turn-137",
+  "speaker": "Donghyun",
+  "time": "46:19",
+  "html": "I see it's very... Huge. Yeah, informations Yeah, I don't know. I couldn't understand. But yeah, it's really great and interesting. Wow."
+ },
+ {
+  "id": "turn-138",
+  "speaker": "Louie",
+  "time": "46:40",
+  "html": "And it's great for a client, you know, you're out with a client, you're, you take them to a bar and it's like, everyone loves culture, right? We, I love Vietnamese culture. People love Korean culture. My sister's obsessed. I'm going to South Korea next year. I don't know if I said with my sister a few days, just for a few days, cause we're going to Japan, as well. My sister loves South, South Korean culture. And, and drinking has its own culture. It's very vast. And the most beautiful thing about it is that it crossed many countries. And it's lovely to share. It's lovely to share."
+ },
+ {
+  "id": "turn-139",
+  "speaker": "Donghyun",
+  "time": "47:25",
+  "html": "Yeah. That is really interesting. I'd love to keep Talking about these topics like cocktail and wine, you have a lot of ideas and knowledge It's great. I love to talking with you."
+ },
+ {
+  "id": "turn-140",
+  "speaker": "Louie",
+  "time": "47:48",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"likewise\" onclick=\"inspectVocab('likewise')\">Likewise<\/span>. So what's your plans for the rest of the day? It's the 23rd, yeah."
+ },
+ {
+  "id": "turn-141",
+  "speaker": "Donghyun",
+  "time": "47:56",
+  "html": "I have. I have Yeah, very same with rest yesterday. So I support my wife and I will clean my bathroom. Yeah. So I bought a lot of materials for cleaning. So yeah, my wife, Was mad at me, but yeah, I will do."
+ },
+ {
+  "id": "turn-142",
+  "speaker": "Louie",
+  "time": "48:26",
+  "html": "I understand. I understand. You have to eat some cupcakes. You have to get at least one."
+ },
+ {
+  "id": "turn-143",
+  "speaker": "Donghyun",
+  "time": "48:33",
+  "html": "Yeah, I have to. I'm really, I just very bored with cupcakes already <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"bored with Yeah, a bird with a cupcake already\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-144",
+  "speaker": "Louie",
+  "time": "48:43",
+  "html": "Sorry, okay. Yes."
+ },
+ {
+  "id": "turn-145",
+  "speaker": "Donghyun",
+  "time": "48:46",
+  "html": "Yeah. This is great. Great topic. I really know about more things Do you have time this Okay, I will check your calendar."
+ },
+ {
+  "id": "turn-146",
+  "speaker": "Louie",
+  "time": "48:58",
+  "html": "Yeah, sure. Yeah, no problem at all. Of course. Whenever suits you."
+ },
+ {
+  "id": "turn-147",
+  "speaker": "Donghyun",
+  "time": "49:09",
+  "html": "Okay. Okay. I see. Thank you so much. Yeah. Yours for good."
+ },
+ {
+  "id": "turn-148",
+  "speaker": "Louie",
+  "time": "49:19",
+  "html": "I really enjoyed it. I really enjoyed it. Okay. Thank you. Enjoy your good luck cleaning and I hope we see you later today."
+ },
+ {
+  "id": "turn-149",
+  "speaker": "Donghyun",
+  "time": "49:25",
+  "html": "Okay. Thank you. See you later. Bye."
+ }
+];
+
+    const STUDENT_STRENGTHS = [
+ {
+  "time": "03:25",
+  "phrase": "\"She has been running for five years.\"",
+  "note": "Present perfect continuous, first time and correct. (Add 'it': 'running it for five years'.)"
+ },
+ {
+  "time": "03:52",
+  "phrase": "\"She majored in design\"",
+  "note": "'Major in' is exactly the right verb."
+ },
+ {
+  "time": "04:49",
+  "phrase": "\"I studied economics. Yes, we are very different.\"",
+  "note": "Short, clear and natural."
+ },
+ {
+  "time": "13:28",
+  "phrase": "\"I have never heard about that.\"",
+  "note": "A great way to keep a conversation going. (Even better: 'heard OF that'.)"
+ },
+ {
+  "time": "16:15",
+  "phrase": "\"I will give it a try.\"",
+  "note": "Perfect! Use this when a client recommends something."
+ },
+ {
+  "time": "33:27",
+  "phrase": "\"I thought sparkling wine wouldn't go bad because of the carbonation.\"",
+  "note": "Your best sentence today: 'wouldn't go bad' and 'carbonation' are B2+."
+ },
+ {
+  "time": "37:28",
+  "phrase": "\"I don't have to feel bad about that\"",
+  "note": "You understood the real point: it's the supplier's responsibility."
+ }
+];
+
+    const GENTLE_POLISHES = [
+ {
+  "time": "00:34",
+  "topic": "brought / bought",
+  "said": "they needed some strawberries and creams and bread so I bought and I brought it",
+  "natural": "They needed strawberries, cream and bread, so I bought some and took it there.",
+  "why": "'Cream' has no plural here. Use 'take' for going there."
+ },
+ {
+  "time": "03:52",
+  "topic": "an artist",
+  "said": "Not artist. She majored in design, but not artist.",
+  "natural": "She's not an artist. She majored in design.",
+  "why": "Jobs need a/an: an artist, a teacher."
+ },
+ {
+  "time": "05:08",
+  "topic": "watch TV shows",
+  "said": "I just watch TV show on Netflix",
+  "natural": "I just watch TV shows on Netflix.",
+  "why": "Plural for things you do in general."
+ },
+ {
+  "time": "09:25",
+  "topic": "how to + verb",
+  "said": "I learned how drink drinking wine recently",
+  "natural": "I recently learned how to drink wine.",
+  "why": "learn how TO + verb."
+ },
+ {
+  "time": "23:21",
+  "topic": "into something",
+  "said": "I'm into wine right now because I don't know that",
+  "natural": "I'm into wine right now because I don't know much about it.",
+  "why": "know ABOUT a subject."
+ },
+ {
+  "time": "10:16",
+  "topic": "in the wine shop",
+  "said": "i started very low price wine by convenience store",
+  "natural": "I started with cheap wine from the convenience store.",
+  "why": "start WITH; FROM a shop."
+ },
+ {
+  "time": "47:25",
+  "topic": "love + -ing",
+  "said": "I love to talking with you.",
+  "natural": "I love talking with you.",
+  "why": "love talking OR love to talk, not both."
+ },
+ {
+  "time": "47:56",
+  "topic": "mad at me",
+  "said": "Was mad at me, but yeah, I will do.",
+  "natural": "My wife was mad at me, but I'll do it.",
+  "why": "'do' needs 'it' here."
+ }
+];
+
+    const ASR_FIXES = [
+ {
+  "time": "00:34",
+  "speaker": "Donghyun",
+  "wrong": "on Harley day",
+  "right": "on holiday",
+  "note": "You said 'on holiday'. The note-taker heard a motorbike! 😄"
+ },
+ {
+  "time": "02:36",
+  "speaker": "Donghyun",
+  "wrong": "they brought it They're harmed",
+  "right": "they brought it home",
+  "note": "'home', not 'harmed'."
+ },
+ {
+  "time": "07:54",
+  "speaker": "Louie",
+  "wrong": "my advice is I love whiskey",
+  "right": "my vice is I love whiskey",
+  "note": "vice /vaɪs/ and advice /ədˈvaɪs/ sound very close."
+ },
+ {
+  "time": "09:25",
+  "speaker": "Donghyun",
+  "wrong": "I, didn't like a WISE",
+  "right": "I didn't like wine",
+  "note": "The note-taker had a lot of trouble with 'wine' today."
+ },
+ {
+  "time": "09:25",
+  "speaker": "Donghyun",
+  "wrong": "Order. Order. As I order. Yeah, one is getting great",
+  "right": "As I get older, wine is getting great",
+  "note": "'get older' and 'wine', not 'order' and 'one'."
+ },
+ {
+  "time": "13:28",
+  "speaker": "Donghyun",
+  "wrong": "Y's are from New Zealand",
+  "right": "wines are from New Zealand",
+  "note": "'wines', not 'Y's'."
+ },
+ {
+  "time": "17:32",
+  "speaker": "Louie",
+  "wrong": "a very low price car carver Spanish carver",
+  "right": "a very low price cava, Spanish cava",
+  "note": "Cava /ˈkɑː.və/ is Spanish sparkling wine."
+ },
+ {
+  "time": "32:45",
+  "speaker": "Louie",
+  "wrong": "Painted line",
+  "right": "Tainted wine",
+  "note": "tainted = spoiled."
+ },
+ {
+  "time": "35:30",
+  "speaker": "Donghyun",
+  "wrong": "Is it cork twine or not",
+  "right": "Is it corked wine or not",
+  "note": "corked wine = damaged by a bad cork."
+ },
+ {
+  "time": "40:50",
+  "speaker": "Louie",
+  "wrong": "So a DAC read",
+  "right": "So a daiquiri",
+  "note": "Daiquiri /ˈdæk.ɪ.ri/, the Cuban cocktail."
+ },
+ {
+  "time": "40:50",
+  "speaker": "Louie",
+  "wrong": "understand the bots in this palette",
+  "right": "understand the bartender's palate",
+  "note": "palate = sense of taste."
+ },
+ {
+  "time": "48:33",
+  "speaker": "Donghyun",
+  "wrong": "bored with Yeah, a bird with a cupcake already",
+  "right": "bored with cupcakes already",
+  "note": "'bored', not 'bird'."
+ }
+];
+
+    const CULTURAL_PLACES = [
+ {
+  "meta": "10:09 – 17:15",
+  "badge": "Red Wine",
+  "title": "1. Primitivo, the safe choice",
+  "desc": "An Italian red that is soft, a little sweet and not expensive. It goes well with almost everything, so it is perfect for a client who doesn't drink much wine.",
+  "quote": "\"Primitivo is the entry wine.\"",
+  "tags": [
+   "primitivo",
+   "entry-wine"
+  ]
+ },
+ {
+  "meta": "17:15 – 20:34",
+  "badge": "Sparkling",
+  "title": "2. Cava, not champagne",
+  "desc": "Champagne is for huge celebrations. Cava is Spanish, very good and much cheaper, and it shows your own taste. Say: 'I'm really into cava at the moment.'",
+  "quote": "\"Cava is like a secret.\"",
+  "tags": [
+   "cava",
+   "undervalued"
+  ]
+ },
+ {
+  "meta": "24:17 – 28:50",
+  "badge": "Business",
+  "title": "3. Who writes the wine menu?",
+  "desc": "Often the supplier, not the restaurant! So don't be afraid of a long list or the cheaper wines, and have your own opinion.",
+  "quote": "\"You see through it and you can offer real choice and guidance.\"",
+  "tags": [
+   "supplier",
+   "afterthought"
+  ]
+ },
+ {
+  "meta": "30:50 – 37:48",
+  "badge": "Etiquette",
+  "title": "4. Why you taste the wine",
+  "desc": "You are not checking if you like it. You are checking if it is corked. With a twist-off cap you can say: 'It's okay, thank you.'",
+  "quote": "\"I believe it's corked.\"",
+  "tags": [
+   "corked",
+   "oxidized",
+   "tainted"
+  ]
+ },
+ {
+  "meta": "37:48 – 43:00",
+  "badge": "Cocktails",
+  "title": "5. The daiquiri test",
+  "desc": "Rum, lime and sugar: only three ingredients, so there is nowhere to hide. Order two with your client to understand the bartender's palate, then choose the next drink.",
+  "quote": "\"It's a good way to understand the bartender's palate.\"",
+  "tags": [
+   "daiquiri",
+   "palate"
+  ]
+ }
+];
+
+    const QUIZ_QUESTIONS = [
+ {
+  "q": "1. The wine smells terrible. You tell the waiter: \"I believe it's ______.\"",
+  "options": [
+   "corked",
+   "corking",
+   "a cork"
+  ],
+  "correct": 0,
+  "explain": "corked = damaged by a bad cork."
+ },
+ {
+  "q": "2. Why does the waiter pour a little wine first?",
+  "options": [
+   "To see if you like it",
+   "To check it isn't damaged",
+   "To see if you are thirsty"
+  ],
+  "correct": 1,
+  "explain": "You are checking for a corked bottle."
+ },
+ {
+  "q": "3. I ______ drink these days. Maybe once a month.",
+  "options": [
+   "always",
+   "hard",
+   "hardly ever"
+  ],
+  "correct": 2,
+  "explain": "hardly ever = almost never."
+ },
+ {
+  "q": "4. Whisky is my ______. I know it's bad for me, but I love it.",
+  "options": [
+   "vice",
+   "advice",
+   "device"
+  ],
+  "correct": 0,
+  "explain": "vice = a bad habit you enjoy."
+ },
+ {
+  "q": "5. Primitivo goes well ______ almost any food.",
+  "options": [
+   "to",
+   "with",
+   "for"
+  ],
+  "correct": 1,
+  "explain": "go well WITH."
+ },
+ {
+  "q": "6. A daiquiri has only three ingredients, so there's ______ to hide.",
+  "options": [
+   "anywhere",
+   "somewhere",
+   "nowhere"
+  ],
+  "correct": 2,
+  "explain": "nowhere to hide = mistakes are easy to see."
+ },
+ {
+  "q": "7. She's ______ artist, but she teaches design.",
+  "options": [
+   "not an",
+   "not",
+   "no an"
+  ],
+  "correct": 0,
+  "explain": "Jobs need a/an."
+ },
+ {
+  "q": "8. The bartender loves sugar. He has a ______.",
+  "options": [
+   "sweet mouth",
+   "sweet tooth",
+   "sugar teeth"
+  ],
+  "correct": 1,
+  "explain": "have a sweet tooth."
+ }
+];
+
+    const FLASHCARD_KEYS = ["corked", "vice", "cava", "repertoire", "entry-wine", "daiquiri", "palate", "sweet-tooth", "by-the-glass", "undervalued", "afterthought", "misconception", "hardly-ever", "unwind"];
+
+    // =========================================================================
+    // CORE APPLICATION ENGINE (DO NOT REMOVE)
+    // =========================================================================
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • Conversation & Vocabulary`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Flagged`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🌸 ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      if (typeof tippy === 'function') initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || item.es || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || item.es || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || item.es || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || item.es || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      document.getElementById('student-strengths-grid').innerHTML = STUDENT_STRENGTHS.map(s => `
+        <div class="p-3 rounded-xl bg-white/90 border border-sage-200">
+          <span class="font-mono text-[11px] text-sage-700">${s.time}</span>
+          <div class="font-bold text-slatewarm-900 mt-0.5">${s.phrase}</div>
+          <p class="text-stone-600 mt-0.5">${s.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('gentle-polishes-grid').innerHTML = GENTLE_POLISHES.map(p => `
+        <div class="sanctuary-subcard rounded-2xl p-5 space-y-2.5 border-l-4 border-l-sage-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-sage-800">${p.topic}</span>
+            <span class="px-2 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600">🕒 ${p.time}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600">
+            <span class="font-semibold text-autumn-800">In the moment:</span> "${p.said}"
+          </div>
+          <div class="p-2.5 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+            <div><span class="font-semibold text-sage-800">Natural Polish:</span> <strong>"${p.natural}"</strong></div>
+            <button onclick="speakWord('${p.natural.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-white text-sage-700">🔊</button>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${p.why}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('asr-fixes-grid').innerHTML = ASR_FIXES.map(f => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2 border-t-2 border-t-autumn-400">
+          <div class="flex items-center justify-between text-[11px] font-mono text-stone-500">
+            <span>${f.speaker}</span><span>🕒 ${f.time}</span>
+          </div>
+          <div class="text-xs line-through text-stone-400">Note-taker wrote: "${f.wrong}"</div>
+          <div class="text-sm font-serif font-bold text-sage-800">Actually said: "${f.right}"</div>
+          <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('cultural-places-grid').innerHTML = CULTURAL_PLACES.map(c => `
+        <div class="sanctuary-subcard rounded-2xl p-6 space-y-3 border-l-4 border-l-autumn-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-autumn-700 font-semibold">${c.meta}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium">${c.badge}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-slatewarm-900">${c.title}</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200 text-xs italic text-stone-700">${c.quote}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || item.es || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      if (!canvas) return;
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      const lbl = document.getElementById('leaves-label');
+      if (lbl) lbl.textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    function safeRender(name, fn) { try { fn(); } catch (err) { console.error('Error rendering ' + name, err); } }
+    window.addEventListener('DOMContentLoaded', () => {
+      safeRender('Header', initHeaderAndHero);
+      safeRender('Transcript', renderTranscript);
+      safeRender('Vocabulary', renderVocabGrid);
+      safeRender('Fixes & Places', renderFixesAndPlaces);
+      safeRender('Flashcards', renderFlashcard);
+      safeRender('Quiz', renderQuiz);
+      safeRender('Spotlight', () => { if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey); });
+      safeRender('Leaves', () => { rebuildLeaves(); animateLeaves(); });
+      safeRender('Icons', () => { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); });
+    });
+  </script>
+</body>
+</html>
