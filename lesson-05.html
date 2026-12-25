@@ -1,0 +1,3553 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Student's Peaceful English Sanctuary | Lesson Transcript & Vocabulary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Student's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 01 • Conversation & Vocabulary
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
+        </div>
+      </div>
+
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
+
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
+
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Audio Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
+          </div>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">Flagged Words</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & translations</p>
+          </div>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">Cleaned Up</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted spelling errors & gentle phrasing tips</p>
+          </div>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Topics & Review</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Places & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Cultural notes, flashcards & gentle quiz</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Gentle Notes</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Cultural Places & Prompts</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Conversation — With Vocabulary Explained Right Where We Said It
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="student" id="opt-student-speaker">Student Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
+            </button>
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
+            </button>
+          </div>
+        </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold">Vocabulary Spotlight</span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">Translation:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
+          </div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
+      </div>
+
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CULTURAL PLACES & PROMPTS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Places, Topics & Visual Prompts from Our Conversation</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 text-xs font-semibold text-stone-700">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 text-xs font-semibold text-sage-800">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 text-xs font-semibold text-white">Next →</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Word to Our Conversation</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Your Homework &amp; Key Phrases</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-stone-700 leading-relaxed"><div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🍋 Stories for clients</p><p><b>In Korea, every grandmother makes green plum syrup.</b><br><b>Have you ever tried limoncello?</b><br><b>My mother has her own spin on it.</b></p></div><div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🥩 Try this gravy</p><p>Crush the crispy bits from the roast + fried onions + water + a little flour to <b>thicken</b> it. No salt needed.</p></div><div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🏠 Homework (10 min)</p><p>1. Describe your mother's best dish in 4 sentences.<br>2. Use <b>depending on</b>, <b>her own spin</b> and <b>good at</b>.<br>3. Explain 매실청 to an Australian client in 30 seconds.</p></div></div><p class="text-sm text-stone-600">📚 Latest: <a class="underline text-sage-800" href="index.html">Lesson 06 · 25 Dec</a> · Earlier lessons: <a class="underline text-sage-800" href="lesson-04.html">Lesson 04 · 23 Dec (morning) · Wine, Cava &amp; Daiquiris</a> · <a class="underline text-sage-800" href="lesson-03.html">Lesson 03 · 21 Dec</a> · <a class="underline text-sage-800" href="lesson-02.html">Lesson 02 · 20 Dec</a> · <a class="underline text-sage-800" href="lesson-01.html">Lesson 01 · 19 Dec</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // TODO FOR AI MODEL: POPULATE LESSON_CONFIG AND THE DATA OBJECTS BELOW
+    // =========================================================================
+    const LESSON_CONFIG = {
+ "studentName": "Donghyun",
+ "lessonNumber": "Lesson 05",
+ "lessonDate": "23 December 2026 (evening)",
+ "lessonSubtitle": "Allotments, Limoncello & Home Cooking",
+ "l1FlagAndLabel": "🇰🇷 한국어:",
+ "heroHeadingHtml": "Welcome back, Donghyun — Your <span class=\"text-autumn-700 italic font-semibold\">Peaceful Sanctuary<\/span> for English",
+ "heroIntroText": "Your second lesson of the day! We talked about gardens and breadfruit, drinks that help your stomach (from limoncello to Korean green plum syrup), and your mother's cooking. 42 new words are highlighted. Hover over (or tap) a word to see its meaning, level and pronunciation, plus the word in Korean.",
+ "defaultSpotlightKey": "digestion"
+};
+
+    const VOCAB_DB = {
+ "in-laws": {
+  "word": "in-laws",
+  "ipa": "/ˈɪn.lɔːz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "10:04",
+  "turnId": "turn-51",
+  "cat": "everyday",
+  "def": "Your wife's or husband's parents.",
+  "quote": "Donghyun (10:04): \"…have any gardens or Yeah, land. For growing something So my mother-in-law loves yeah. Something like growing easier, right?…\"",
+  "l1": "처가 / 시댁 식구"
+ },
+ "stay-active": {
+  "word": "stay active",
+  "ipa": "/steɪ ˈæk.tɪv/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "04:11",
+  "turnId": "turn-15",
+  "cat": "everyday",
+  "def": "To keep moving and doing things.",
+  "quote": "Louie (04:11): \"…It's good to stay active. It's good to active. Yeah. And when you're older, When you…\"",
+  "l1": "활동적으로 지내다"
+ },
+ "beekeeping": {
+  "word": "beekeeping",
+  "ipa": "/ˈbiːˌkiː.pɪŋ/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "05:20",
+  "turnId": "turn-17",
+  "cat": "everyday",
+  "def": "Keeping bees for honey.",
+  "quote": "Louie (05:20): \"…activity, any hobby that you wanted to do like for example beekeeping or gardening.…\"",
+  "l1": "양봉"
+ },
+ "raise-animals": {
+  "word": "raise animals",
+  "ipa": "/reɪz ˈæn.ɪ.məlz/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "05:58",
+  "turnId": "turn-19",
+  "cat": "everyday",
+  "def": "To look after animals as they grow.",
+  "quote": "Louie (05:58): \"…Yeah. I enjoy raising animals I enjoy raising. I have Three goats. Goat. Goats, yes. Thre…\"",
+  "l1": "동물을 기르다"
+ },
+ "breadfruit": {
+  "word": "breadfruit",
+  "ipa": "/ˈbred.fruːt/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "06:56",
+  "turnId": "turn-29",
+  "cat": "food",
+  "def": "A large green tropical fruit that tastes a bit like bread when cooked.",
+  "quote": "Louie (06:56): \"…Breadfruit and do you know what breadfruit is?…\"",
+  "l1": "빵나무 열매"
+ },
+ "swap": {
+  "word": "swap",
+  "ipa": "/swɒp/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "07:37",
+  "turnId": "turn-35",
+  "cat": "everyday",
+  "def": "To give one thing and get another.",
+  "quote": "Louie (07:37): \"…ooks like durian. Yes. And it grows in my garden. And I can swap it. I don't like it. I don't like it.…\"",
+  "l1": "교환하다"
+ },
+ "all-year-round": {
+  "word": "all year round",
+  "ipa": "/ɔːl jɪə ˈraʊnd/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "08:41",
+  "turnId": "turn-43",
+  "cat": "everyday",
+  "def": "In every month of the year.",
+  "quote": "Louie (08:41): \"…Really good. I have breadfruit all year round, so I can swap it all year round.…\"",
+  "l1": "일 년 내내"
+ },
+ "pay-for-itself": {
+  "word": "pay for itself",
+  "ipa": "/peɪ fər ɪtˈself/",
+  "pos": "phrase",
+  "level": "B2",
+  "time": "08:51",
+  "turnId": "turn-44",
+  "cat": "work",
+  "def": "It saves or earns as much as it costs.",
+  "quote": "Louie (08:51): \"…Pretty good. Yeah. It pays for itself. I don't actually pay anything for it to grow. I don't pay…\"",
+  "l1": "본전을 뽑다"
+ },
+ "volcanic-soil": {
+  "word": "volcanic soil",
+  "ipa": "/vɒlˈkæn.ɪk sɔɪl/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "08:51",
+  "turnId": "turn-44",
+  "cat": "travel",
+  "def": "Rich, dark earth from a volcano.",
+  "quote": "Louie (08:51): \"…y anything for it to grow. I don't pay anything because the soil is volcanic and The soil is volcanic. It's very good soil. Very good.…\"",
+  "l1": "화산토"
+ },
+ "rich-in-nutrients": {
+  "word": "rich in nutrients",
+  "ipa": "/rɪtʃ ɪn ˈnjuː.tri.ənts/",
+  "pos": "phrase",
+  "level": "B2",
+  "time": "09:27",
+  "turnId": "turn-48",
+  "cat": "food",
+  "def": "Full of good things for growing.",
+  "quote": "Louie (09:27): \"…It's very black. Are And it's, Rich in nutrients like you said it's rich in nutrients very good the fruit is…\"",
+  "l1": "영양분이 풍부한"
+ },
+ "allotment": {
+  "word": "allotment",
+  "ipa": "/əˈlɒt.mənt/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "11:03",
+  "turnId": "turn-56",
+  "cat": "everyday",
+  "def": "A small piece of land you rent to grow vegetables. Very British!",
+  "quote": "Louie (11:03): \"…Yeah. We call it an allotment.…\"",
+  "l1": "주말농장 / 텃밭"
+ },
+ "bucket-list": {
+  "word": "bucket list",
+  "ipa": "/ˈbʌk.ɪt lɪst/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "13:30",
+  "turnId": "turn-72",
+  "cat": "travel",
+  "def": "Things you want to do in your life.",
+  "quote": "Louie (13:30): \"…And what's on her bucket list what's on bucket list yeah bucket list what's on her bucket…\"",
+  "l1": "버킷 리스트"
+ },
+ "go-abroad": {
+  "word": "go abroad",
+  "ipa": "/ɡəʊ əˈbrɔːd/",
+  "pos": "phrase",
+  "level": "A2",
+  "time": "12:59",
+  "turnId": "turn-71",
+  "cat": "travel",
+  "def": "To travel to another country. (No 'to'!)",
+  "quote": "Donghyun (12:59): \"…veling. So yeah, I think when she retired she go to abroad, go abroad.…\"",
+  "l1": "해외로 가다"
+ },
+ "outstanding": {
+  "word": "outstanding",
+  "ipa": "/ˌaʊtˈstæn.dɪŋ/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "16:31",
+  "turnId": "turn-92",
+  "cat": "food",
+  "def": "Extremely good.",
+  "quote": "Louie (16:31): \"…Yes the food as i'm sure you're aware is outstanding the food is outstanding Okay. And the food culture. Food cu…\"",
+  "l1": "뛰어난"
+ },
+ "limoncello": {
+  "word": "limoncello",
+  "ipa": "/ˌlɪm.ənˈtʃel.əʊ/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "16:31",
+  "turnId": "turn-92",
+  "cat": "food",
+  "def": "A sweet Italian lemon liqueur served very cold after dinner.",
+  "quote": "Louie (16:31): \"…he wine as well. But have you ever had, have you ever tried limoncello? Lemoncello.…\"",
+  "l1": "리몬첼로 (레몬 리큐어)"
+ },
+ "dessert-wine": {
+  "word": "dessert wine",
+  "ipa": "/dɪˈzɜːt waɪn/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "17:25",
+  "turnId": "turn-96",
+  "cat": "food",
+  "def": "A sweet wine you drink at the end of a meal.",
+  "quote": "Louie (17:25): \"…It's delicious it's a dessert wine a dessert liqueur.…\"",
+  "l1": "디저트 와인"
+ },
+ "digestion": {
+  "word": "digestion",
+  "ipa": "/daɪˈdʒes.tʃən/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "20:01",
+  "turnId": "turn-118",
+  "cat": "everyday",
+  "def": "How your body breaks down food. A drink that helps is 'a digestive'.",
+  "quote": "Louie (20:01): \"…Digestion.…\"",
+  "l1": "소화"
+ },
+ "concentrated": {
+  "word": "concentrated",
+  "ipa": "/ˈkɒn.sən.treɪ.tɪd/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "20:47",
+  "turnId": "turn-123",
+  "cat": "food",
+  "def": "Very strong because the water is taken out.",
+  "quote": "Donghyun (20:47): \"…. Ah, no, it's green. Yeah, green. Plum. Yeah, so concentrated syrup. Yeah, Korean, yes. Yeah, that is right. So every in…\"",
+  "l1": "농축된"
+ },
+ "syrup": {
+  "word": "syrup",
+  "ipa": "/ˈsɪr.əp/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "20:47",
+  "turnId": "turn-123",
+  "cat": "food",
+  "def": "A thick, sweet liquid.",
+  "quote": "Donghyun (20:47): \"…h, no, it's green. Yeah, green. Plum. Yeah, so concentrated syrup. Yeah, Korean, yes. Yeah, that is right. So every in Korea,…\"",
+  "l1": "시럽 / 청"
+ },
+ "hiccups": {
+  "word": "hiccups",
+  "ipa": "/ˈhɪk.ʌps/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "21:57",
+  "turnId": "turn-128",
+  "cat": "everyday",
+  "def": "Small sudden sounds from your throat: 'Hic!'",
+  "quote": "Louie (21:57): \"…We would in england when someone has the hiccups do you know what the hiccups are.…\"",
+  "l1": "딸꾹질"
+ },
+ "soothe": {
+  "word": "soothe",
+  "ipa": "/suːð/",
+  "pos": "verb",
+  "level": "C1",
+  "time": "22:25",
+  "turnId": "turn-132",
+  "cat": "everyday",
+  "def": "To make something feel calmer or less painful.",
+  "quote": "Louie (22:25): \"…So in england we would give a syrup like this to a child to soothe the stomach to soothe the stomach.…\"",
+  "l1": "달래다 / 진정시키다"
+ },
+ "non-alcoholic": {
+  "word": "non-alcoholic",
+  "ipa": "/ˌnɒn.æl.kəˈhɒl.ɪk/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "22:40",
+  "turnId": "turn-134",
+  "cat": "food",
+  "def": "With no alcohol.",
+  "quote": "Louie (22:40): \"…ild or someone has hiccups we get them to drink a shot it's non-alcoholic it's non-alcoholic and we get them to drink a shot and it s…\"",
+  "l1": "무알코올의"
+ },
+ "grenadine": {
+  "word": "grenadine",
+  "ipa": "/ˈɡren.ə.diːn/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "22:40",
+  "turnId": "turn-134",
+  "cat": "food",
+  "def": "A sweet red syrup made from pomegranate.",
+  "quote": "Louie (22:40): \"…Yeah well we we use um this we we have something called grenadine uh grenadine and this is it's um it's a berry from um it's…\"",
+  "l1": "그레나딘 시럽"
+ },
+ "pomegranate": {
+  "word": "pomegranate",
+  "ipa": "/ˈpɒm.ɪ.ɡræn.ɪt/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "23:34",
+  "turnId": "turn-136",
+  "cat": "food",
+  "def": "A red fruit full of small juicy seeds.",
+  "quote": "Louie (23:34): \"…Yes pomegranate sorry yes pomegranate and it's delicious as you can see her…\"",
+  "l1": "석류"
+ },
+ "food-poisoning": {
+  "word": "food poisoning",
+  "ipa": "/ˈfuːd ˌpɔɪ.zən.ɪŋ/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "26:02",
+  "turnId": "turn-156",
+  "cat": "everyday",
+  "def": "Being ill because the food was bad.",
+  "quote": "Louie (26:02): \"…Yesterday, it's easy today because yesterday I had food poisoning. Pardon? Yesterday I had food poisoning.…\"",
+  "l1": "식중독"
+ },
+ "it-could-have-been-worse": {
+  "word": "it could have been worse",
+  "ipa": "/ɪt kʊd əv bɪn ˈwɜːs/",
+  "pos": "phrase",
+  "level": "B2",
+  "time": "26:40",
+  "turnId": "turn-166",
+  "cat": "everyday",
+  "def": "It was bad, but not too bad.",
+  "quote": "Louie (26:40): \"…No, no, it's okay, it's okay. It could have been worse. It could have been worse. But I... Oh, no, no, I didn't go…\"",
+  "l1": "그만하길 다행이다"
+ },
+ "bitters": {
+  "word": "bitters",
+  "ipa": "/ˈbɪt.əz/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "27:14",
+  "turnId": "turn-172",
+  "cat": "food",
+  "def": "Strong drops of herbs for cocktails: 'the salt and pepper for drinks'.",
+  "quote": "Louie (27:14): \"…iness card, Angostura, Scottish people, they love Angostura bitters. This is Angostura bitters. And it's the salt and pepper fo…\"",
+  "l1": "비터스 (칵테일용 약초액)"
+ },
+ "tonic": {
+  "word": "tonic",
+  "ipa": "/ˈtɒn.ɪk/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "28:16",
+  "turnId": "turn-174",
+  "cat": "food",
+  "def": "An old-fashioned drink to make you feel healthier.",
+  "quote": "Louie (28:16): \"…Yes, it's like how can I say a tonic. It's kind of like an old fashioned tonic. Yeah, old fashio…\"",
+  "l1": "강장제"
+ },
+ "herbs-and-spices": {
+  "word": "herbs and spices",
+  "ipa": "/ˌhɜːbz ən ˈspaɪ.sɪz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "29:44",
+  "turnId": "turn-182",
+  "cat": "food",
+  "def": "Plants used to give food flavour.",
+  "quote": "Louie (29:44): \"…t's made with star anise, cinnamon, yeah, it's made with 52 herbs and spices, I believe.…\"",
+  "l1": "허브와 향신료"
+ },
+ "have-your-own-spin": {
+  "word": "have your own spin",
+  "ipa": "/həv jər əʊn ˈspɪn/",
+  "pos": "idiom",
+  "level": "C1",
+  "time": "31:56",
+  "turnId": "turn-190",
+  "cat": "food",
+  "def": "To do something in your own style. Your answer to 손맛!",
+  "quote": "Louie (31:56): \"…Has their own spin. So we say they have their own spin.…\"",
+  "l1": "자기만의 스타일이 있다 (손맛)"
+ },
+ "cuisine": {
+  "word": "cuisine",
+  "ipa": "/kwɪˈziːn/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "32:02",
+  "turnId": "turn-192",
+  "cat": "food",
+  "def": "The cooking style of a country.",
+  "quote": "Louie (32:02): \"…o, one second. My, mother has her own spin on Korean Korean cuisine. Korean cuisine. Yeah, she has her own spin.…\"",
+  "l1": "요리 (한 나라의)"
+ },
+ "sunday-roast": {
+  "word": "Sunday roast",
+  "ipa": "/ˌsʌn.deɪ ˈrəʊst/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "33:17",
+  "turnId": "turn-194",
+  "cat": "food",
+  "def": "Roast meat, potatoes, vegetables and gravy, eaten on Sunday in Britain.",
+  "quote": "Louie (33:17): \"…Yeah. I like my mother's roast dinner. My mother's roast dinner.…\"",
+  "l1": "선데이 로스트 (영국 일요일 구이 요리)"
+ },
+ "gravy": {
+  "word": "gravy",
+  "ipa": "/ˈɡreɪ.vi/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "35:29",
+  "turnId": "turn-200",
+  "cat": "food",
+  "def": "A brown sauce made from the juices of roast meat.",
+  "quote": "Louie (35:29): \"…And do you make gravy? Do you make gravy?…\"",
+  "l1": "그레이비 소스"
+ },
+ "leftovers": {
+  "word": "leftovers",
+  "ipa": "/ˈleftˌəʊ.vəz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "35:49",
+  "turnId": "turn-202",
+  "cat": "food",
+  "def": "Food that is not eaten and is kept for later.",
+  "quote": "Louie (35:49): \"…In England, we make it from the leftovers of the roast. So the bits that are like really cooked, we g…\"",
+  "l1": "남은 음식"
+ },
+ "thicken": {
+  "word": "thicken",
+  "ipa": "/ˈθɪk.ən/",
+  "pos": "verb",
+  "level": "B2",
+  "time": "36:08",
+  "turnId": "turn-204",
+  "cat": "food",
+  "def": "To make a sauce less watery.",
+  "quote": "Louie (36:08): \"…ions and we fry it in a pan. Maybe a little bit of flour to thicken. Some.…\"",
+  "l1": "걸쭉하게 하다"
+ },
+ "couldn-t-agree-more": {
+  "word": "couldn't agree more",
+  "ipa": "/ˈkʊd.ənt əˈɡriː mɔːr/",
+  "pos": "phrase",
+  "level": "B2",
+  "time": "38:54",
+  "turnId": "turn-221",
+  "cat": "everyday",
+  "def": "I agree 100%.",
+  "quote": "Donghyun (38:54): \"…Ah, yeah, couldn't agree more.…\"",
+  "l1": "전적으로 동의해요"
+ },
+ "run-out-of": {
+  "word": "run out of",
+  "ipa": "/rʌn ˈaʊt əv/",
+  "pos": "phrasal verb",
+  "level": "B1",
+  "time": "38:59",
+  "turnId": "turn-222",
+  "cat": "everyday",
+  "def": "To have no more of something.",
+  "quote": "Louie (38:59): \"…So you can never make enough. We always run out. We always run out of gravy. And does your wife have a sweet tooth?…\"",
+  "l1": "~이 다 떨어지다"
+ },
+ "medium-rare": {
+  "word": "medium rare",
+  "ipa": "/ˌmiː.di.əm ˈreər/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "41:23",
+  "turnId": "turn-232",
+  "cat": "food",
+  "def": "Steak that is pink inside. More cooked: medium, well done.",
+  "quote": "Louie (41:23): \"…In England, we love steak. We love our steak medium rare.…\"",
+  "l1": "미디엄 레어"
+ },
+ "minced-meat": {
+  "word": "minced meat",
+  "ipa": "/ˌmɪnst ˈmiːt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "45:49",
+  "turnId": "turn-254",
+  "cat": "food",
+  "def": "Meat cut into very small pieces, for burgers.",
+  "quote": "Louie (45:49): \"…ike the bun they don't like the bun and they don't like the minced meat they don't like minced meat as well.…\"",
+  "l1": "다진 고기"
+ },
+ "squat": {
+  "word": "squat",
+  "ipa": "/skwɒt/",
+  "pos": "verb",
+  "level": "B2",
+  "time": "46:49",
+  "turnId": "turn-262",
+  "cat": "everyday",
+  "def": "To sit low on your feet with bent knees.",
+  "quote": "Louie (46:49): \"…when in Vietnam, they squat, right? They squat. Do you know squats, the word? Like when you're in a gym.…\"",
+  "l1": "쪼그려 앉다"
+ },
+ "plumber": {
+  "word": "plumber",
+  "ipa": "/ˈplʌm.ər/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "54:16",
+  "turnId": "turn-281",
+  "cat": "everyday",
+  "def": "A person who fixes water pipes. (The 'b' is silent!)",
+  "quote": "Donghyun (54:16): \"…yeah. And I should change our class time because, yeah, our plumber, are going to come over at 10 o'clock. So, yeah, I think we…\"",
+  "l1": "배관공"
+ },
+ "at-your-convenience": {
+  "word": "at your convenience",
+  "ipa": "/ət jə kənˈviː.ni.əns/",
+  "pos": "phrase",
+  "level": "B2",
+  "time": "54:37",
+  "turnId": "turn-282",
+  "cat": "work",
+  "def": "Whenever is good for you. Very polite.",
+  "quote": "Louie (54:37): \"…Your convenience, at your pleasure. Honestly, put it whenever you like.…\"",
+  "l1": "편하실 때"
+ }
+};
+
+    const TRANSCRIPT_TURNS = [
+ {
+  "id": "turn-1",
+  "chapterId": "chap-1",
+  "chapterTitle": "Chapter I • Christmas Plans & Retirement",
+  "speaker": "Donghyun",
+  "time": "00:00",
+  "html": "Good to see you."
+ },
+ {
+  "id": "turn-2",
+  "speaker": "Louie",
+  "time": "00:00",
+  "html": "Again. Likewise. Likewise. And can you hear and see me okay?"
+ },
+ {
+  "id": "turn-3",
+  "speaker": "Donghyun",
+  "time": "00:10",
+  "html": "Yes, yeah."
+ },
+ {
+  "id": "turn-4",
+  "speaker": "Louie",
+  "time": "00:11",
+  "html": "Okay, good. Very good. I can see you."
+ },
+ {
+  "id": "turn-5",
+  "speaker": "Donghyun",
+  "time": "00:14",
+  "html": "I can see you well."
+ },
+ {
+  "id": "turn-6",
+  "speaker": "Louie",
+  "time": "00:15",
+  "html": "Good. Thank you very much. Thank you. And so, you said that you're going to visit your parents? You going to visit your parents or are they coming to visit you? At Christmas."
+ },
+ {
+  "id": "turn-7",
+  "speaker": "Donghyun",
+  "time": "00:28",
+  "html": "No. I think... Christmas. We, I think we will stay home. And nobody... Come here."
+ },
+ {
+  "id": "turn-8",
+  "speaker": "Louie",
+  "time": "00:42",
+  "html": "Fair enough. But you will you see them? At all over Christmas Will you see them in the next three weeks, four weeks?  Yes."
+ },
+ {
+  "id": "turn-9",
+  "speaker": "Donghyun",
+  "time": "00:55",
+  "html": "We will."
+ },
+ {
+  "id": "turn-10",
+  "speaker": "Louie",
+  "time": "00:57",
+  "html": "When will you see your parents next? When will you see your parents?"
+ },
+ {
+  "id": "turn-11",
+  "speaker": "Louie",
+  "time": "01:03",
+  "html": "<em class=\"text-stone-500\">(A short part of our conversation is not included here.)<\/em>"
+ },
+ {
+  "id": "turn-12",
+  "speaker": "Donghyun",
+  "time": "03:29",
+  "html": "When I meet my parents-in-law..."
+ },
+ {
+  "id": "turn-13",
+  "speaker": "Louie",
+  "time": "03:35",
+  "html": "No, what do they do? What do they do with their time?"
+ },
+ {
+  "id": "turn-14",
+  "speaker": "Donghyun",
+  "time": "03:46",
+  "html": "Go to the restaurant to work very shortly Yeah, he, yeah, even though he, I'll make a lot of money that working is better than Yeah. Staying Yeah, not. Doing anything."
+ },
+ {
+  "id": "turn-15",
+  "speaker": "Louie",
+  "time": "04:11",
+  "html": "It's good to <span class=\"vocab-mark\" data-vkey=\"stay-active\" onclick=\"inspectVocab('stay-active')\">stay active<\/span>. It's good to active. Yeah. And when you're older, When you retire... What will you do to be active? What will you do to be active?"
+ },
+ {
+  "id": "turn-16",
+  "speaker": "Donghyun",
+  "time": "04:27",
+  "html": "My wife and I talk about this a lot. Yeah. First, we have to have a lot of money for my, yeah, older ages. Yeah. I want to go out for exercising or running. Yeah, active exercise like golfing, anything else. I really want to remain my health condition. Yeah."
+ },
+ {
+  "id": "turn-17",
+  "chapterId": "chap-2",
+  "chapterTitle": "Chapter II • Goats, Mangoes & Breadfruit",
+  "speaker": "Louie",
+  "time": "05:20",
+  "html": "But is there anything, for example... Any activity, any hobby that you wanted to do like for example <span class=\"vocab-mark\" data-vkey=\"beekeeping\" onclick=\"inspectVocab('beekeeping')\">beekeeping<\/span> or gardening."
+ },
+ {
+  "id": "turn-18",
+  "speaker": "Donghyun",
+  "time": "05:36",
+  "html": "I see. <span class=\"vocab-mark\" data-vkey=\"beekeeping\" onclick=\"inspectVocab('beekeeping')\">Beekeeping<\/span>. Yeah. I think... I'm not good at Yeah. Something making or gardening You're growing something."
+ },
+ {
+  "id": "turn-19",
+  "speaker": "Louie",
+  "time": "05:58",
+  "html": "Yeah. I enjoy <span class=\"vocab-mark\" data-vkey=\"raise-animals\" onclick=\"inspectVocab('raise-animals')\">raising animals<\/span> I enjoy raising. I have Three goats. Goat. Goats, yes. Three goats at my house. And then we have pigs."
+ },
+ {
+  "id": "turn-20",
+  "speaker": "Donghyun",
+  "time": "06:19",
+  "html": "Wow, interesting. Where are they? Where are they now? <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"We're a day. We're a day now.\")<\/span><\/span>"
+ },
+ {
+  "id": "turn-21",
+  "speaker": "Louie",
+  "time": "06:24",
+  "html": "In the Caribbean. In the Caribbean."
+ },
+ {
+  "id": "turn-22",
+  "speaker": "Donghyun",
+  "time": "06:26",
+  "html": "Okay. Yeah."
+ },
+ {
+  "id": "turn-23",
+  "speaker": "Louie",
+  "time": "06:29",
+  "html": "Yes, from the goats."
+ },
+ {
+  "id": "turn-24",
+  "speaker": "Donghyun",
+  "time": "06:29",
+  "html": "Do you make milk from them?"
+ },
+ {
+  "id": "turn-25",
+  "speaker": "Louie",
+  "time": "06:38",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-26",
+  "speaker": "Donghyun",
+  "time": "06:39",
+  "html": "I understand."
+ },
+ {
+  "id": "turn-27",
+  "speaker": "Louie",
+  "time": "06:41",
+  "html": "And we have so I have a mango tree peppers Bananas. Chilis and breadfruits <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Red fruits\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-28",
+  "speaker": "Donghyun",
+  "time": "06:52",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-29",
+  "speaker": "Louie",
+  "time": "06:56",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"breadfruit\" onclick=\"inspectVocab('breadfruit')\">Breadfruit<\/span> and do you know what breadfruit is?"
+ },
+ {
+  "id": "turn-30",
+  "speaker": "Donghyun",
+  "time": "07:02",
+  "html": "Breadfruit <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Brad's food\")<\/span><\/span>? I didn't know that."
+ },
+ {
+  "id": "turn-31",
+  "speaker": "Louie",
+  "time": "07:04",
+  "html": "It looks like a dragon's egg. It looks like a dragon to me <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"He looks like a dragon to me\")<\/span><\/span>. Yeah, it looks like a... Let me... Show you a bridge. Here we go."
+ },
+ {
+  "id": "turn-32",
+  "speaker": "Donghyun",
+  "time": "07:19",
+  "html": "Red surface and All right."
+ },
+ {
+  "id": "turn-33",
+  "speaker": "Louie",
+  "time": "07:24",
+  "html": "Yeah, it looks like this."
+ },
+ {
+  "id": "turn-34",
+  "speaker": "Donghyun",
+  "time": "07:35",
+  "html": "It looks durian."
+ },
+ {
+  "id": "turn-35",
+  "speaker": "Louie",
+  "time": "07:37",
+  "html": "Yes, it looks like durian. Yes. And it grows in my garden. And I can <span class=\"vocab-mark\" data-vkey=\"swap\" onclick=\"inspectVocab('swap')\">swap<\/span> it. I don't like it. I don't like it."
+ },
+ {
+  "id": "turn-36",
+  "speaker": "Donghyun",
+  "time": "07:48",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-37",
+  "speaker": "Louie",
+  "time": "07:49",
+  "html": "But everyone wants it. Everyone wants it."
+ },
+ {
+  "id": "turn-38",
+  "speaker": "Donghyun",
+  "time": "07:55",
+  "html": "Is this delicious?"
+ },
+ {
+  "id": "turn-39",
+  "speaker": "Louie",
+  "time": "07:57",
+  "html": "No, I don't think it's delicious. But it's huge, and I <span class=\"vocab-mark\" data-vkey=\"swap\" onclick=\"inspectVocab('swap')\">swap<\/span> it for other fruits. I swap it for avocados."
+ },
+ {
+  "id": "turn-40",
+  "speaker": "Donghyun",
+  "time": "08:18",
+  "html": "Avocado."
+ },
+ {
+  "id": "turn-41",
+  "speaker": "Louie",
+  "time": "08:19",
+  "html": "So people come into my garden and they take the <span class=\"vocab-mark\" data-vkey=\"breadfruit\" onclick=\"inspectVocab('breadfruit')\">breadfruit<\/span>. They take it off my tree. And they leave me... They leave me eggs, fish, fruits? Automatically they <span class=\"vocab-mark\" data-vkey=\"swap\" onclick=\"inspectVocab('swap')\">swap<\/span>."
+ },
+ {
+  "id": "turn-42",
+  "speaker": "Donghyun",
+  "time": "08:39",
+  "html": "Wow."
+ },
+ {
+  "id": "turn-43",
+  "speaker": "Louie",
+  "time": "08:41",
+  "html": "Really good. I have <span class=\"vocab-mark\" data-vkey=\"breadfruit\" onclick=\"inspectVocab('breadfruit')\">breadfruit<\/span> <span class=\"vocab-mark\" data-vkey=\"all-year-round\" onclick=\"inspectVocab('all-year-round')\">all year round<\/span>, so I can <span class=\"vocab-mark\" data-vkey=\"swap\" onclick=\"inspectVocab('swap')\">swap<\/span> it all year round."
+ },
+ {
+  "id": "turn-44",
+  "speaker": "Louie",
+  "time": "08:51",
+  "html": "Pretty good. Yeah. It <span class=\"vocab-mark\" data-vkey=\"pay-for-itself\" onclick=\"inspectVocab('pay-for-itself')\">pays for itself<\/span>. I don't actually pay anything for it to grow. I don't pay anything because the <span class=\"vocab-mark\" data-vkey=\"volcanic-soil\" onclick=\"inspectVocab('volcanic-soil')\">soil is volcanic<\/span> and The soil is volcanic. It's very good soil. Very good."
+ },
+ {
+  "id": "turn-45",
+  "speaker": "Donghyun",
+  "time": "09:08",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"volcanic-soil\" onclick=\"inspectVocab('volcanic-soil')\">Volcanic<\/span> means like very natural or So it is..."
+ },
+ {
+  "id": "turn-46",
+  "speaker": "Louie",
+  "time": "09:15",
+  "html": "Well, it does mean it's rich, but <span class=\"vocab-mark\" data-vkey=\"volcanic-soil\" onclick=\"inspectVocab('volcanic-soil')\">volcanic<\/span> is from a volcano."
+ },
+ {
+  "id": "turn-47",
+  "speaker": "Donghyun",
+  "time": "09:21",
+  "html": "Volcano. Okay. I see. Area red soil."
+ },
+ {
+  "id": "turn-48",
+  "speaker": "Louie",
+  "time": "09:27",
+  "html": "It's very black. Are And it's, <span class=\"vocab-mark\" data-vkey=\"rich-in-nutrients\" onclick=\"inspectVocab('rich-in-nutrients')\">Rich in nutrients<\/span> like you said it's rich in nutrients very good the fruit is large very large and."
+ },
+ {
+  "id": "turn-49",
+  "speaker": "Donghyun",
+  "time": "09:28",
+  "html": "Black. So... Yeah, we can see a lot of <span class=\"vocab-mark\" data-vkey=\"breadfruit\" onclick=\"inspectVocab('breadfruit')\">breadfruit<\/span> trees in the Caribbean."
+ },
+ {
+  "id": "turn-50",
+  "speaker": "Louie",
+  "time": "09:48",
+  "html": "Yes. Yes. But I don't like it. I don't like it. And So where did your parents, did they live in Seoul? Were you raised in Seoul?"
+ },
+ {
+  "id": "turn-51",
+  "speaker": "Donghyun",
+  "time": "10:04",
+  "html": "Yeah, so they live in one of apartments, so they don't have any gardens or Yeah, land. For growing something So my <span class=\"vocab-mark\" data-vkey=\"in-laws\" onclick=\"inspectVocab('in-laws')\">mother-in-law<\/span> loves yeah. Something like growing easier, right?"
+ },
+ {
+  "id": "turn-52",
+  "speaker": "Louie",
+  "time": "10:27",
+  "html": "You can say growing or she loves agriculture."
+ },
+ {
+  "id": "turn-53",
+  "speaker": "Donghyun",
+  "time": "10:31",
+  "html": "Yes. Yes."
+ },
+ {
+  "id": "turn-54",
+  "speaker": "Louie",
+  "time": "10:33",
+  "html": "Yeah. Yeah. Agriculture, yes. Okay. Very nice."
+ },
+ {
+  "id": "turn-55",
+  "speaker": "Donghyun",
+  "time": "10:37",
+  "html": "So, she rented a very small land. Yeah, for a kitchen garden. So... Very small. So she always visits her farm. Is it a farm? Yes, farm every day, and takes care and, yeah, waters."
+ },
+ {
+  "id": "turn-56",
+  "speaker": "Louie",
+  "time": "11:03",
+  "html": "Yeah. We call it an <span class=\"vocab-mark\" data-vkey=\"allotment\" onclick=\"inspectVocab('allotment')\">allotment<\/span>."
+ },
+ {
+  "id": "turn-57",
+  "speaker": "Donghyun",
+  "time": "11:08",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"allotment\" onclick=\"inspectVocab('allotment')\">Allotment<\/span>. Okay."
+ },
+ {
+  "id": "turn-58",
+  "speaker": "Louie",
+  "time": "11:09",
+  "html": "Yeah, I'll spell it on the canvas."
+ },
+ {
+  "id": "turn-59",
+  "speaker": "Louie",
+  "time": "11:28",
+  "html": "I will reconnect. My connection is quite slow. I'm just going to reconnect."
+ },
+ {
+  "id": "turn-60",
+  "chapterId": "chap-3",
+  "chapterTitle": "Chapter III • The Allotment",
+  "speaker": "Louie",
+  "time": "11:45",
+  "html": "Very sorry, I just changed my internet connection. Changed it. Sorry about that. And yes, so. No."
+ },
+ {
+  "id": "turn-61",
+  "speaker": "Donghyun",
+  "time": "11:52",
+  "html": "Problem."
+ },
+ {
+  "id": "turn-62",
+  "speaker": "Louie",
+  "time": "11:53",
+  "html": "Yeah. The land that you're mother, your <span class=\"vocab-mark\" data-vkey=\"in-laws\" onclick=\"inspectVocab('in-laws')\">mother-in-law<\/span> has, we call it a, <span class=\"vocab-mark\" data-vkey=\"allotment\" onclick=\"inspectVocab('allotment')\">allotment<\/span>. Here we go. An allotment. Yes. Oh, I can control it. Oh, well. So allotment is like a garden that you, you rent. Does she rent it? Does she rent the garden?"
+ },
+ {
+  "id": "turn-63",
+  "speaker": "Donghyun",
+  "time": "12:20",
+  "html": "Mhm."
+ },
+ {
+  "id": "turn-64",
+  "speaker": "Louie",
+  "time": "12:24",
+  "html": "A garden for rent, and you can grow."
+ },
+ {
+  "id": "turn-65",
+  "speaker": "Donghyun",
+  "time": "12:26",
+  "html": "Things. <span class=\"vocab-mark\" data-vkey=\"allotment\" onclick=\"inspectVocab('allotment')\">Allotment<\/span>. Allotment."
+ },
+ {
+  "id": "turn-66",
+  "speaker": "Louie",
+  "time": "12:29",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"allotment\" onclick=\"inspectVocab('allotment')\">Allotment<\/span>, yes. Allotment. Garden for..."
+ },
+ {
+  "id": "turn-67",
+  "speaker": "Donghyun",
+  "time": "12:35",
+  "html": "I see. Wow."
+ },
+ {
+  "id": "turn-68",
+  "speaker": "Louie",
+  "time": "12:38",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-69",
+  "speaker": "Donghyun",
+  "time": "12:43",
+  "html": "Oh, I see."
+ },
+ {
+  "id": "turn-70",
+  "speaker": "Louie",
+  "time": "12:44",
+  "html": "Yeah, and we have a lot in England. We have quite a lot of <span class=\"vocab-mark\" data-vkey=\"allotment\" onclick=\"inspectVocab('allotment')\">allotments<\/span> and such. And, and what does your wife want to do when she's retired?"
+ },
+ {
+  "id": "turn-71",
+  "chapterId": "chap-4",
+  "chapterTitle": "Chapter IV • Bucket Lists & Europe",
+  "speaker": "Donghyun",
+  "time": "12:59",
+  "html": "My wife doesn't want to work. My wife love traveling. So yeah, I think when she retired she go to abroad, <span class=\"vocab-mark\" data-vkey=\"go-abroad\" onclick=\"inspectVocab('go-abroad')\">go abroad<\/span>."
+ },
+ {
+  "id": "turn-72",
+  "speaker": "Louie",
+  "time": "13:30",
+  "html": "And what's on her <span class=\"vocab-mark\" data-vkey=\"bucket-list\" onclick=\"inspectVocab('bucket-list')\">bucket list<\/span> what's on bucket list yeah bucket list what's on her bucket list."
+ },
+ {
+  "id": "turn-73",
+  "speaker": "Donghyun",
+  "time": "13:41",
+  "html": "I think my wife is not very big <span class=\"vocab-mark\" data-vkey=\"bucket-list\" onclick=\"inspectVocab('bucket-list')\">bucket list<\/span> person, so very small dreams she has."
+ },
+ {
+  "id": "turn-74",
+  "speaker": "Louie",
+  "time": "13:58",
+  "html": "But she doesn't want to go to, say, America, Egypt. She doesn't have any countries that she really wants to go to."
+ },
+ {
+  "id": "turn-75",
+  "speaker": "Donghyun",
+  "time": "14:08",
+  "html": "Yeah, it's very sounds weird My wife loves traveling, but she doesn't She don't doesn't like staying hotel because yeah my wife a little bit sensitive so the condition is very very important for her so she really love taking a flight."
+ },
+ {
+  "id": "turn-76",
+  "speaker": "Louie",
+  "time": "14:46",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-77",
+  "speaker": "Donghyun",
+  "time": "14:47",
+  "html": "Yeah yeah but she don't enjoy yeah staying hotel."
+ },
+ {
+  "id": "turn-78",
+  "speaker": "Louie",
+  "time": "14:55",
+  "html": "Well the good thing is italy and germany italy and germany have fantastic quality of hotels."
+ },
+ {
+  "id": "turn-79",
+  "speaker": "Donghyun",
+  "time": "15:04",
+  "html": "Oh."
+ },
+ {
+  "id": "turn-80",
+  "speaker": "Louie",
+  "time": "15:05",
+  "html": "Really? Yes. I."
+ },
+ {
+  "id": "turn-81",
+  "speaker": "Donghyun",
+  "time": "15:06",
+  "html": "Didn't know."
+ },
+ {
+  "id": "turn-82",
+  "speaker": "Louie",
+  "time": "15:07",
+  "html": "That. Better than Japan, but Japan I don't think has good quality hotels at all."
+ },
+ {
+  "id": "turn-83",
+  "speaker": "Donghyun",
+  "time": "15:13",
+  "html": "Yes, very small and not good condition."
+ },
+ {
+  "id": "turn-84",
+  "speaker": "Louie",
+  "time": "15:17",
+  "html": "Yes, yes. Italy and Germany, Germany I think has the best hotel rooms."
+ },
+ {
+  "id": "turn-85",
+  "speaker": "Donghyun",
+  "time": "15:23",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-86",
+  "speaker": "Louie",
+  "time": "15:25",
+  "html": "Because the Germans are very, very, very clean, very clean. Even their cheap hotels are very good, even their cheap hotels. Yeah, yeah. And how about you? Is there a place that you would like to go to when you retire?"
+ },
+ {
+  "id": "turn-87",
+  "speaker": "Donghyun",
+  "time": "15:45",
+  "html": "Yes, sure, yeah. Yeah, I go to I will go to travel. With my wife."
+ },
+ {
+  "id": "turn-88",
+  "speaker": "Louie",
+  "time": "16:01",
+  "html": "Yeah where would you like to go where would you go."
+ },
+ {
+  "id": "turn-89",
+  "speaker": "Donghyun",
+  "time": "16:06",
+  "html": "Yeah i have never been to europe so yeah i i want to try uh to go to europe yeah like italy and germany and england as well."
+ },
+ {
+  "id": "turn-90",
+  "speaker": "Louie",
+  "time": "16:23",
+  "html": "I think the the best place to visit if you say you only go one place is italy."
+ },
+ {
+  "id": "turn-91",
+  "speaker": "Donghyun",
+  "time": "16:30",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-92",
+  "chapterId": "chap-5",
+  "chapterTitle": "Chapter V • Limoncello & Green Plum Syrup",
+  "speaker": "Louie",
+  "time": "16:31",
+  "html": "Yes the food as i'm sure you're aware is <span class=\"vocab-mark\" data-vkey=\"outstanding\" onclick=\"inspectVocab('outstanding')\">outstanding<\/span> the food is outstanding Okay. And the food culture. Food culture. Oh. They really, really, really love food. And it's all fresh. It's all super fresh. Uh-huh. And obviously the wine as well. But have you ever had, have you ever tried <span class=\"vocab-mark\" data-vkey=\"limoncello\" onclick=\"inspectVocab('limoncello')\">limoncello<\/span>? Lemoncello."
+ },
+ {
+  "id": "turn-93",
+  "speaker": "Donghyun",
+  "time": "17:05",
+  "html": "No. Haven't."
+ },
+ {
+  "id": "turn-94",
+  "speaker": "Louie",
+  "time": "17:08",
+  "html": "So, <span class=\"vocab-mark\" data-vkey=\"limoncello\" onclick=\"inspectVocab('limoncello')\">Lemoncello<\/span> is you get alcohol based on alcohol and you add sugar and lemon peel sugar and lemon peel."
+ },
+ {
+  "id": "turn-95",
+  "speaker": "Donghyun",
+  "time": "17:23",
+  "html": "And."
+ },
+ {
+  "id": "turn-96",
+  "speaker": "Louie",
+  "time": "17:25",
+  "html": "It's delicious it's a <span class=\"vocab-mark\" data-vkey=\"dessert-wine\" onclick=\"inspectVocab('dessert-wine')\">dessert wine<\/span> a dessert liqueur."
+ },
+ {
+  "id": "turn-97",
+  "speaker": "Donghyun",
+  "time": "17:30",
+  "html": "No wine <span class=\"vocab-mark\" data-vkey=\"dessert-wine\" onclick=\"inspectVocab('dessert-wine')\">dessert wine<\/span> okay."
+ },
+ {
+  "id": "turn-98",
+  "speaker": "Louie",
+  "time": "17:32",
+  "html": "So you have it after you have it after um your meal before dessert and it gets your mouth ready for dessert it gets your because the italians believe the italians believe that you um you should have something sweet after dinner to relax your stomach."
+ },
+ {
+  "id": "turn-99",
+  "speaker": "Donghyun",
+  "time": "17:58",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-100",
+  "speaker": "Louie",
+  "time": "17:59",
+  "html": "Yeah so this is a <span class=\"vocab-mark\" data-vkey=\"limoncello\" onclick=\"inspectVocab('limoncello')\">limoncello<\/span> here."
+ },
+ {
+  "id": "turn-101",
+  "speaker": "Donghyun",
+  "time": "18:02",
+  "html": "Looks good."
+ },
+ {
+  "id": "turn-102",
+  "speaker": "Louie",
+  "time": "18:03",
+  "html": "Oh it's delicious."
+ },
+ {
+  "id": "turn-103",
+  "speaker": "Donghyun",
+  "time": "18:05",
+  "html": "Oh i see."
+ },
+ {
+  "id": "turn-104",
+  "speaker": "Louie",
+  "time": "18:06",
+  "html": "Yeah every obviously children shouldn't drink it but even children can drink it."
+ },
+ {
+  "id": "turn-105",
+  "speaker": "Donghyun",
+  "time": "18:15",
+  "html": "Oh really it's not alcohol."
+ },
+ {
+  "id": "turn-106",
+  "speaker": "Louie",
+  "time": "18:17",
+  "html": "Oh no no no it is alcoholic it is but um children shouldn't drink it they shouldn't yeah but it is so easy to drink it's delicious it's sweet okay."
+ },
+ {
+  "id": "turn-107",
+  "speaker": "Donghyun",
+  "time": "18:30",
+  "html": "I see."
+ },
+ {
+  "id": "turn-108",
+  "speaker": "Louie",
+  "time": "18:31",
+  "html": "And you keep it in the freezer you keep it in the freezer it's freezer in the freezer yes you keep it cold very very cold."
+ },
+ {
+  "id": "turn-109",
+  "speaker": "Donghyun",
+  "time": "18:42",
+  "html": "Ah freezer ah okay yeah yeah yeah it looks very delicious."
+ },
+ {
+  "id": "turn-110",
+  "speaker": "Louie",
+  "time": "18:49",
+  "html": "And you they probably have it in some restaurants in south korea."
+ },
+ {
+  "id": "turn-111",
+  "speaker": "Donghyun",
+  "time": "18:55",
+  "html": "Oh really i haven't seen yeah i haven't haven't seen this oh."
+ },
+ {
+  "id": "turn-112",
+  "speaker": "Louie",
+  "time": "19:02",
+  "html": "If you go to a cocktail bar they will probably have it or in the freezer in the fridge they keep it a bottle but in an italian restaurant for sure 100 and normally in italy you get it for free it's for free they give it to you after dinner."
+ },
+ {
+  "id": "turn-113",
+  "speaker": "Donghyun",
+  "time": "19:24",
+  "html": "Ah really is it free."
+ },
+ {
+  "id": "turn-114",
+  "speaker": "Louie",
+  "time": "19:27",
+  "html": "In italy and england yes."
+ },
+ {
+  "id": "turn-115",
+  "speaker": "Donghyun",
+  "time": "19:29",
+  "html": "Oh."
+ },
+ {
+  "id": "turn-116",
+  "speaker": "Louie",
+  "time": "19:30",
+  "html": "Yeah you after you eat and you're like oh i'm so full they will bring it over so it relaxes your stomach and then you can uh have dessert."
+ },
+ {
+  "id": "turn-117",
+  "speaker": "Donghyun",
+  "time": "19:42",
+  "html": "Oh i see wow there is very similar um drink in korea um that is green plum yeah it's very uh good to that diet diet."
+ },
+ {
+  "id": "turn-118",
+  "speaker": "Louie",
+  "time": "20:01",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"digestion\" onclick=\"inspectVocab('digestion')\">Digestion<\/span>."
+ },
+ {
+  "id": "turn-119",
+  "speaker": "Donghyun",
+  "time": "20:03",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"digestion\" onclick=\"inspectVocab('digestion')\">Digestion<\/span> digestion yeah so yeah when we have a lot of food so oh it's full my mother and my grandmother yeah brought yeah brought green plum essence, is it right? Essence."
+ },
+ {
+  "id": "turn-120",
+  "speaker": "Louie",
+  "time": "20:33",
+  "html": "Anise? Anise? <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Asis Asis\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-121",
+  "speaker": "Donghyun",
+  "time": "20:36",
+  "html": "Yeah very um strong."
+ },
+ {
+  "id": "turn-122",
+  "speaker": "Louie",
+  "time": "20:40",
+  "html": "Yes star anise."
+ },
+ {
+  "id": "turn-123",
+  "speaker": "Donghyun",
+  "time": "20:47",
+  "html": "Star anise <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"Stannis\")<\/span><\/span>. Ah, no, it's green. Yeah, green. Plum. Yeah, so <span class=\"vocab-mark\" data-vkey=\"concentrated\" onclick=\"inspectVocab('concentrated')\">concentrated<\/span> <span class=\"vocab-mark\" data-vkey=\"syrup\" onclick=\"inspectVocab('syrup')\">syrup<\/span>. Yeah, Korean, yes. Yeah, that is right. So every in Korea, every grandmother make green plum. So syrup. Yeah."
+ },
+ {
+  "id": "turn-124",
+  "speaker": "Louie",
+  "time": "21:25",
+  "html": "Sorry. Yes. <span class=\"vocab-mark\" data-vkey=\"syrup\" onclick=\"inspectVocab('syrup')\">Syrup<\/span>. Oh, very nice."
+ },
+ {
+  "id": "turn-125",
+  "speaker": "Donghyun",
+  "time": "21:27",
+  "html": "Yeah. So when, um, grandson, um, say, oh, it's very, it's full. Yeah, I'm full. Yeah. The grandmother yeah take this green plum syrup <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"green from syrup\")<\/span><\/span> yeah to yeah grandkids."
+ },
+ {
+  "id": "turn-126",
+  "speaker": "Louie",
+  "time": "21:48",
+  "html": "Oh and does she add sugar to. Do they add sugar."
+ },
+ {
+  "id": "turn-127",
+  "speaker": "Donghyun",
+  "time": "21:52",
+  "html": "Yeah a lot of sugar so it's very sweet."
+ },
+ {
+  "id": "turn-128",
+  "chapterId": "chap-6",
+  "chapterTitle": "Chapter VI • Hiccups, Grenadine & Bitters",
+  "speaker": "Louie",
+  "time": "21:57",
+  "html": "We would in england when someone has the <span class=\"vocab-mark\" data-vkey=\"hiccups\" onclick=\"inspectVocab('hiccups')\">hiccups<\/span> do you know what the hiccups are."
+ },
+ {
+  "id": "turn-129",
+  "speaker": "Donghyun",
+  "time": "22:03",
+  "html": "The <span class=\"vocab-mark\" data-vkey=\"hiccups\" onclick=\"inspectVocab('hiccups')\">hiccups<\/span>."
+ },
+ {
+  "id": "turn-130",
+  "speaker": "Louie",
+  "time": "22:04",
+  "html": "Yes yes <span class=\"vocab-mark\" data-vkey=\"hiccups\" onclick=\"inspectVocab('hiccups')\">hiccup<\/span> is when your diaphragm your stomach is irritated and you go you go hiccup hiccup and how can i say i think it's better to show you actually."
+ },
+ {
+  "id": "turn-131",
+  "speaker": "Donghyun",
+  "time": "22:20",
+  "html": "I know <span class=\"vocab-mark\" data-vkey=\"hiccups\" onclick=\"inspectVocab('hiccups')\">hiccup<\/span> yes yeah."
+ },
+ {
+  "id": "turn-132",
+  "speaker": "Louie",
+  "time": "22:25",
+  "html": "So in england we would give a <span class=\"vocab-mark\" data-vkey=\"syrup\" onclick=\"inspectVocab('syrup')\">syrup<\/span> like this to a child to <span class=\"vocab-mark\" data-vkey=\"soothe\" onclick=\"inspectVocab('soothe')\">soothe<\/span> the stomach to soothe the stomach."
+ },
+ {
+  "id": "turn-133",
+  "speaker": "Donghyun",
+  "time": "22:35",
+  "html": "In korea we try to scare scare them."
+ },
+ {
+  "id": "turn-134",
+  "speaker": "Louie",
+  "time": "22:40",
+  "html": "Yeah well we we use um this we we have something called <span class=\"vocab-mark\" data-vkey=\"grenadine\" onclick=\"inspectVocab('grenadine')\">grenadine<\/span> uh grenadine and this is it's um it's a berry from um it's very nice it's very sweet very sweet we add it to lemonade or cocktails but if a child or someone has <span class=\"vocab-mark\" data-vkey=\"hiccups\" onclick=\"inspectVocab('hiccups')\">hiccups<\/span> we get them to drink a shot it's <span class=\"vocab-mark\" data-vkey=\"non-alcoholic\" onclick=\"inspectVocab('non-alcoholic')\">non-alcoholic<\/span> it's non-alcoholic and we get them to drink a shot and it <span class=\"vocab-mark\" data-vkey=\"soothe\" onclick=\"inspectVocab('soothe')\">soothes<\/span> their stomach it really works it really works um to help with the hiccups but they must they must do a shot they must do a lot quickly for it to work."
+ },
+ {
+  "id": "turn-135",
+  "speaker": "Donghyun",
+  "time": "23:32",
+  "html": "It's pomegranate <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"It's pomé grenade\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-136",
+  "speaker": "Louie",
+  "time": "23:34",
+  "html": "Yes <span class=\"vocab-mark\" data-vkey=\"pomegranate\" onclick=\"inspectVocab('pomegranate')\">pomegranate<\/span> sorry yes pomegranate and it's delicious as you can see here we we add it with lemonade to make a Shirley Temple and children love this."
+ },
+ {
+  "id": "turn-137",
+  "speaker": "Donghyun",
+  "time": "23:48",
+  "html": "It looks great. It looks."
+ },
+ {
+  "id": "turn-138",
+  "speaker": "Louie",
+  "time": "23:49",
+  "html": "Great. Yeah, yeah. It's terrific. And you can get this in if you want to try in most hotel bars, they will have <span class=\"vocab-mark\" data-vkey=\"grenadine\" onclick=\"inspectVocab('grenadine')\">grenadine<\/span> because grenadine is a very famous ingredient in cocktails. And it's just like sugar. It's just like sugar. It is sugar."
+ },
+ {
+  "id": "turn-139",
+  "speaker": "Donghyun",
+  "time": "24:09",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-140",
+  "speaker": "Louie",
+  "time": "24:11",
+  "html": "So the bars will have it even maybe some restaurants in South Korea may just have a bottle and you can try it with lemonade and it's very good. Very, very good. Yes."
+ },
+ {
+  "id": "turn-141",
+  "speaker": "Donghyun",
+  "time": "24:23",
+  "html": "Yes, yes. Because it's already sweet."
+ },
+ {
+  "id": "turn-142",
+  "speaker": "Louie",
+  "time": "24:25",
+  "html": "Yeah, so sweet. So sweet. You only need to put a little bit in a drink, a little bit."
+ },
+ {
+  "id": "turn-143",
+  "speaker": "Donghyun",
+  "time": "24:30",
+  "html": "So, yeah, it doesn't need more sugar."
+ },
+ {
+  "id": "turn-144",
+  "speaker": "Louie",
+  "time": "24:35",
+  "html": "Exactly. And it's actually the name of where I live. So I live in the Grenadines."
+ },
+ {
+  "id": "turn-145",
+  "speaker": "Donghyun",
+  "time": "24:42",
+  "html": "So this is."
+ },
+ {
+  "id": "turn-146",
+  "speaker": "Louie",
+  "time": "24:43",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"grenadine\" onclick=\"inspectVocab('grenadine')\">Grenadine<\/span>. Yes, I live in the Grenadines. The name is from the area. Because they used to make very sweet products, the grenadines, grenadine."
+ },
+ {
+  "id": "turn-147",
+  "speaker": "Donghyun",
+  "time": "24:53",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-148",
+  "speaker": "Louie",
+  "time": "24:54",
+  "html": "Yeah, it's where it's from. We have lots of pomegranates and stuff like that. Which is quite nice. Yeah, so the grenadines. Yeah, yeah. And do you ever have any <span class=\"vocab-mark\" data-vkey=\"digestion\" onclick=\"inspectVocab('digestion')\">digestion<\/span> problems? Do you have any digestion problems?"
+ },
+ {
+  "id": "turn-149",
+  "speaker": "Donghyun",
+  "time": "25:10",
+  "html": "No, I don't have."
+ },
+ {
+  "id": "turn-150",
+  "speaker": "Louie",
+  "time": "25:13",
+  "html": "Oh, good, good, good, good. Sometimes."
+ },
+ {
+  "id": "turn-151",
+  "speaker": "Donghyun",
+  "time": "25:15",
+  "html": "The problem was eating a lot."
+ },
+ {
+  "id": "turn-152",
+  "speaker": "Louie",
+  "time": "25:23",
+  "html": "Fair enough, fair enough. Me too, me too. I think I, I diet every week. And then I eat too much squid, octopus, chicken, So today I am dieting. So today I won't eat. I will not eat. Oh, really? Yeah, yeah, yeah. Today, one day a week, on a Wednesday, I do not eat. Oh."
+ },
+ {
+  "id": "turn-153",
+  "speaker": "Donghyun",
+  "time": "25:55",
+  "html": "You must be hungry. No."
+ },
+ {
+  "id": "turn-154",
+  "speaker": "Louie",
+  "time": "25:58",
+  "html": "No, no, no."
+ },
+ {
+  "id": "turn-155",
+  "speaker": "Donghyun",
+  "time": "26:00",
+  "html": "No. Is it okay?"
+ },
+ {
+  "id": "turn-156",
+  "speaker": "Louie",
+  "time": "26:02",
+  "html": "Yesterday, it's easy today because yesterday I had <span class=\"vocab-mark\" data-vkey=\"food-poisoning\" onclick=\"inspectVocab('food-poisoning')\">food poisoning<\/span>. Pardon? Yesterday I had food poisoning."
+ },
+ {
+  "id": "turn-157",
+  "speaker": "Donghyun",
+  "time": "26:13",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"food-poisoning\" onclick=\"inspectVocab('food-poisoning')\">Food poisoning<\/span>? Wow, it's very great expression."
+ },
+ {
+  "id": "turn-158",
+  "speaker": "Louie",
+  "time": "26:17",
+  "html": "Yeah, yeah. Well, it means when the food is, the food is bad and you get sick."
+ },
+ {
+  "id": "turn-159",
+  "speaker": "Donghyun",
+  "time": "26:24",
+  "html": "Okay, I."
+ },
+ {
+  "id": "turn-160",
+  "speaker": "Louie",
+  "time": "26:25",
+  "html": "See. Yeah, so I was awake all night. I."
+ },
+ {
+  "id": "turn-161",
+  "speaker": "Donghyun",
+  "time": "26:29",
+  "html": "Didn't go to sleep. Ah, <span class=\"vocab-mark\" data-vkey=\"food-poisoning\" onclick=\"inspectVocab('food-poisoning')\">food poisoning<\/span>. Yeah, you get, illness."
+ },
+ {
+  "id": "turn-162",
+  "speaker": "Louie",
+  "time": "26:33",
+  "html": "Yesterday, yeah."
+ },
+ {
+  "id": "turn-163",
+  "speaker": "Donghyun",
+  "time": "26:34",
+  "html": "Oh, really? Oh, I know."
+ },
+ {
+  "id": "turn-164",
+  "speaker": "Louie",
+  "time": "26:37",
+  "html": "Yeah, I started to feel sick. Sorry about."
+ },
+ {
+  "id": "turn-165",
+  "speaker": "Donghyun",
+  "time": "26:39",
+  "html": "That."
+ },
+ {
+  "id": "turn-166",
+  "speaker": "Louie",
+  "time": "26:40",
+  "html": "No, no, it's okay, it's okay. <span class=\"vocab-mark\" data-vkey=\"it-could-have-been-worse\" onclick=\"inspectVocab('it-could-have-been-worse')\">It could have been worse<\/span>. It could have been worse. But I... Oh, no, no, I didn't go to sleep last night because of my stomach. Oh."
+ },
+ {
+  "id": "turn-167",
+  "speaker": "Donghyun",
+  "time": "26:51",
+  "html": "Really? Oh, I didn't know."
+ },
+ {
+  "id": "turn-168",
+  "speaker": "Louie",
+  "time": "26:55",
+  "html": "That. It's okay. And so I was very, I knew I couldn't sleep, so it was okay. And then but now I feel great. Now I feel."
+ },
+ {
+  "id": "turn-169",
+  "speaker": "Donghyun",
+  "time": "27:07",
+  "html": "Great. Yeah, you're feeling any better?"
+ },
+ {
+  "id": "turn-170",
+  "speaker": "Louie",
+  "time": "27:10",
+  "html": "Oh, yeah, way better. Yeah, yeah, yeah, yeah."
+ },
+ {
+  "id": "turn-171",
+  "speaker": "Donghyun",
+  "time": "27:12",
+  "html": "Way better. Yeah."
+ },
+ {
+  "id": "turn-172",
+  "speaker": "Louie",
+  "time": "27:14",
+  "html": "But I think it's like <span class=\"vocab-mark\" data-vkey=\"grenadine\" onclick=\"inspectVocab('grenadine')\">grenadine<\/span> or... Angostura. So in Scotland, if you ever have a business card, Angostura, Scottish people, they love Angostura <span class=\"vocab-mark\" data-vkey=\"bitters\" onclick=\"inspectVocab('bitters')\">bitters<\/span>. This is Angostura bitters. And it's the salt and pepper for liquids. The salt and pepper. So when you want to add like deep flavors to a drink, right, you add drops of this. It's like salt and pepper seasoning for cocktails. But it's a <span class=\"vocab-mark\" data-vkey=\"digestion\" onclick=\"inspectVocab('digestion')\">digestive<\/span>. So it helps with your stomach. It really does. It helps with your, um, stomach and Scottish people love it. They absolutely love it. They get soda water and they put a few drops in. Soda water."
+ },
+ {
+  "id": "turn-173",
+  "speaker": "Donghyun",
+  "time": "28:13",
+  "html": "And a. Drops. Isn't this medicine."
+ },
+ {
+  "id": "turn-174",
+  "speaker": "Louie",
+  "time": "28:16",
+  "html": "Yes, it's like how can I say a <span class=\"vocab-mark\" data-vkey=\"tonic\" onclick=\"inspectVocab('tonic')\">tonic<\/span>. It's kind of like an old fashioned tonic. Yeah, old fashioned tonic. Yeah. So it's supposed to help It's like lots of good things, lots of good things in a bottle. It just so happens to help your stomach. It helps your stomach."
+ },
+ {
+  "id": "turn-175",
+  "speaker": "Donghyun",
+  "time": "28:40",
+  "html": "Oh."
+ },
+ {
+  "id": "turn-176",
+  "speaker": "Louie",
+  "time": "28:41",
+  "html": "Yeah, yeah. It's very old, very old. And And famous. Yes."
+ },
+ {
+  "id": "turn-177",
+  "speaker": "Donghyun",
+  "time": "28:48",
+  "html": "Yes. Because I looked it up and found out that it's used in cocktail."
+ },
+ {
+  "id": "turn-178",
+  "speaker": "Louie",
+  "time": "28:56",
+  "html": "Yes, it is used."
+ },
+ {
+  "id": "turn-179",
+  "speaker": "Donghyun",
+  "time": "28:57",
+  "html": "Cocktail. It's very weird because it looks like medicine."
+ },
+ {
+  "id": "turn-180",
+  "speaker": "Louie",
+  "time": "29:03",
+  "html": "Yes, well, well, the thing is, because it's used in a cocktail, however, in British culture, it was medicine. It was. So they use it in cocktails. But it's actually, we use it for medicine, like for to <span class=\"vocab-mark\" data-vkey=\"soothe\" onclick=\"inspectVocab('soothe')\">soothe<\/span> our stomach. So that's why they use it. That's why they use it. Because England, before like mass medicine, they would try to make their own medicine. They would try to make their own."
+ },
+ {
+  "id": "turn-181",
+  "speaker": "Donghyun",
+  "time": "29:37",
+  "html": "I think it's probably comes from natural ingredient."
+ },
+ {
+  "id": "turn-182",
+  "speaker": "Louie",
+  "time": "29:44",
+  "html": "Yes, it's made with star anise, cinnamon, yeah, it's made with 52 <span class=\"vocab-mark\" data-vkey=\"herbs-and-spices\" onclick=\"inspectVocab('herbs-and-spices')\">herbs and spices<\/span>, I believe."
+ },
+ {
+  "id": "turn-183",
+  "speaker": "Donghyun",
+  "time": "29:55",
+  "html": "52, you can remember that? Oh."
+ },
+ {
+  "id": "turn-184",
+  "speaker": "Louie",
+  "time": "29:58",
+  "html": "Yeah, yeah, yeah, for sure. Yeah, and And in the old days, like, for example, my grandmother, on my dad's side, she doesn't know anything about cocktails. She knows nothing. But she has this in the house for her stomach."
+ },
+ {
+  "id": "turn-185",
+  "speaker": "Donghyun",
+  "time": "30:17",
+  "html": "Oh, I see. Yeah, so, yeah, what I said, yeah, it's very similar green plum <span class=\"vocab-mark\" data-vkey=\"syrup\" onclick=\"inspectVocab('syrup')\">syrup<\/span> in Korea. Yeah. Everyone has green syrup, yeah, green plum syrup in their home."
+ },
+ {
+  "id": "turn-186",
+  "chapterId": "chap-7",
+  "chapterTitle": "Chapter VII • Your Mother's Own Spin",
+  "speaker": "Louie",
+  "time": "30:37",
+  "html": "And what is your favorite dish made by your mother? What's your favorite dish."
+ },
+ {
+  "id": "turn-187",
+  "speaker": "Donghyun",
+  "time": "30:44",
+  "html": "Made by your mother? My mother good at cooking Korean food. Yeah. Like all Koreans, but it's very little different each other. Even though they are all Koreans, but yeah, my mother's taste is a little different yeah yeah it's not yeah yeah it's not about good taste yeah you know yeah everyone has hand hand taste you know what what does it mean yeah cook each cookers make different dishes with same ingredients."
+ },
+ {
+  "id": "turn-188",
+  "speaker": "Louie",
+  "time": "31:51",
+  "html": "Yeah. Each cook, each cook."
+ },
+ {
+  "id": "turn-189",
+  "speaker": "Donghyun",
+  "time": "31:54",
+  "html": "Yeah. Each cook."
+ },
+ {
+  "id": "turn-190",
+  "speaker": "Louie",
+  "time": "31:56",
+  "html": "Has <span class=\"vocab-mark\" data-vkey=\"have-your-own-spin\" onclick=\"inspectVocab('have-your-own-spin')\">their own spin<\/span>. So we say they have their own spin."
+ },
+ {
+  "id": "turn-191",
+  "speaker": "Donghyun",
+  "time": "32:00",
+  "html": "Ah, <span class=\"vocab-mark\" data-vkey=\"have-your-own-spin\" onclick=\"inspectVocab('have-your-own-spin')\">own spin<\/span>."
+ },
+ {
+  "id": "turn-192",
+  "speaker": "Louie",
+  "time": "32:02",
+  "html": "Yeah, it's like your style. Okay, so for instance, yeah, spin. So, one second. My, mother has <span class=\"vocab-mark\" data-vkey=\"have-your-own-spin\" onclick=\"inspectVocab('have-your-own-spin')\">her own spin<\/span> on Korean Korean <span class=\"vocab-mark\" data-vkey=\"cuisine\" onclick=\"inspectVocab('cuisine')\">cuisine<\/span>. Korean cuisine. Yeah, she has her own spin."
+ },
+ {
+  "id": "turn-193",
+  "speaker": "Donghyun",
+  "time": "32:36",
+  "html": "Yes, right. So, I love Korean food, like a lot of Korean soup, very hot soup. Yeah, so I think it tastes different depending on who makes it. So I love my mother's Korean food. So it's not, it's not unique. It's very common Korean food. Yeah. I really want to eat my mother's dishes."
+ },
+ {
+  "id": "turn-194",
+  "chapterId": "chap-8",
+  "chapterTitle": "Chapter VIII • Sunday Roast & Real Gravy",
+  "speaker": "Louie",
+  "time": "33:17",
+  "html": "Yeah. I like my mother's <span class=\"vocab-mark\" data-vkey=\"sunday-roast\" onclick=\"inspectVocab('sunday-roast')\">roast dinner<\/span>. My mother's roast dinner."
+ },
+ {
+  "id": "turn-195",
+  "speaker": "Donghyun",
+  "time": "33:23",
+  "html": "Is... <span class=\"vocab-mark\" data-vkey=\"sunday-roast\" onclick=\"inspectVocab('sunday-roast')\">Roast dinner<\/span>? What is that?"
+ },
+ {
+  "id": "turn-196",
+  "speaker": "Louie",
+  "time": "33:25",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"sunday-roast\" onclick=\"inspectVocab('sunday-roast')\">Roast dinner<\/span> is a meal that you cook at Christmas. So it's you get either chicken."
+ },
+ {
+  "id": "turn-197",
+  "speaker": "Donghyun",
+  "time": "33:35",
+  "html": "Beef."
+ },
+ {
+  "id": "turn-198",
+  "speaker": "Louie",
+  "time": "33:36",
+  "html": "Pork, and you put it in the oven. You put it in the oven. We call it a <span class=\"vocab-mark\" data-vkey=\"sunday-roast\" onclick=\"inspectVocab('sunday-roast')\">Sunday roast<\/span> because normally we eat it on Sunday. And here we go. So a Sunday roast. It looks like this. And it's very common in America and England, but more in England. Sunday roast. So you have potatoes, carrots, peas, Yorkshire pudding, which is this part here, Yorkshire pudding. It's flour and butter and you just bake it. Brussels sprouts, big, big pieces of meat and potatoes. Your mother will cook lots, lots and lots. And you will be so full on a Sunday."
+ },
+ {
+  "id": "turn-199",
+  "speaker": "Donghyun",
+  "time": "34:33",
+  "html": "Ah, yeah, this is exactly the same as I've been making for my wife recently. We can eat roast meat, beef and chicken or pork, so I just roasted all meat and vegetables like this."
+ },
+ {
+  "id": "turn-200",
+  "speaker": "Louie",
+  "time": "35:29",
+  "html": "And do you make <span class=\"vocab-mark\" data-vkey=\"gravy\" onclick=\"inspectVocab('gravy')\">gravy<\/span>? Do you make gravy?"
+ },
+ {
+  "id": "turn-201",
+  "speaker": "Donghyun",
+  "time": "35:34",
+  "html": "No."
+ },
+ {
+  "id": "turn-202",
+  "speaker": "Louie",
+  "time": "35:49",
+  "html": "In England, we make it from the <span class=\"vocab-mark\" data-vkey=\"leftovers\" onclick=\"inspectVocab('leftovers')\">leftovers<\/span> of the roast. So the bits that are like really cooked, we get and we smash it."
+ },
+ {
+  "id": "turn-203",
+  "speaker": "Donghyun",
+  "time": "36:06",
+  "html": "Ah, I see."
+ },
+ {
+  "id": "turn-204",
+  "speaker": "Louie",
+  "time": "36:08",
+  "html": "And we add water and onions and we fry it in a pan. Maybe a little bit of flour to <span class=\"vocab-mark\" data-vkey=\"thicken\" onclick=\"inspectVocab('thicken')\">thicken<\/span>. Some."
+ },
+ {
+  "id": "turn-205",
+  "speaker": "Donghyun",
+  "time": "36:17",
+  "html": "Flour. Using juices from meat and vegetables."
+ },
+ {
+  "id": "turn-206",
+  "speaker": "Louie",
+  "time": "36:23",
+  "html": "Not just the juices, but for example, the bits that have that cooked too much, the bits that cooked too much, we get it and we smash. Bits of the bits of the chicken, bits of the pork, we take it off and we crush it and we add bits of the vegetables, we crush it. And then we add a little bit of water, onions, very important onions, because you get the sweetness from the onions. And then a little bit of flour and you mix it in a frying pan and it makes the sauce here."
+ },
+ {
+  "id": "turn-207",
+  "speaker": "Donghyun",
+  "time": "37:04",
+  "html": "That is <span class=\"vocab-mark\" data-vkey=\"gravy\" onclick=\"inspectVocab('gravy')\">gravy<\/span>."
+ },
+ {
+  "id": "turn-208",
+  "speaker": "Louie",
+  "time": "37:06",
+  "html": "Yes, yes. It makes the sauce here. You can buy it. That will have salt in. That will have salt."
+ },
+ {
+  "id": "turn-209",
+  "speaker": "Donghyun",
+  "time": "37:13",
+  "html": "In. Not sauce. Yeah."
+ },
+ {
+  "id": "turn-210",
+  "speaker": "Louie",
+  "time": "37:15",
+  "html": "You can make it from the actual dinner. You can make it from the actual dinner. Just, onions, water, flour to <span class=\"vocab-mark\" data-vkey=\"thicken\" onclick=\"inspectVocab('thicken')\">thicken<\/span> it up."
+ },
+ {
+  "id": "turn-211",
+  "speaker": "Donghyun",
+  "time": "37:24",
+  "html": "Oh. Oh, yeah, I think that is one of the sauces. So I think the recipe is not the same."
+ },
+ {
+  "id": "turn-212",
+  "speaker": "Louie",
+  "time": "37:39",
+  "html": "It's very easy, very easy, for example, if we go to all. Maybe they have a picture here. So you can see you just."
+ },
+ {
+  "id": "turn-213",
+  "speaker": "Donghyun",
+  "time": "37:51",
+  "html": "Flip."
+ },
+ {
+  "id": "turn-214",
+  "speaker": "Louie",
+  "time": "37:52",
+  "html": "It. Yes, yes. All the bits of the chicken or the meat, for example, the bum or the wings, the little bits you don't use, you just crunch up. Okay. Yeah, so here they have I'll send it to you. This is Jamie Oliver as well, so it'll be pretty good."
+ },
+ {
+  "id": "turn-215",
+  "speaker": "Donghyun",
+  "time": "38:12",
+  "html": "Oh, Jamie Oliver right now, I know him."
+ },
+ {
+  "id": "turn-216",
+  "speaker": "Louie",
+  "time": "38:16",
+  "html": "He probably puts salt in his. Yeah, plain fact, they even put wine inside."
+ },
+ {
+  "id": "turn-217",
+  "speaker": "Donghyun",
+  "time": "38:21",
+  "html": "Wine. Wine inside."
+ },
+ {
+  "id": "turn-218",
+  "speaker": "Louie",
+  "time": "38:24",
+  "html": "Yep, no salt in his recipe, I believe. Okay. Yeah, no salt. I'll put it into the chat. But yeah, it's very common. Flour and onions are the most important bit."
+ },
+ {
+  "id": "turn-219",
+  "speaker": "Donghyun",
+  "time": "38:38",
+  "html": "Okay, onion is very important for that. Ah, I see. That's great information."
+ },
+ {
+  "id": "turn-220",
+  "speaker": "Louie",
+  "time": "38:48",
+  "html": "And every mom makes the <span class=\"vocab-mark\" data-vkey=\"gravy\" onclick=\"inspectVocab('gravy')\">gravy<\/span> different. Every mom."
+ },
+ {
+  "id": "turn-221",
+  "speaker": "Donghyun",
+  "time": "38:54",
+  "html": "Ah, yeah, <span class=\"vocab-mark\" data-vkey=\"couldn-t-agree-more\" onclick=\"inspectVocab('couldn-t-agree-more')\">couldn't agree more<\/span>."
+ },
+ {
+  "id": "turn-222",
+  "speaker": "Louie",
+  "time": "38:59",
+  "html": "Yeah, yeah, yeah. So you can never make enough. We always run out. We always <span class=\"vocab-mark\" data-vkey=\"run-out-of\" onclick=\"inspectVocab('run-out-of')\">run out of<\/span> <span class=\"vocab-mark\" data-vkey=\"gravy\" onclick=\"inspectVocab('gravy')\">gravy<\/span>. And does your wife have a sweet tooth?"
+ },
+ {
+  "id": "turn-223",
+  "speaker": "Louie",
+  "time": "39:23",
+  "html": "<em class=\"text-stone-500\">(A short part of our conversation is not included here.)<\/em>"
+ },
+ {
+  "id": "turn-224",
+  "chapterId": "chap-9",
+  "chapterTitle": "Chapter IX • Steak, Sandwiches & Cheeseburgers",
+  "speaker": "Louie",
+  "time": "40:11",
+  "html": "So what meat do you normally cook? Do you normally cook steak?"
+ },
+ {
+  "id": "turn-225",
+  "speaker": "Donghyun",
+  "time": "40:19",
+  "html": "Yes, steak, because, you know, beef is very easy to cook. Yeah, very quick, quick, yeah, gross, gross."
+ },
+ {
+  "id": "turn-226",
+  "speaker": "Louie",
+  "time": "40:37",
+  "html": "How do you cook your steak? How do you like to cook your steak?"
+ },
+ {
+  "id": "turn-227",
+  "speaker": "Donghyun",
+  "time": "40:41",
+  "html": "Ah, I ordered very narrow. They were thin, thin, thin meat."
+ },
+ {
+  "id": "turn-228",
+  "speaker": "Louie",
+  "time": "40:52",
+  "html": "Yes, yes."
+ },
+ {
+  "id": "turn-229",
+  "speaker": "Donghyun",
+  "time": "40:53",
+  "html": "So, yeah, I can boil the very quickly. Yeah, you know, steak is a little bit quite, quite thick <span class=\"asr-fix-pill\" title=\"Note-taker mishearing\">✨ Fixed <span class=\"text-stone-400\">(note-taker wrote: \"a little bit quiet, quiet thick\")<\/span><\/span>. Yeah, I'm not good at cooking, so I can't make well."
+ },
+ {
+  "id": "turn-230",
+  "speaker": "Louie",
+  "time": "41:12",
+  "html": "Well, I hear that South Korea loves steak."
+ },
+ {
+  "id": "turn-231",
+  "speaker": "Donghyun",
+  "time": "41:18",
+  "html": "Ah, yeah. Yes, yes."
+ },
+ {
+  "id": "turn-232",
+  "speaker": "Louie",
+  "time": "41:23",
+  "html": "In England, we love steak. We love our steak <span class=\"vocab-mark\" data-vkey=\"medium-rare\" onclick=\"inspectVocab('medium-rare')\">medium rare<\/span>."
+ },
+ {
+  "id": "turn-233",
+  "speaker": "Donghyun",
+  "time": "41:36",
+  "html": "Or rare. <span class=\"vocab-mark\" data-vkey=\"medium-rare\" onclick=\"inspectVocab('medium-rare')\">Medium rare<\/span>. Yeah, I love medium. Yeah, but my wife is like well done. So, yeah, just, yeah, give up."
+ },
+ {
+  "id": "turn-234",
+  "speaker": "Louie",
+  "time": "41:56",
+  "html": "Does your wife like bread? Does she like bread?"
+ },
+ {
+  "id": "turn-235",
+  "speaker": "Donghyun",
+  "time": "41:59",
+  "html": "Pure bread, sweet, yeah, she love it."
+ },
+ {
+  "id": "turn-236",
+  "speaker": "Louie",
+  "time": "42:04",
+  "html": "Does she like steak sandwiches? Steak."
+ },
+ {
+  "id": "turn-237",
+  "speaker": "Donghyun",
+  "time": "42:08",
+  "html": "Sandwiches, oh, I don't know, she, have experience about steak sandwich."
+ },
+ {
+  "id": "turn-238",
+  "speaker": "Louie",
+  "time": "42:19",
+  "html": "It's very good. If she likes eating steak and she wants something a bit different, having a steak sandwich is amazing."
+ },
+ {
+  "id": "turn-239",
+  "speaker": "Donghyun",
+  "time": "42:30",
+  "html": "Amazing. Oh, I see."
+ },
+ {
+  "id": "turn-240",
+  "speaker": "Louie",
+  "time": "42:33",
+  "html": "It's, here we go. Obviously, Can I not move that? Oh, here we go. Obviously, well done, but it would look like something like this."
+ },
+ {
+  "id": "turn-241",
+  "speaker": "Donghyun",
+  "time": "42:49",
+  "html": "Wow, it looks great."
+ },
+ {
+  "id": "turn-242",
+  "speaker": "Louie",
+  "time": "42:52",
+  "html": "Yeah, yeah. If she wants something like a change, a steak sandwich on sourdough bread is fantastic, absolutely fantastic. And mushrooms as well, steak and..."
+ },
+ {
+  "id": "turn-243",
+  "speaker": "Louie",
+  "time": "43:12",
+  "html": "<em class=\"text-stone-500\">(A short part of our conversation is not included here.)<\/em>"
+ },
+ {
+  "id": "turn-244",
+  "speaker": "Louie",
+  "time": "43:55",
+  "html": "Yes i have a cheeseburger restaurant near me and it's exceptional it's very good the the bun is perfect the bun is perfect and it's how much is it one burger is one dollar fifty one us dollar fifty yeah very rare in vietnam to have a cheap cheeseburger and it's fantastic and a young lady she owns the restaurant she's 24 and she owns the you know she has the restaurant and she works alone she works i don't know 17 hours a day uh yes yes it's a new restaurant a new restaurant very small and but the cheeseburgers um are fantastic they're absolutely yes yes."
+ },
+ {
+  "id": "turn-245",
+  "speaker": "Donghyun",
+  "time": "44:55",
+  "html": "I really want to go there wow must be doing very well."
+ },
+ {
+  "id": "turn-246",
+  "speaker": "Louie",
+  "time": "45:00",
+  "html": "Well vietnamese people don't like cheeseburgers."
+ },
+ {
+  "id": "turn-247",
+  "speaker": "Donghyun",
+  "time": "45:05",
+  "html": "Oh really."
+ },
+ {
+  "id": "turn-248",
+  "speaker": "Louie",
+  "time": "45:07",
+  "html": "My girlfriend does not like cheeseburgers my girlfriend does not like western food she doesn't like other countries food oh really yeah it's very difficult very difficult."
+ },
+ {
+  "id": "turn-249",
+  "speaker": "Donghyun",
+  "time": "45:20",
+  "html": "Your girlfriend is vietnamese."
+ },
+ {
+  "id": "turn-250",
+  "speaker": "Louie",
+  "time": "45:22",
+  "html": "Yes yes."
+ },
+ {
+  "id": "turn-251",
+  "speaker": "Donghyun",
+  "time": "45:24",
+  "html": "Vietnamese like bánh mì yeah they like very um similar sandwich but they don't like um cheeseburger."
+ },
+ {
+  "id": "turn-252",
+  "speaker": "Louie",
+  "time": "45:38",
+  "html": "Well i think first of all they do not like cheese they don't like cheese that's a huge thing."
+ },
+ {
+  "id": "turn-253",
+  "speaker": "Donghyun",
+  "time": "45:48",
+  "html": "Then."
+ },
+ {
+  "id": "turn-254",
+  "speaker": "Louie",
+  "time": "45:49",
+  "html": "Then they don't like the bun they don't like the bun and they don't like the <span class=\"vocab-mark\" data-vkey=\"minced-meat\" onclick=\"inspectVocab('minced-meat')\">minced meat<\/span> they don't like minced meat as well."
+ },
+ {
+  "id": "turn-255",
+  "speaker": "Donghyun",
+  "time": "45:59",
+  "html": "Yes yes okay very."
+ },
+ {
+  "id": "turn-256",
+  "speaker": "Louie",
+  "time": "46:02",
+  "html": "Unusual normally they want the chicken on the bone."
+ },
+ {
+  "id": "turn-257",
+  "speaker": "Donghyun",
+  "time": "46:07",
+  "html": "I get it."
+ },
+ {
+  "id": "turn-258",
+  "chapterId": "chap-10",
+  "chapterTitle": "Chapter X • Travelling With a Partner",
+  "speaker": "Louie",
+  "time": "46:08",
+  "html": "Yeah yeah um but she's very difficult to travel with just because of the food so when we go to um another country she will not eat food."
+ },
+ {
+  "id": "turn-259",
+  "speaker": "Donghyun",
+  "time": "46:21",
+  "html": "Wow what does she eat."
+ },
+ {
+  "id": "turn-260",
+  "speaker": "Louie",
+  "time": "46:27",
+  "html": "What does she eat? She will eat in, for example, in Thailand, in Malaysia, we went to a Vietnamese restaurant."
+ },
+ {
+  "id": "turn-261",
+  "speaker": "Donghyun",
+  "time": "46:42",
+  "html": "Okay, I see. Oh, you should search Vietnamese restaurant anywhere."
+ },
+ {
+  "id": "turn-262",
+  "speaker": "Louie",
+  "time": "46:49",
+  "html": "Yeah, it's very difficult to travel with her. And they also do one other thing. So when in Vietnam, they squat, right? They squat. Do you know <span class=\"vocab-mark\" data-vkey=\"squat\" onclick=\"inspectVocab('squat')\">squats<\/span>, the word? Like when you're in a gym."
+ },
+ {
+  "id": "turn-263",
+  "speaker": "Donghyun",
+  "time": "47:11",
+  "html": "Yes, <span class=\"vocab-mark\" data-vkey=\"squat\" onclick=\"inspectVocab('squat')\">squat<\/span>."
+ },
+ {
+  "id": "turn-264",
+  "speaker": "Louie",
+  "time": "47:13",
+  "html": "Yes. So people, when they get tired, they don't sit down on a chair. They <span class=\"vocab-mark\" data-vkey=\"squat\" onclick=\"inspectVocab('squat')\">squat<\/span>. However, when I'm with my girlfriend, when we go on the, on the metro or the underground, you know, she doesn't have a metro in Vietnam. There's no metro. So, when she gets tired, she will squat. But on the metro, but it's busy. It's busy. And if you, if you sit, if you like sit down on the metro, people will fall over you. They will fall over you. Because you're low. Because."
+ },
+ {
+  "id": "turn-265",
+  "speaker": "Donghyun",
+  "time": "47:55",
+  "html": "There is no chair."
+ },
+ {
+  "id": "turn-266",
+  "speaker": "Louie",
+  "time": "47:56",
+  "html": "Oh, yeah, there's no chair. So normally in Korea or England, we would stand, right? You would stand."
+ },
+ {
+  "id": "turn-267",
+  "speaker": "Donghyun",
+  "time": "48:04",
+  "html": "Right? That's right. But."
+ },
+ {
+  "id": "turn-268",
+  "speaker": "Louie",
+  "time": "48:05",
+  "html": "Because she doesn't have the underground or the metro, she will <span class=\"vocab-mark\" data-vkey=\"squat\" onclick=\"inspectVocab('squat')\">squat<\/span>. She'll be too low and people will fall over her. So I have to pull her up. I have to pull her up and say, no, no, no, you can't do this here. You're going to get hurt. You're going to get hurt. Because the train is like this, right? When you're standing, it's like this."
+ },
+ {
+  "id": "turn-269",
+  "speaker": "Donghyun",
+  "time": "48:29",
+  "html": "Yes, yes, yes."
+ },
+ {
+  "id": "turn-270",
+  "speaker": "Louie",
+  "time": "48:31",
+  "html": "And so she's very difficult to travel with. She's very Vietnamese, very, very."
+ },
+ {
+  "id": "turn-271",
+  "speaker": "Donghyun",
+  "time": "48:37",
+  "html": "Wow, but yeah, I can't understand why they do <span class=\"vocab-mark\" data-vkey=\"squat\" onclick=\"inspectVocab('squat')\">squat<\/span> in metro."
+ },
+ {
+  "id": "turn-272",
+  "speaker": "Louie",
+  "time": "48:48",
+  "html": "Why they do it in Vietnam is because they used to, they used to work in close to the ground. So you want to be close to the ground, but not on the floor because the floor is wet. The floor is wet. From right, like the rice fields are planting rice. And also working on the streets, you don't want to be on the floor, but you want to be close. So they're raised to squat. So they can, um, be comfortable. And they use it as a chair. So they use it as a chair. So when they're tired, so when they're traveling and they've been walking around, they don't want to sit down. They want to squat. And yes, yes. For example, she <span class=\"vocab-mark\" data-vkey=\"squat\" onclick=\"inspectVocab('squat')\">squats<\/span> in her sleep."
+ },
+ {
+  "id": "turn-273",
+  "speaker": "Louie",
+  "time": "49:43",
+  "html": "<em class=\"text-stone-500\">(A short part of our conversation is not included here.)<\/em>"
+ },
+ {
+  "id": "turn-274",
+  "speaker": "Louie",
+  "time": "50:32",
+  "html": "<em class=\"text-stone-500\">(A short part of our conversation is not included here.)<\/em>"
+ },
+ {
+  "id": "turn-275",
+  "speaker": "Louie",
+  "time": "52:30",
+  "html": "There is nothing better than family traveling. The holidays are real holidays. Really amazing. That's why I love going to Japan with my sister's children. And like I said before, next year I think we're going to Seoul on a family holiday. Which is going to be amazing."
+ },
+ {
+  "id": "turn-276",
+  "speaker": "Donghyun",
+  "time": "53:29",
+  "html": "Amazing."
+ },
+ {
+  "id": "turn-277",
+  "speaker": "Louie",
+  "time": "53:30",
+  "html": "Yes, yes, yes. I can't wait. And the children, we do want the children want to do. You know, like the plans. And so it's really fun."
+ },
+ {
+  "id": "turn-278",
+  "speaker": "Donghyun",
+  "time": "53:42",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-279",
+  "speaker": "Louie",
+  "time": "53:44",
+  "html": "Yeah, yeah. Because you get to go to theme parks. You get to go to more childish things. It's great. It's really good."
+ },
+ {
+  "id": "turn-280",
+  "speaker": "Louie",
+  "time": "54:11",
+  "html": "Thank you very much. I have to run to my next session. I've got next session."
+ },
+ {
+  "id": "turn-281",
+  "speaker": "Donghyun",
+  "time": "54:16",
+  "html": "Yes. Oh, yeah. And I should change our class time because, yeah, our <span class=\"vocab-mark\" data-vkey=\"plumber\" onclick=\"inspectVocab('plumber')\">plumber<\/span>, are going to come over at 10 o'clock. So, yeah, I think we should reschedule. Yeah, yeah, at."
+ },
+ {
+  "id": "turn-282",
+  "speaker": "Louie",
+  "time": "54:37",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"at-your-convenience\" onclick=\"inspectVocab('at-your-convenience')\">Your convenience<\/span>, at your pleasure. Honestly, put it whenever you like."
+ }
+];
+
+    const STUDENT_STRENGTHS = [
+ {
+  "time": "07:35",
+  "phrase": "\"It looks durian.\"",
+  "note": "A quick, clever comparison. (Add 'like': 'It looks LIKE durian'.)"
+ },
+ {
+  "time": "16:06",
+  "phrase": "\"i have never been to europe\"",
+  "note": "Perfect present perfect for life experience."
+ },
+ {
+  "time": "20:03",
+  "phrase": "\"when we have a lot of food\"",
+  "note": "You explained a Korean tradition (매실청) in English. Great client story!"
+ },
+ {
+  "time": "28:48",
+  "phrase": "\"it's used in cocktail\"",
+  "note": "A correct passive: 'it's used in cocktails'."
+ },
+ {
+  "time": "29:37",
+  "phrase": "\"I think it's probably comes from natural ingredient\"",
+  "note": "Good guess, and it was right: 52 herbs and spices!"
+ },
+ {
+  "time": "32:36",
+  "phrase": "\"I think it tastes different depending on who makes it.\"",
+  "note": "A perfect B2 sentence. 'Depending on who makes it' is excellent."
+ },
+ {
+  "time": "38:54",
+  "phrase": "\"couldn't agree more\"",
+  "note": "Native-level reaction. Use this one with clients."
+ },
+ {
+  "time": "54:16",
+  "phrase": "\"I think we should reschedule\"",
+  "note": "Polite and professional."
+ }
+];
+
+    const GENTLE_POLISHES = [
+ {
+  "time": "04:27",
+  "topic": "stay healthy",
+  "said": "I really want to remain my health condition",
+  "natural": "I really want to stay healthy.",
+  "why": "'stay healthy' is the natural phrase."
+ },
+ {
+  "time": "12:59",
+  "topic": "go abroad",
+  "said": "when she retired she go to abroad",
+  "natural": "When she retires, she wants to go abroad.",
+  "why": "No 'to' before abroad; present tense after 'when' for the future."
+ },
+ {
+  "time": "14:08",
+  "topic": "she doesn't like",
+  "said": "She don't doesn't like staying hotel",
+  "natural": "She doesn't like staying in hotels.",
+  "why": "You corrected yourself! Just add IN."
+ },
+ {
+  "time": "14:08",
+  "topic": "sensitive",
+  "said": "the condition is very very important for her",
+  "natural": "The room has to be really nice for her.",
+  "why": "'condition' sounds medical here."
+ },
+ {
+  "time": "20:47",
+  "topic": "make / makes",
+  "said": "every grandmother make green plum",
+  "natural": "Every grandmother makes green plum syrup.",
+  "why": "every + singular verb (+s)."
+ },
+ {
+  "time": "21:27",
+  "topic": "grandchildren",
+  "said": "take this green plum syrup yeah to yeah grandkids",
+  "natural": "The grandmother gives this green plum syrup to her grandkids.",
+  "why": "GIVE something to someone."
+ },
+ {
+  "time": "30:44",
+  "topic": "good at",
+  "said": "My mother good at cooking Korean food.",
+  "natural": "My mother is good at cooking Korean food.",
+  "why": "Don't forget 'is'."
+ },
+ {
+  "time": "30:44",
+  "topic": "each cook",
+  "said": "each cookers make different dishes with same ingredients",
+  "natural": "Each cook makes different dishes with the same ingredients.",
+  "why": "A cooker is a machine; a cook is a person!"
+ },
+ {
+  "time": "41:36",
+  "topic": "well done",
+  "said": "my wife is like well done",
+  "natural": "My wife likes hers well done.",
+  "why": "'likes', not 'is like'."
+ },
+ {
+  "time": "46:42",
+  "topic": "have to look for",
+  "said": "you should search Vietnamese restaurant anywhere",
+  "natural": "You have to look for a Vietnamese restaurant everywhere.",
+  "why": "look FOR; everywhere = in all places."
+ }
+];
+
+    const ASR_FIXES = [
+ {
+  "time": "06:19",
+  "speaker": "Donghyun",
+  "wrong": "We're a day. We're a day now.",
+  "right": "Where are they? Where are they now?",
+  "note": "'Where are they?', not 'We're a day'. 😄"
+ },
+ {
+  "time": "06:41",
+  "speaker": "Louie",
+  "wrong": "Red fruits",
+  "right": "breadfruits",
+  "note": "breadfruit: a big green tropical fruit."
+ },
+ {
+  "time": "07:02",
+  "speaker": "Donghyun",
+  "wrong": "Brad's food",
+  "right": "Breadfruit",
+  "note": "The note-taker thought it was food for Brad!"
+ },
+ {
+  "time": "07:04",
+  "speaker": "Louie",
+  "wrong": "He looks like a dragon to me",
+  "right": "It looks like a dragon to me",
+  "note": "Breadfruit has a skin like a dragon's egg."
+ },
+ {
+  "time": "20:33",
+  "speaker": "Louie",
+  "wrong": "Asis Asis",
+  "right": "Anise? Anise?",
+  "note": "Star anise is a sweet spice."
+ },
+ {
+  "time": "20:47",
+  "speaker": "Donghyun",
+  "wrong": "Stannis",
+  "right": "Star anise",
+  "note": "star anise /ˈæn.ɪs/."
+ },
+ {
+  "time": "21:27",
+  "speaker": "Donghyun",
+  "wrong": "green from syrup",
+  "right": "green plum syrup",
+  "note": "매실청 (maesil-cheong)."
+ },
+ {
+  "time": "23:32",
+  "speaker": "Donghyun",
+  "wrong": "It's pomé grenade",
+  "right": "It's pomegranate",
+  "note": "You found the right word yourself!"
+ },
+ {
+  "time": "40:53",
+  "speaker": "Donghyun",
+  "wrong": "a little bit quiet, quiet thick",
+  "right": "a little bit quite, quite thick",
+  "note": "'quite' /kwaɪt/, not 'quiet' /ˈkwaɪ.ət/."
+ }
+];
+
+    const CULTURAL_PLACES = [
+ {
+  "meta": "05:58 – 09:48",
+  "badge": "Caribbean",
+  "title": "1. Breadfruit for eggs",
+  "desc": "Louie's garden in the Caribbean has mangoes, bananas and breadfruit. Neighbours take the breadfruit and leave eggs, fish or avocados.",
+  "quote": "\"I have breadfruit all year round, so I can swap it.\"",
+  "tags": [
+   "breadfruit",
+   "swap",
+   "volcanic-soil"
+  ]
+ },
+ {
+  "meta": "16:31 – 19:42",
+  "badge": "Italy",
+  "title": "2. Limoncello",
+  "desc": "A cold, sweet lemon liqueur from the freezer. In Italy, restaurants often give it to you free after dinner to relax your stomach.",
+  "quote": "\"You keep it in the freezer.\"",
+  "tags": [
+   "limoncello",
+   "digestion"
+  ]
+ },
+ {
+  "meta": "19:42 – 21:55",
+  "badge": "Korea",
+  "title": "3. Green plum syrup",
+  "desc": "매실청! Every Korean grandmother makes it, and grandkids drink it when they are too full. A lovely story to tell at a client dinner.",
+  "quote": "\"Every grandmother make green plum.\"",
+  "tags": [
+   "concentrated",
+   "syrup"
+  ]
+ },
+ {
+  "meta": "26:40 – 30:37",
+  "badge": "Scotland",
+  "title": "4. Angostura bitters",
+  "desc": "Made with herbs and spices. Today it is in cocktails, but British grandmothers kept it at home for their stomachs.",
+  "quote": "\"It's the salt and pepper for liquids.\"",
+  "tags": [
+   "bitters",
+   "tonic"
+  ]
+ },
+ {
+  "meta": "33:17 – 38:59",
+  "badge": "England",
+  "title": "5. The Sunday roast",
+  "desc": "Meat, potatoes, carrots, peas, Yorkshire pudding and lots of gravy. For gravy: crush the crispy bits, add onions, water and a little flour.",
+  "quote": "\"Every mom makes the gravy different.\"",
+  "tags": [
+   "sunday-roast",
+   "gravy",
+   "thicken"
+  ]
+ }
+];
+
+    const QUIZ_QUESTIONS = [
+ {
+  "q": "1. Your mother-in-law rents a small garden for vegetables. It's an ______.",
+  "options": [
+   "allotment",
+   "apartment",
+   "appointment"
+  ],
+  "correct": 0,
+  "explain": "allotment = small rented land for growing food."
+ },
+ {
+  "q": "2. When we retire, we want to ______.",
+  "options": [
+   "go to abroad",
+   "go abroad",
+   "going abroad"
+  ],
+  "correct": 1,
+  "explain": "No 'to' before abroad."
+ },
+ {
+  "q": "3. Green plum syrup is good for your ______.",
+  "options": [
+   "direction",
+   "dessert",
+   "digestion"
+  ],
+  "correct": 2,
+  "explain": "digestion = 소화."
+ },
+ {
+  "q": "4. My mother has her own ______ on kimchi stew.",
+  "options": [
+   "spin",
+   "hand",
+   "skin"
+  ],
+  "correct": 0,
+  "explain": "her own spin = her own style."
+ },
+ {
+  "q": "5. \"This is the best steak in Seoul.\" \"I ______!\"",
+  "options": [
+   "could agree more",
+   "couldn't agree more",
+   "don't agree more"
+  ],
+  "correct": 1,
+  "explain": "= I agree 100%."
+ },
+ {
+  "q": "6. Add a little flour to ______ the gravy.",
+  "options": [
+   "thick",
+   "think",
+   "thicken"
+  ],
+  "correct": 2,
+  "explain": "thicken = make thicker."
+ },
+ {
+  "q": "7. We always ______ gravy at Christmas!",
+  "options": [
+   "run out of",
+   "run away",
+   "run off to"
+  ],
+  "correct": 0,
+  "explain": "run out of = have no more."
+ },
+ {
+  "q": "8. Please choose any time, ______.",
+  "options": [
+   "at your convenient",
+   "at your convenience",
+   "in your convenience"
+  ],
+  "correct": 1,
+  "explain": "A very polite business phrase."
+ }
+];
+
+    const FLASHCARD_KEYS = ["allotment", "digestion", "have-your-own-spin", "gravy", "limoncello", "bucket-list", "soothe", "couldn-t-agree-more", "run-out-of", "at-your-convenience", "concentrated", "swap", "food-poisoning", "medium-rare"];
+
+    // =========================================================================
+    // CORE APPLICATION ENGINE (DO NOT REMOVE)
+    // =========================================================================
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • Conversation & Vocabulary`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Flagged`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🌸 ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      if (typeof tippy === 'function') initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || item.es || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || item.es || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || item.es || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || item.es || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      document.getElementById('student-strengths-grid').innerHTML = STUDENT_STRENGTHS.map(s => `
+        <div class="p-3 rounded-xl bg-white/90 border border-sage-200">
+          <span class="font-mono text-[11px] text-sage-700">${s.time}</span>
+          <div class="font-bold text-slatewarm-900 mt-0.5">${s.phrase}</div>
+          <p class="text-stone-600 mt-0.5">${s.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('gentle-polishes-grid').innerHTML = GENTLE_POLISHES.map(p => `
+        <div class="sanctuary-subcard rounded-2xl p-5 space-y-2.5 border-l-4 border-l-sage-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-sage-800">${p.topic}</span>
+            <span class="px-2 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600">🕒 ${p.time}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600">
+            <span class="font-semibold text-autumn-800">In the moment:</span> "${p.said}"
+          </div>
+          <div class="p-2.5 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+            <div><span class="font-semibold text-sage-800">Natural Polish:</span> <strong>"${p.natural}"</strong></div>
+            <button onclick="speakWord('${p.natural.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-white text-sage-700">🔊</button>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${p.why}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('asr-fixes-grid').innerHTML = ASR_FIXES.map(f => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2 border-t-2 border-t-autumn-400">
+          <div class="flex items-center justify-between text-[11px] font-mono text-stone-500">
+            <span>${f.speaker}</span><span>🕒 ${f.time}</span>
+          </div>
+          <div class="text-xs line-through text-stone-400">Note-taker wrote: "${f.wrong}"</div>
+          <div class="text-sm font-serif font-bold text-sage-800">Actually said: "${f.right}"</div>
+          <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('cultural-places-grid').innerHTML = CULTURAL_PLACES.map(c => `
+        <div class="sanctuary-subcard rounded-2xl p-6 space-y-3 border-l-4 border-l-autumn-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-autumn-700 font-semibold">${c.meta}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium">${c.badge}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-slatewarm-900">${c.title}</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200 text-xs italic text-stone-700">${c.quote}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || item.es || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      if (!canvas) return;
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      const lbl = document.getElementById('leaves-label');
+      if (lbl) lbl.textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    function safeRender(name, fn) { try { fn(); } catch (err) { console.error('Error rendering ' + name, err); } }
+    window.addEventListener('DOMContentLoaded', () => {
+      safeRender('Header', initHeaderAndHero);
+      safeRender('Transcript', renderTranscript);
+      safeRender('Vocabulary', renderVocabGrid);
+      safeRender('Fixes & Places', renderFixesAndPlaces);
+      safeRender('Flashcards', renderFlashcard);
+      safeRender('Quiz', renderQuiz);
+      safeRender('Spotlight', () => { if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey); });
+      safeRender('Leaves', () => { rebuildLeaves(); animateLeaves(); });
+      safeRender('Icons', () => { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); });
+    });
+  </script>
+</body>
+</html>

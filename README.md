@@ -9,3 +9,6 @@ Lesson transcripts with hover translations (Korean), CEFR level and pronunciatio
 | 01 (trial) | 19 Dec 2026 | Real conversation goals, glasses & golf, karaoke culture, Singapore chicken rice, Nha Trang, getting ready for Melbourne & the Australian Open |
 | 02 | 20 Dec 2026 | Networking at the Australian Open, Aussie slang, Vegemite, work idioms (rule out, settle in, get ahead of...), Christmas crackers |
 | 03 | 21 Dec 2026 | Irish coffee, wining & dining, liaising with the Australian office, hybrid work, referrals, Canary Wharf & Gwanghwamun, Jeopardy recap (rule out, heaps good) |
+| 04 | 23 Dec 2026 (morning) | Wine, cava, daiquiris, hosting clients |
+| 05 | 23 Dec 2026 (evening) | Allotments, limoncello, green plum syrup, home cooking |
+| 06 | 25 Dec 2026 | Sherry, bitters, casks and the angel's share, sharing culture with clients |
