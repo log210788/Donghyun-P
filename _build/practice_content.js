@@ -1,0 +1,143 @@
+/* Content for Donghyun's daily app. build_practice.js copies these lists into practice/index.html.
+   APPEND ONLY: ids are positional (b0, c0, s0, w0…) and his saved progress depends on them.
+   After a new lesson: add items at the END of each list, add words to WORDS_PICK, update LESSON, run  node _build/build_practice.js  */
+
+/* BUILD: s = natural sentence, g = prompt, x = extra wrong tile, alt = other correct orders, tip, l = lesson,
+   tr: 1 = Melbourne & clients, e + ko = "expression of the day" */
+const BUILD = [
+  { s: "I work in the financial industry.", g: "Fix it: \"I work in financial industry.\"", x: ["at"], l: 7, tr: 1, tip: "Always THE: the financial industry, the car industry." },
+  { s: "I'm interested in how AI has changed our industry.", g: "Fix it: \"I'm interested in how AI changed to our industry.\"", x: ["to"], l: 7, tr: 1, tip: "Change something, with no \"to\". Use \"has changed\" because the change is still important now." },
+  { s: "It took me over two hours to review our last class.", g: "Fix it: \"It took over two hours reviewing our last class.\"", x: ["reviewing"], l: 7, tip: "It takes + person + time + TO do something." },
+  { s: "I want to check my sentences in detail.", g: "Fix it: \"I want to check very detailed my sentences.\"", x: ["detailed"], l: 7, tip: "verb + object + IN DETAIL." },
+  { s: "How many jobs do you have?", g: "Fix it: \"How many do you have jobs?\"", x: ["are"], l: 7, tip: "How many + noun comes first: how many jobs, how many clients." },
+  { s: "This is the first time I've seen this.", g: "Fix it: \"This is my first time I see this.\"", x: ["see"], l: 7, tip: "This is the first time + I've done something." },
+  { s: "Was there a lot of meat?", g: "Fix it: \"Were there a lot of meat?\"", x: ["were"], l: 7, tip: "Meat is uncountable, so: was." },
+  { s: "It'll be really great for reviewing.", g: "Fix it: \"It'll be very great for reviewing.\"", x: ["very"], l: 7, tip: "\"Great\" is already strong. Say really great, or very good." },
+  { s: "If I understand correctly, you need this by Friday.", g: "In a meeting: check that you understood. They need it by Friday.", alt: ["You need this by Friday, if I understand correctly."], l: 7, e: "If I understand correctly, …", ko: "제가 맞게 이해했다면", tip: "You used this perfectly in Lesson 7! Great for meetings." },
+  { s: "Let me quickly recap the main points.", g: "In a meeting: say you will repeat the important things, fast.", alt: ["Let me recap the main points quickly."], x: ["repeat"], l: 7, e: "Let me recap", ko: "요점을 정리해 볼게요", tip: "recap = say the main points again, quickly." },
+  { s: "You can always change your mind later.", g: "Tell a client: a different decision later is no problem.", x: ["head"], alt: ["Later, you can always change your mind."], l: 7, e: "change your mind", ko: "마음을 바꾸다", tip: "change your MIND = make a different decision." },
+  { s: "The hotel is in the middle of nowhere.", g: "Use an idiom: the hotel is very far from any town.", x: ["city"], l: 7, e: "in the middle of nowhere", ko: "외딴곳에", tip: "Very far from everything." },
+  { s: "We take fast internet for granted.", g: "Use an idiom: we forget how lucky we are to have fast internet.", x: ["as"], l: 7, e: "take something for granted", ko: "당연하게 여기다", tip: "take + something + FOR GRANTED." },
+  { s: "I'd like you to meet our CEO.", g: "Introduce your CEO politely to Ms Taylor.", x: ["meeting"], l: 7, tr: 1, e: "I'd like you to meet…", ko: "~를 소개해 드릴게요", tip: "I'd like YOU TO meet… = a polite introduction." },
+  { s: "Is this your first time at the tennis?", g: "Start a conversation at the Australian Open.", x: ["on"], l: 7, tr: 1, e: "Is this your first time…?", ko: "~는 처음이세요?", tip: "An easy question that always starts a conversation." },
+  { s: "You two have a lot in common.", g: "Connect two guests: they both love golf and travel.", x: ["same"], l: 7, tr: 1, e: "have a lot in common", ko: "공통점이 많다", tip: "have something IN COMMON = share the same interests." },
+  { s: "It's been great talking to you.", g: "Finish a conversation politely.", x: ["talk"], l: 7, tr: 1, e: "It's been great talking to you", ko: "이야기 나눠서 정말 즐거웠어요", tip: "Then add: \"I'll let you enjoy the match.\"" },
+  { s: "By the way, how are things going in Melbourne?", g: "Move softly from small talk to business. Ask about Melbourne.", alt: ["How are things going in Melbourne, by the way?"], l: 7, tr: 1, e: "By the way, …", ko: "그런데 말이에요", tip: "\"By the way\" changes the topic softly." },
+  { s: "I'm on the same page as you.", g: "Fix it: \"I'm in same page with you.\"", x: ["in"], l: 6, tr: 1, e: "on the same page", ko: "같은 생각이다 / 의견이 같다", tip: "ON THE same page AS you." },
+  { s: "It's a good way to share your culture with foreigners.", g: "Fix it: \"It's a good way to share your culture to foreigners.\"", x: ["for"], l: 6, tr: 1, tip: "share something WITH someone." },
+  { s: "I've never seen an advent calendar before.", g: "Fix it: \"I never seen advent calendar.\"", x: ["saw"], l: 6, tip: "have + never + seen, for your life until now." },
+  { s: "What is it made from?", g: "Fix it: \"What it's made by?\" (You mean the ingredients.)", x: ["by"], l: 6, tip: "made FROM ingredients. made BY a person or company." },
+  { s: "Thank you, I'll keep that in mind.", g: "Someone gives you useful advice. Say you will remember it.", x: ["head"], alt: ["I'll keep that in mind, thank you."], l: 6, tr: 1, e: "keep that in mind", ko: "명심하다 / 기억해 두다", tip: "A polite answer to advice." },
+  { s: "Good manners put you in a good light.", g: "Use an idiom: with good manners, people see you positively.", x: ["bright"], l: 6, e: "put you in a good light", ko: "좋은 인상을 주다", tip: "in a good LIGHT = people see you positively." },
+  { s: "Good food is a fast track to friendship.", g: "Use \"fast track\": good food makes people friends quickly.", x: ["road"], l: 6, e: "a fast track to…", ko: "~로 가는 지름길", tip: "a fast track TO something." },
+  { s: "I couldn't agree more.", g: "Use an idiom: you agree 100%.", x: ["can't"], l: 5, tr: 1, e: "I couldn't agree more", ko: "전적으로 동의해요", tip: "It sounds negative, but it means \"I agree completely\"." },
+  { s: "I really want to stay healthy.", g: "Fix it: \"I really want to remain my health condition.\"", x: ["remain"], alt: ["I want to stay really healthy."], l: 5, tip: "stay healthy = the natural phrase." },
+  { s: "She doesn't like staying in hotels.", g: "Fix it: \"She don't like staying hotel.\"", x: ["don't"], l: 5, tip: "she DOESN'T. Stay IN a hotel." },
+  { s: "My mother is good at cooking Korean food.", g: "Fix it: \"My mother good at cooking Korean food.\"", x: ["in"], l: 5, tip: "be good AT + -ing. Don't forget \"is\"." },
+  { s: "When she retires, she wants to go abroad.", g: "Fix it: \"When she retired she go to abroad.\" (This is a future plan.)", x: ["retired"], alt: ["She wants to go abroad when she retires."], l: 5, tip: "when + present for the future. Go abroad, with no \"to\"." },
+  { s: "I love talking with you.", g: "Fix it: \"I love to talking with you.\"", x: ["to"], l: 4, tip: "love talking OR love to talk. Not both." },
+  { s: "I started with cheap wine from the convenience store.", g: "Fix it: \"I started very low price wine by convenience store.\"", x: ["by"], l: 4, tip: "start WITH something, FROM a shop." },
+  { s: "I recently learned how to drink wine.", g: "Fix it: \"I learned how drinking wine recently.\"", x: ["drinking"], alt: ["I learned how to drink wine recently.", "Recently, I learned how to drink wine."], l: 4, tip: "learn how TO + verb." },
+  { s: "Let's play it safe and book early.", g: "Use an idiom: take no risks, book now.", x: ["safely"], alt: ["Let's book early and play it safe."], l: 4, e: "play it safe", ko: "안전하게 하다", tip: "play it SAFE = take no risks." },
+  { s: "Our company is one of the sponsors of the Australian Open.", g: "Fix it: \"Our company is one of the sponsors to Australia Open.\"", x: ["to"], l: 2, tr: 1, tip: "a sponsor OF something. THE AustraliaN Open." },
+  { s: "I'm liaising with my co-workers in Australia.", g: "Fix it: \"I'm connecting my co-workers in Australia.\"", x: ["connecting"], l: 3, tr: 1, e: "liaise with", ko: "~와 업무상 협력·조율하다", tip: "liaise WITH = talk and work together, professionally." },
+  { s: "Our CEO wants to go to the coast.", g: "Fix it: \"Our CEO want to go to the coast.\"", x: ["want"], l: 3, tr: 1, tip: "he / she / our CEO → wantS." },
+  { s: "I want to recommend it to my client's CEO.", g: "Fix it: \"I want to recommend my client CEO.\" (You recommend the wine, not the CEO!)", x: ["for"], l: 3, tr: 1, tip: "recommend + thing + TO + person." },
+  { s: "Our office is much smaller than the others.", g: "Fix it: \"Our office is very smaller than others.\"", x: ["very"], l: 3, tip: "MUCH + smaller / bigger / better." },
+  { s: "We're not allowed to socialise with our competitors.", g: "Say the rule: meeting competitors is not OK in your company.", x: ["must"], l: 3, tip: "be not allowed TO + verb = it's against the rules." },
+  { s: "I'll get back to you by tomorrow.", g: "You don't know the answer now. Promise an answer by tomorrow.", x: ["return"], l: 3, tr: 1, e: "I'll get back to you", ko: "나중에 다시 연락드릴게요", tip: "The best sentence when you need time." },
+  { s: "Fair enough, let's do it your way.", g: "Someone gives you a good reason. Accept it.", x: ["fairly"], alt: ["Let's do it your way, fair enough."], l: 3, e: "Fair enough", ko: "그럴 만하네요 / 일리 있네요", tip: "Fair enough = I understand your reason." },
+  { s: "No worries, take your time.", g: "Aussie style: tell a guest there is no hurry.", x: ["problem"], alt: ["Take your time, no worries."], l: 3, tr: 1, e: "No worries", ko: "괜찮아요 / 천만에요", tip: "Australians say \"No worries\" all day long." },
+  { s: "It took me about a year to settle in.", g: "Fix it: \"It's about one year I settle in.\"", x: ["for"], l: 2, e: "settle in", ko: "자리를 잡다 / 적응하다", tip: "It took me + time + TO + verb." },
+  { s: "Let's not rule anything out yet.", g: "Use \"rule out\": all the ideas are still possible.", x: ["nothing"], alt: ["Let's not rule out anything yet."], l: 2, e: "rule out", ko: "배제하다 / 제외하다", tip: "rule out = decide something is not possible." },
+  { s: "I like to get ahead of my work on Sundays.", g: "Say you do some work early, on Sundays.", x: ["before"], alt: ["On Sundays, I like to get ahead of my work."], l: 2, e: "get ahead of", ko: "미리 앞서 처리하다", tip: "get ahead OF something = do it before you need to." },
+  { s: "Vegemite isn't my cup of tea.", g: "Use an idiom: you don't like Vegemite. (Be polite!)", x: ["coffee"], l: 2, tr: 1, e: "not my cup of tea", ko: "내 취향이 아니다", tip: "A soft way to say \"I don't like it\"." },
+  { s: "I'm really looking forward to meeting you.", g: "Write to Ms Taylor before Melbourne. You are happy you will meet.", x: ["meet"], l: 2, tr: 1, e: "look forward to", ko: "~을 기대하다", tip: "look forward TO + -ing." },
+  { s: "I'll be accompanying my client's CEO.", g: "Say who you will travel with: the CEO of your client.", x: ["client"], l: 1, tr: 1, tip: "accompany = go with someone. My clienT'S CEO." },
+  { s: "I've been studying English for a long time.", g: "Fix it: \"I had been studying English for a long time.\" (You still study!)", x: ["had"], l: 1, tip: "From the past until now → have been + -ing." },
+  { s: "I don't think they'll come here.", g: "Fix it: \"I think they won't come here.\"", x: ["won't"], l: 1, tip: "English puts NOT with think: I don't think they will." },
+  { s: "I really regret going to the cinema.", g: "Fix it: \"I'm very regret to go to the cinema.\"", x: ["go"], l: 1, tip: "regret is a verb: I regret + -ing." },
+];
+
+/* CHOICE: s with ___, a = answer, o = wrong options, why, rule, t = topic, f = formula, clue must be inside s */
+const CHOICE = [
+  { s: "Our bank has ___ a new AI system.", a: "adopted", o: ["adapted", "adepted"], clue: "a new AI system", t: "Word choice", f: "adopt = start using · adapt = change to fit", l: 7, rule: "You ADOPT a new system (start using it). You ADAPT a plan (change it).", why: { "adapted": "\"Adapted\" means you changed the system to fit you.", "adepted": "This word doesn't exist. \"Adept\" is an adjective (skilful)." } },
+  { s: "We went to ___ supermarket after class.", a: "the", o: ["—", "some"], clue: "supermarket", t: "a / the", f: "the supermarket · the bank · the cinema", l: 7, rule: "Places we all know in our area take THE.", why: { "—": "Korean has no articles, but English needs one here.", "some": "\"Some supermarket\" sounds like you don't know which one." } },
+  { s: "I went to Singapore ___ the FinTech Festival.", a: "to attend", o: ["for attend", "attending to"], clue: "FinTech Festival", t: "Purpose", f: "go somewhere + TO + verb", l: 7, rule: "To say WHY you went, use TO + verb.", why: { "for attend": "\"For\" needs a noun: for the festival.", "attending to": "\"Attend to\" means to look after a problem." } },
+  { s: "The flat was cheap, ___ I stayed there.", a: "so", o: ["because so", "because"], clue: "cheap", t: "because / so", f: "reason, SO result · result BECAUSE reason", l: 7, rule: "Use \"because\" OR \"so\" in one sentence. Never both.", why: { "because so": "One connecting word is enough.", "because": "\"Because\" comes before the reason. \"I stayed there\" is the result." } },
+  { s: "I was really ___ in their technology.", a: "interested", o: ["interesting", "interest"], clue: "I was", t: "-ed / -ing", f: "I'm interestED · it's interestING", l: 7, rule: "People feel -ED. Things are -ING.", why: { "interesting": "\"I was interesting\" means other people enjoyed you!", "interest": "After \"was\" you need the adjective." } },
+  { s: "I ___ this page every morning.", a: "open", o: ["connect", "connect with"], clue: "this page", t: "Word choice", f: "open a page · connect TO the internet", l: 7, rule: "You OPEN a page or an app. You connect TO wifi.", why: { "connect": "You connect to the internet, but you open a page.", "connect with": "You connect with people." } },
+  { s: "The big stores are ___ on Christmas Day.", a: "open", o: ["opened", "opening"], clue: "are", t: "Adjectives", f: "is / are OPEN · is / are CLOSED", l: 6, rule: "\"Open\" is the adjective. \"Opened\" is the action: It opened at ten.", why: { "opened": "Use \"opened\" for the action: They opened at nine.", "opening": "\"Opening\" means it is happening now." } },
+  { s: "It might be ___ bitter.", a: "a little", o: ["little", "few"], clue: "bitter", t: "a little / little", f: "a little = some · little = almost none", l: 6, rule: "A LITTLE + adjective softens it: a little bitter, a little late.", why: { "little": "Without \"a\" it means \"almost not\".", "few": "\"Few\" is for things you can count." } },
+  { s: "They ___ the casks in a cave.", a: "put", o: ["input", "insert to"], clue: "in a cave", t: "Word choice", f: "put things · input data", l: 6, rule: "INPUT is for data and computers. Use PUT for real things.", why: { "input": "You input a password, not a cask.", "insert to": "You insert a card INTO a machine." } },
+  { s: "We know what they do in ___ free time.", a: "their", o: ["the", "they"], clue: "they do", t: "Possessives", f: "in my / your / their free time", l: 6, rule: "Free time belongs to someone: in THEIR free time.", why: { "the": "Say whose time it is.", "they": "\"They\" is the person. \"Their\" shows it belongs to them." } },
+  { s: "Every grandmother ___ green plum syrup.", a: "makes", o: ["make", "are making"], clue: "Every grandmother", t: "he / she + s", f: "every + one noun + verb-S", l: 5, rule: "EVERY is singular: every client wantS, every office haS.", why: { "make": "Every = one by one, so add -s.", "are making": "Habits take the present simple." } },
+  { s: "My wife ___ her steak well done.", a: "likes", o: ["is like", "like"], clue: "My wife", t: "he / she + s", f: "she likes", l: 5, rule: "\"Like\" is a verb here: she likeS it.", why: { "is like": "\"She is like…\" means \"she is similar to…\".", "like": "She / he / it needs -s." } },
+  { s: "He is a great ___. His kimchi is the best.", a: "cook", o: ["cooker", "cooking"], clue: "His kimchi", t: "Word choice", f: "a cook = person · a cooker = machine", l: 5, rule: "A COOK is a person. A COOKER is a machine in the kitchen.", why: { "cooker": "That's the machine! 😄", "cooking": "\"Cooking\" is the activity." } },
+  { s: "I'm looking ___ a good restaurant for my client.", a: "for", o: ["—", "at"], clue: "looking", t: "Prepositions", f: "look FOR = try to find · look AT = see", l: 5, rule: "look FOR something = try to find it.", why: { "—": "\"Look\" needs a preposition.", "at": "\"Look at\" means to use your eyes on something." } },
+  { s: "She's ___ artist, and she teaches kids.", a: "an", o: ["—", "the"], clue: "artist", t: "a / the", f: "She's A teacher · She's AN artist", l: 4, rule: "Jobs always need A or AN.", why: { "—": "In English a job needs an article.", "the": "\"The artist\" is one special artist we both know." } },
+  { s: "I don't know much ___ French wine.", a: "about", o: ["of", "—"], clue: "know much", t: "Prepositions", f: "know a lot / not much ABOUT something", l: 4, rule: "You know ABOUT a subject.", why: { "of": "\"Know of\" only means you have heard the name.", "—": "You need \"about\" after \"know much\"." } },
+  { s: "He ___ know the way to our office.", a: "doesn't", o: ["don't", "isn't"], clue: "He", t: "he / she + s", f: "he / she / it DOESN'T + verb", l: 3, rule: "he / she / it → doesn't.", why: { "don't": "\"Don't\" goes with I / you / we / they.", "isn't": "\"Isn't\" can't go before the verb \"know\"." } },
+  { s: "My client's CEO doesn't like ___ much.", a: "drinking", o: ["drink", "to drinking"], clue: "like", t: "Verb patterns", f: "like + -ing", l: 3, rule: "like / love / enjoy + -ING.", why: { "drink": "After \"like\", say \"drinking\" or \"to drink\".", "to drinking": "\"to drink\" OR \"drinking\", not both." } },
+  { s: "I was tired ___ every business trip.", a: "on", o: ["in", "at"], clue: "business trip", t: "Prepositions", f: "ON a trip · ON holiday", l: 3, rule: "You are ON a business trip.", why: { "in": "It's always \"on a trip\".", "at": "\"At\" is for a place or event: at the office." } },
+  { s: "It's very hard to ___ new clients.", a: "find", o: ["make", "do"], clue: "new clients", t: "Collocation", f: "find / win clients · make friends", l: 3, rule: "You FIND or WIN clients. You MAKE friends.", why: { "make": "\"Make clients\" sounds like a factory!", "do": "\"Do\" doesn't go with clients." } },
+  { s: "We will talk ___ English all day.", a: "in", o: ["using by", "with"], clue: "English", t: "Prepositions", f: "speak / talk / write IN English", l: 2, tr: 1, rule: "You speak IN a language.", why: { "using by": "Keep it simple: in English.", "with": "You talk with a person." } },
+  { s: "We're going to ___ the event together.", a: "attend", o: ["attend to", "attend at"], clue: "the event", t: "Verb patterns", f: "attend + event (no preposition)", l: 2, tr: 1, rule: "ATTEND takes no preposition: attend a meeting, attend the tennis.", why: { "attend to": "\"Attend to\" means to look after something.", "attend at": "No preposition after \"attend\"." } },
+  { s: "This is my wife. ___ runs an art academy.", a: "She", o: ["He", "Her"], clue: "my wife", t: "he / she", f: "wife, sister, Ms → she · husband, brother, Mr → he", l: 2, rule: "Slow down before HE and SHE. It's easy to mix them up when you speak fast.", why: { "He": "wife → she.", "Her": "\"Her\" is for possession: her academy." } },
+  { s: "I have very good ___, so I don't need glasses.", a: "eyesight", o: ["eye", "sights"], clue: "glasses", t: "Word choice", f: "good eyesight = you see well", l: 1, rule: "Eyesight = how well you see.", why: { "eye": "One eye? Like a pirate! 🏴‍☠️", "sights": "\"Sights\" are famous places for tourists." } },
+  { s: "You ___ very smart in that suit.", a: "look", o: ["look like", "are look"], clue: "smart", t: "look / look like", f: "look + adjective · look like + noun", l: 1, tr: 1, rule: "You LOOK smart. You LOOK LIKE a CEO.", why: { "look like": "\"Look like\" needs a noun.", "are look": "\"Look\" is already the verb." } },
+  { s: "I don't have much ___ of speaking with foreigners.", a: "experience", o: ["experiences", "experiment"], clue: "much", t: "Countable?", f: "much experience (skill, no -s)", l: 1, rule: "Experience as a skill is uncountable: much experience, a lot of experience.", why: { "experiences": "With -s it means separate events in your life.", "experiment": "An experiment is a science test." } },
+  { s: "Ms Taylor ___ our Melbourne office.", a: "runs", o: ["run", "is run"], clue: "Ms Taylor", t: "he / she + s", f: "introducing people: she runS, he workS, she looks after…", l: 7, tr: 1, rule: "When you introduce someone, listen for the -S: he loveS golf, she runS the office.", why: { "run": "Ms Taylor = she, so add -s.", "is run": "This means someone runs Ms Taylor!" } },
+];
+
+/* SOUND: the app says one of the two words, he picks it */
+const SOUND = [
+  { p: ["dough", "though"], l: 7, tip: "though: tongue between the teeth. dough: tongue behind the teeth." },
+  { p: ["hit", "heat"], l: 7, tip: "hit is short. heat is long: smile and hold it." },
+  { p: ["long", "wrong"], l: 7, tip: "L: the tongue touches behind the teeth. R: the tongue touches nothing." },
+  { p: ["berry", "very"], l: 7, tip: "V: top teeth on the bottom lip. B: both lips together." },
+  { p: ["lime", "rhyme"], l: 6, tip: "L: the tongue touches. R: the tongue touches nothing." },
+  { p: ["pitch", "peach"], l: 6, tip: "pitch is short. peach is long." },
+  { p: ["share", "chair"], l: 6, tip: "SH is long and soft, like \"quiet please\". CH is short and strong." },
+  { p: ["glass", "grass"], l: 6, tip: "A glass of wine. The green grass." },
+  { p: ["light", "right"], l: 6, tip: "L: the tongue touches. R: round your lips." },
+  { p: ["collect", "correct"], l: 6, tip: "Collect the tickets. That's correct." },
+  { p: ["fan", "pan"], l: 6, tip: "F: teeth on the lip, and air. P: both lips, then a pop." },
+  { p: ["coffee", "copy"], l: 6, tip: "coFFee has the F sound. coPy has P." },
+  { p: ["fast", "past"], l: 6, tip: "F: teeth on the lip. P: both lips." },
+  { p: ["think", "sink"], l: 6, tip: "think: tongue between the teeth. sink: tongue behind them." },
+  { p: ["vest", "best"], l: 6, tip: "V: teeth on the lip, and it buzzes. B: both lips." },
+  { p: ["live", "leave"], l: 6, tip: "live is short. leave is long." },
+  { p: ["full", "fool"], l: 6, tip: "full is short. fool is long: round your lips." },
+  { p: ["play", "pray"], l: 6, tip: "Play tennis. Pray for sunshine." },
+];
+
+/* Words taken from the lesson pages: { lesson: [exact words] } */
+const WORDS_PICK = {
+  7: ["convention", "wary", "take something for granted", "inventory", "built in", "tailored", "engaged", "recap", "prototype", "take turns", "opponent", "adapt", "competitive", "subscription", "randomly", "change your mind", "packed", "section", "aces in their places", "assigned to", "celebrity", "out of control", "figure out", "accommodation", "filthy", "in good shape", "hilarious", "in the middle of nowhere"],
+  6: ["atmosphere", "souvenir", "keep that in mind", "compete with", "chilled", "ratio", "refined", "underrated", "diluted", "shocked", "advantageous", "warehouse", "angel's share", "win someone over", "put you in a good light", "fast track", "stereotype", "perceive", "get together"],
+  5: ["swap", "all year round", "pay for itself", "bucket list", "go abroad", "outstanding", "it could have been worse", "cuisine", "leftovers", "couldn't agree more", "run out of", "at your convenience"],
+  4: ["guilty pleasure", "unwind", "hardly ever", "goes well with", "knowledgeable", "well balanced", "niche", "undervalued", "supplier", "apprehensive", "negotiation tactics", "price range", "misconception", "play it safe", "likewise"],
+  3: ["appropriate", "optimal", "competent", "wine and dine (someone)", "hospitality", "accomplish", "accompany", "venue", "liaise (with)", "I'll get back to you", "headquarters (HQ)", "productivity", "flexibility", "downside", "workforce", "conservative", "struggle", "reconciliation", "glitch", "Fair enough"],
+  2: ["networking", "bubbly", "part and parcel (of)", "expectations", "judgmental", "easygoing", "in high demand", "(not) my cup of tea", "wind down", "rule out", "settle in", "get ahead of", "preemptively", "meet a deadline", "the grass is (always) greener"],
+  1: ["cadence", "mimic", "worth it", "client", "spare time", "curious", "regret", "business trip", "unfamiliar (with)", "hospitable", "recommendation", "patient"],
+};
+
+const WRITE_PROMPTS = [
+  { p: "What did you do at the FinTech Festival in Singapore? Tell me the story.", use: ["the financial industry", "attend", "adopt"] },
+  { p: "Introduce your CEO to Ms Taylor in Melbourne.", use: ["I'd like you to meet", "runs", "have a lot in common"] },
+  { p: "Describe your day in 3 sentences.", use: ["It took me … to", "in detail", "by the way"] },
+  { p: "Explain one thing about Korean food to an Australian guest.", use: ["made from", "goes well with", "share with"] },
+  { p: "How has AI changed your job?", use: ["has changed", "tailored", "take … for granted"] },
+  { p: "What do Korean clients expect at a business dinner?", use: ["wine and dine", "appropriate", "put you in a good light"] },
+  { p: "Describe your office to a new co-worker.", use: ["much smaller than", "not allowed to", "flexibility"] },
+  { p: "What are you looking forward to in Melbourne?", use: ["look forward to + -ing", "accompany", "venue"] },
+  { p: "Tell me about something you cooked or baked with your wife.", use: ["made from", "It took us … to", "outstanding"] },
+  { p: "Write a short message to Ms Taylor after the tennis.", use: ["It was great to meet you", "keep that in mind", "get back to you"] },
+];
+
+const LESSON = {
+  n: 7, title: "Battleships, AI & a restaurant", desc: "Lesson 7 (26 Dec): your own sentences, new words and sound pairs",
+};
+
+module.exports = { BUILD, CHOICE, SOUND, WORDS_PICK, WRITE_PROMPTS, LESSON };

@@ -13,3 +13,11 @@ Lesson transcripts with hover translations (Korean), CEFR level and pronunciatio
 | 05 | 23 Dec 2026 (evening) | Allotments, limoncello, green plum syrup, home cooking |
 | 06 | 25 Dec 2026 | Sherry, bitters, casks and the angel's share, sharing culture with clients |
 | 07 | 26 Dec 2026 | Singapore FinTech Festival, AI, battleships listening game (dough / though), running a restaurant near Ninh Binh |
+
+## Daily practice app
+
+Live: https://log210788.github.io/Donghyun-P/practice/
+
+5–10 minutes a day: fix your own sentences, small fixes, words, sound pairs, an expression of the day and 3 sentences to write.
+
+After a new lesson: add items at the end of the lists in `_build/practice_content.js`, update `LESSON`, then run `node _build/build_practice.js`. Never reorder items (saved progress uses their position).

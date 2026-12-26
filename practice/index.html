@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English">
+<meta name="description" content="Donghyun's daily English practice: your own sentences, new words, sounds and an expression every day.">
+<title>English with Donghyun</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23245c46'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23f7f3ec' font-family='Georgia' font-weight='bold'>D</text></svg>">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --card: #ffffff;
+    --ink: #1c2420;
+    --muted: #5f6b65;
+    --line: #e6dfd2;
+    --green: #245c46;
+    --green-soft: #e4f1ea;
+    --green-line: #9cc8b2;
+    --red: #b4472f;
+    --red-soft: #fbebe5;
+    --red-line: #eab3a3;
+    --amber: #a86a12;
+    --amber-soft: #fdf3dc;
+    --shadow: 0 1px 2px rgba(28,36,32,.05), 0 12px 32px -16px rgba(28,36,32,.18);
+    --radius: 20px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100vh; min-height: 100dvh; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #d9a441; outline-offset: 2px; border-radius: 12px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 18px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .hidden { display: none !important; }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: left; }
+  .logo { width: 40px; height: 40px; border-radius: 13px; background: var(--green); color: var(--bg); display: grid; place-items: center; font: 700 22px var(--serif); }
+  .brand h1 { margin: 0; font: 700 21px/1.1 var(--serif); letter-spacing: -.2px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+
+  /* Home */
+  .hello { font: 700 30px/1.15 var(--serif); margin: 6px 0 6px; letter-spacing: -.4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; line-height: 1.5; }
+  .start { width: 100%; border: 0; border-radius: 18px; padding: 18px; background: var(--green); color: #fff; font-weight: 800; font-size: 17px; box-shadow: 0 4px 0 #173f30; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .08s, box-shadow .08s; }
+  .start:active { transform: translateY(3px); box-shadow: 0 1px 0 #173f30; }
+  .section-title { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 26px 2px 10px; }
+  .modes { display: grid; gap: 10px; }
+  .mode { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; transition: transform .1s, border-color .15s; }
+  .mode:hover { border-color: #c9bfae; }
+  .mode:active { transform: scale(.99); }
+  .mode .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex: none; }
+  .mode b { display: block; font-size: 16px; }
+  .mode span.desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .mode .meter { margin-left: auto; text-align: right; font-size: 12px; font-weight: 800; color: var(--muted); flex: none; }
+  .bar { height: 5px; width: 54px; border-radius: 9px; background: var(--line); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); border-radius: 9px; }
+  .mode.mistakes { border-color: var(--red-line); background: var(--red-soft); }
+  .foot { text-align: center; margin-top: 26px; font-size: 12px; color: var(--muted); }
+  .foot button { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 12px; }
+
+  /* Quiz */
+  .qhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .back { background: none; border: 0; padding: 6px 4px; font-weight: 700; color: var(--muted); font-size: 14px; }
+  .count { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .dots { display: flex; gap: 5px; margin-bottom: 16px; }
+  .dots i { flex: 1; height: 7px; border-radius: 9px; background: var(--line); transition: background .25s; }
+  .dots i.now { background: #b9b0a0; }
+  .dots i.ok { background: var(--green); }
+  .dots i.bad { background: var(--red); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px 20px; box-shadow: var(--shadow); animation: pop .22s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 5px 10px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .listen { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 17px; display: grid; place-items: center; }
+  .sentence { font-size: 21px; line-height: 1.55; font-weight: 600; margin: 0; }
+  .blank { display: inline-block; min-width: 82px; border-bottom: 3px dashed #d9a441; color: #a07a2c; text-align: center; padding: 0 4px; }
+  .fill { display: inline-block; padding: 1px 8px; border-radius: 9px; background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); font-weight: 800; }
+  .verb-hint { color: var(--muted); font-weight: 600; font-size: 16px; }
+  mark.clue { background: linear-gradient(transparent 55%, #fbe3a6 55%); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  .opts { display: grid; gap: 10px; margin-top: 16px; }
+  .opt { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 16px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line); border-bottom-width: 4px; font-size: 17px; font-weight: 700; text-align: left; transition: transform .08s, border-color .15s, background .15s, opacity .15s; }
+  .opt:hover:not(:disabled) { border-color: #b9b0a0; }
+  .opt:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+  .opt .k { width: 28px; height: 28px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); flex: none; }
+  .opt .m { margin-left: auto; font-size: 20px; }
+  .opt.right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: shake .3s; }
+  .opt.dim { opacity: .45; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* Typing (irregular verbs) */
+  .irr-base { font: 700 38px/1 var(--serif); margin: 4px 0 2px; }
+  .irr-cz { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .field { display: block; margin-bottom: 12px; }
+  .field span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 2px; }
+  .field input { width: 100%; padding: 15px 16px; font-size: 19px; font-weight: 700; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); outline: none; }
+  .field input:focus { border-color: var(--green); background: #fff; }
+  .field input.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .field input.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .check { margin-top: 6px; }
+
+  /* Feedback */
+  .fb { margin-top: 14px; border-radius: 22px; padding: 18px; border: 2px solid; animation: pop .22s ease both; }
+  .fb.ok { background: var(--green-soft); border-color: var(--green-line); }
+  .fb.bad { background: #fff; border-color: var(--red-line); }
+  .fb h3 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .fb.ok h3 { color: var(--green); }
+  .fb.bad h3 { color: var(--red); }
+  .compare { display: grid; gap: 8px; margin: 12px 0; }
+  .compare div { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: 15px; }
+  .compare .you { background: var(--red-soft); }
+  .compare .you s { color: var(--red); font-weight: 800; text-decoration-thickness: 2px; }
+  .compare .right { background: var(--green-soft); }
+  .compare .right b { color: var(--green); }
+  .compare small { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); min-width: 74px; }
+  .explain { font-size: 15px; line-height: 1.55; margin: 10px 0 0; }
+  .explain + .explain { margin-top: 8px; }
+  .label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .formula { display: inline-block; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--amber-soft); color: #7a4d0c; font-weight: 700; font-size: 14px; }
+  .diff { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 17px; letter-spacing: .5px; }
+  .diff .x { background: #f6c9bc; color: var(--red); border-radius: 3px; }
+  .diff .y { background: #c7e5d5; color: var(--green); border-radius: 3px; }
+  .next { width: 100%; margin-top: 14px; border: 0; border-radius: 16px; padding: 15px; background: var(--ink); color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 #000; transition: transform .08s, box-shadow .08s; }
+  .next:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+  .again-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; display: flex; gap: 6px; align-items: center; }
+  .keys { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; }
+  @media (hover: none) { .keys { display: none; } }
+
+  /* Results */
+  .result-hero { text-align: center; padding: 8px 0 4px; }
+  .big { font: 700 56px/1 var(--serif); color: var(--green); }
+  .result-hero h2 { font: 700 26px var(--serif); margin: 10px 0 4px; }
+  .result-hero p { color: var(--muted); margin: 0; }
+  .review { margin-top: 18px; display: grid; gap: 10px; }
+  .review .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+  .review .item s { color: var(--red); font-weight: 700; }
+  .review .item b { color: var(--green); }
+  .review .item p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .row { display: grid; gap: 10px; margin-top: 18px; }
+  .ghost { width: 100%; border: 1.5px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px; font-weight: 800; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+  .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.6s ease-in forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .6; } }
+  /* Daily review (Anki-style) */
+  .review-sub { text-align: center; font-size: 13px; color: var(--muted); margin: 8px 0 0; font-weight: 600; }
+  .mixed-btn { margin-top: 12px; }
+  .cal-card { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; box-shadow: var(--shadow); }
+  .cal-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 10px; }
+  .cal-head span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .cal { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+  .cal i, .cal-legend i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--line); }
+  .cal i.l1, .cal-legend i.l1 { background: #b9dcc9; } .cal i.l2, .cal-legend i.l2 { background: #5fa883; } .cal i.l3, .cal-legend i.l3 { background: var(--green); }
+  .cal i.today { outline: 2px solid #d9a441; outline-offset: 1px; }
+  .cal i.future { background: transparent; }
+  .cal-legend { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+  .cal-legend span:last-child { display: flex; gap: 3px; align-items: center; }
+  .cal-legend i { width: 11px; }
+  .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .grades button { border: 0; border-radius: 14px; padding: 11px 6px 9px; font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .grades button small { display: block; font-size: 11px; font-weight: 700; opacity: .9; margin-top: 2px; }
+  .grades .hard { background: #a86a12; } .grades .good { background: var(--green); } .grades .easy { background: #2f5d9e; }
+  .grade-q { font-size: 13px; color: var(--muted); margin: 12px 0 0; font-weight: 700; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>
+  /* word tiles, writing, sounds */
+  .gr-prompt { font-size: 19px; line-height: 1.45; font-weight: 600; margin: 0 0 14px; color: #1d4f91; }
+  .gr-line { color: #1d4f91 !important; font-weight: 600; }
+  .answer-line { min-height: 112px; align-content: flex-start; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; padding: 10px; border-radius: 16px; border: 2px dashed var(--line); background: var(--bg); margin-bottom: 14px; }
+  .line-ph { color: var(--muted); font-size: 14px; font-weight: 600; padding-left: 4px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tile { border: 1.5px solid var(--line); border-bottom-width: 3px; background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  button.tile:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 1.5px; }
+  .tile.used { opacity: .18; }
+  .tile.in { border-color: #c9bfae; }
+  .tile.good { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+  .tile.badw { background: var(--red-soft); border-color: var(--red-line); color: var(--red); }
+  .end { font-size: 20px; font-weight: 800; margin-left: -3px; }
+  .hint-x { font-size: 13px; color: var(--amber); font-weight: 700; margin: 12px 0 0; }
+  .build-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 16px; }
+  .build-btns .ghost { padding: 14px; }
+  .start:disabled { opacity: .45; box-shadow: none; }
+  .word-big { font: 700 34px/1.15 var(--serif); margin: 4px 0 4px; }
+  .word-big.gr { font-size: 28px; color: #1d4f91; }
+  .word-sub { color: var(--muted); font-size: 14px; margin: 0; font-weight: 600; }
+  .say-row { margin-top: 10px; }
+  .say-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
+  .mode.trip { border-color: #a9c1e6; background: #eef4fc; }
+  .write-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .write-card .wp { font: 700 18px/1.35 var(--serif); margin: 0 0 8px; }
+  .write-card .use { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+  .write-card .use b { color: var(--green); }
+  .write-card textarea { width: 100%; min-height: 120px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; font: 16px/1.45 inherit; font-family: inherit; resize: vertical; background: var(--bg); box-sizing: border-box; }
+  .write-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .write-row button { padding: 12px; font-size: 15px; }
+  .ko { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #1d4f91; }
+  .big-listen { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--green); color: #fff; font-size: 40px; box-shadow: 0 4px 0 #173f30; margin: 6px 0 14px; }
+  .big-listen:active { transform: translateY(3px); box-shadow: 0 1px 0 #173f30; }
+  .write-st { font-size: 13px; color: var(--muted); font-weight: 600; margin: 8px 0 0; min-height: 1em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" onclick="goHome()" aria-label="Home">
+      <span class="logo">D</span>
+      <span><h1>English with Donghyun</h1><p>5–10 minutes a day</p></span>
+    </button>
+    <span class="pill" title="Days in a row">🔥 <span id="streak">0</span></span>
+  </header>
+
+  <!-- HOME -->
+  <main id="home">
+    <h2 class="hello" id="hello">Hello, Donghyun 👋</h2>
+    <p class="sub">Sentences and words from your own lessons. Each one comes back just before you forget it. Mistakes come back tomorrow.</p>
+    <button class="start" id="review-btn" onclick="start('review')">📅&nbsp; Today's practice</button>
+    <p class="review-sub" id="review-sub"></p>
+
+    <div class="cal-card">
+      <div class="cal-head"><b>Your practice days</b><span id="cal-today"></span></div>
+      <div class="cal" id="cal"></div>
+      <div class="cal-legend"><span>16 weeks ago</span><span>Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> More</span></div>
+    </div>
+
+    <button class="ghost mixed-btn" onclick="start('mixed')">▶&nbsp; Extra practice: 10 mixed</button>
+
+    <div class="section-title">Expression of the day 💬</div>
+    <div class="write-card" id="expr-card"></div>
+
+    <div class="section-title">Today's 3 sentences ✍️</div>
+    <div class="write-card" id="write-card"></div>
+
+    <div class="section-title">Get ready for Melbourne 🎾</div>
+    <div class="modes">
+      <button class="mode trip" onclick="start('travel')">
+        <span class="ico" style="background:#fff">🤝</span>
+        <span><b>Hosting &amp; clients</b><span class="desc">Introduce people, start a conversation, talk business softly</span></span>
+        <span class="meter" id="m-travel"></span>
+      </button>
+    </div>
+
+    <div class="section-title">This week's lesson</div>
+    <div class="modes">
+      <button class="mode" onclick="start('lesson')" style="border-color:var(--green-line)">
+        <span class="ico" style="background:#e4f1ea">📘</span>
+        <span><b id="lesson-title">Lesson</b><span class="desc" id="lesson-desc"></span></span>
+        <span class="meter" id="m-lesson"></span>
+      </button>
+    </div>
+
+    <div class="section-title">Or practise one thing</div>
+    <div class="modes">
+      <button class="mode" onclick="start('build')">
+        <span class="ico" style="background:#fdf3dc">🧩</span>
+        <span><b>Say it better</b><span class="desc">Fix your own sentences, word by word</span></span>
+        <span class="meter" id="m-build"></span>
+      </button>
+      <button class="mode" onclick="start('words')">
+        <span class="ico" style="background:#e8ecf7">📖</span>
+        <span><b>Words</b><span class="desc">Words ↔ meanings</span></span>
+        <span class="meter" id="m-words"></span>
+      </button>
+      <button class="mode" onclick="start('choice')">
+        <span class="ico" style="background:#e4f1ea">🎯</span>
+        <span><b>Small fixes</b><span class="desc">Little words that make a big difference</span></span>
+        <span class="meter" id="m-choice"></span>
+      </button>
+      <button class="mode" id="sound-btn" onclick="start('sound')">
+        <span class="ico" style="background:#fbebe5">👂</span>
+        <span><b>Sounds</b><span class="desc">dough or though? Listen and choose</span></span>
+        <span class="meter" id="m-sound"></span>
+      </button>
+      <button class="mode mistakes hidden" id="mistakes-btn" onclick="start('mistakes')">
+        <span class="ico" style="background:#fff">🎯</span>
+        <span><b>My mistakes</b><span class="desc">Practise only what you got wrong</span></span>
+        <span class="meter" id="m-mistakes"></span>
+      </button>
+    </div>
+    <p class="foot">Made for Donghyun by Lewis · <button onclick="resetAll()">reset progress</button><br>Your answers are saved for Lewis, so he can plan your next lesson.</p>
+  </main>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qhead">
+      <button class="back" onclick="goHome()">‹ Home</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div id="stage"></div>
+    <p class="keys">Keyboard: 1 · 2 · 3 to answer · Enter to check / continue</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden"></section>
+</div>
+
+<script>
+/*DATA*/
+const BUILD = [
+  {"s":"I work in the financial industry.","g":"Fix it: \"I work in financial industry.\"","x":["at"],"l":7,"tr":1,"tip":"Always THE: the financial industry, the car industry."},
+  {"s":"I'm interested in how AI has changed our industry.","g":"Fix it: \"I'm interested in how AI changed to our industry.\"","x":["to"],"l":7,"tr":1,"tip":"Change something, with no \"to\". Use \"has changed\" because the change is still important now."},
+  {"s":"It took me over two hours to review our last class.","g":"Fix it: \"It took over two hours reviewing our last class.\"","x":["reviewing"],"l":7,"tip":"It takes + person + time + TO do something."},
+  {"s":"I want to check my sentences in detail.","g":"Fix it: \"I want to check very detailed my sentences.\"","x":["detailed"],"l":7,"tip":"verb + object + IN DETAIL."},
+  {"s":"How many jobs do you have?","g":"Fix it: \"How many do you have jobs?\"","x":["are"],"l":7,"tip":"How many + noun comes first: how many jobs, how many clients."},
+  {"s":"This is the first time I've seen this.","g":"Fix it: \"This is my first time I see this.\"","x":["see"],"l":7,"tip":"This is the first time + I've done something."},
+  {"s":"Was there a lot of meat?","g":"Fix it: \"Were there a lot of meat?\"","x":["were"],"l":7,"tip":"Meat is uncountable, so: was."},
+  {"s":"It'll be really great for reviewing.","g":"Fix it: \"It'll be very great for reviewing.\"","x":["very"],"l":7,"tip":"\"Great\" is already strong. Say really great, or very good."},
+  {"s":"If I understand correctly, you need this by Friday.","g":"In a meeting: check that you understood. They need it by Friday.","alt":["You need this by Friday, if I understand correctly."],"l":7,"e":"If I understand correctly, …","ko":"제가 맞게 이해했다면","tip":"You used this perfectly in Lesson 7! Great for meetings."},
+  {"s":"Let me quickly recap the main points.","g":"In a meeting: say you will repeat the important things, fast.","alt":["Let me recap the main points quickly."],"x":["repeat"],"l":7,"e":"Let me recap","ko":"요점을 정리해 볼게요","tip":"recap = say the main points again, quickly."},
+  {"s":"You can always change your mind later.","g":"Tell a client: a different decision later is no problem.","x":["head"],"alt":["Later, you can always change your mind."],"l":7,"e":"change your mind","ko":"마음을 바꾸다","tip":"change your MIND = make a different decision."},
+  {"s":"The hotel is in the middle of nowhere.","g":"Use an idiom: the hotel is very far from any town.","x":["city"],"l":7,"e":"in the middle of nowhere","ko":"외딴곳에","tip":"Very far from everything."},
+  {"s":"We take fast internet for granted.","g":"Use an idiom: we forget how lucky we are to have fast internet.","x":["as"],"l":7,"e":"take something for granted","ko":"당연하게 여기다","tip":"take + something + FOR GRANTED."},
+  {"s":"I'd like you to meet our CEO.","g":"Introduce your CEO politely to Ms Taylor.","x":["meeting"],"l":7,"tr":1,"e":"I'd like you to meet…","ko":"~를 소개해 드릴게요","tip":"I'd like YOU TO meet… = a polite introduction."},
+  {"s":"Is this your first time at the tennis?","g":"Start a conversation at the Australian Open.","x":["on"],"l":7,"tr":1,"e":"Is this your first time…?","ko":"~는 처음이세요?","tip":"An easy question that always starts a conversation."},
+  {"s":"You two have a lot in common.","g":"Connect two guests: they both love golf and travel.","x":["same"],"l":7,"tr":1,"e":"have a lot in common","ko":"공통점이 많다","tip":"have something IN COMMON = share the same interests."},
+  {"s":"It's been great talking to you.","g":"Finish a conversation politely.","x":["talk"],"l":7,"tr":1,"e":"It's been great talking to you","ko":"이야기 나눠서 정말 즐거웠어요","tip":"Then add: \"I'll let you enjoy the match.\""},
+  {"s":"By the way, how are things going in Melbourne?","g":"Move softly from small talk to business. Ask about Melbourne.","alt":["How are things going in Melbourne, by the way?"],"l":7,"tr":1,"e":"By the way, …","ko":"그런데 말이에요","tip":"\"By the way\" changes the topic softly."},
+  {"s":"I'm on the same page as you.","g":"Fix it: \"I'm in same page with you.\"","x":["in"],"l":6,"tr":1,"e":"on the same page","ko":"같은 생각이다 / 의견이 같다","tip":"ON THE same page AS you."},
+  {"s":"It's a good way to share your culture with foreigners.","g":"Fix it: \"It's a good way to share your culture to foreigners.\"","x":["for"],"l":6,"tr":1,"tip":"share something WITH someone."},
+  {"s":"I've never seen an advent calendar before.","g":"Fix it: \"I never seen advent calendar.\"","x":["saw"],"l":6,"tip":"have + never + seen, for your life until now."},
+  {"s":"What is it made from?","g":"Fix it: \"What it's made by?\" (You mean the ingredients.)","x":["by"],"l":6,"tip":"made FROM ingredients. made BY a person or company."},
+  {"s":"Thank you, I'll keep that in mind.","g":"Someone gives you useful advice. Say you will remember it.","x":["head"],"alt":["I'll keep that in mind, thank you."],"l":6,"tr":1,"e":"keep that in mind","ko":"명심하다 / 기억해 두다","tip":"A polite answer to advice."},
+  {"s":"Good manners put you in a good light.","g":"Use an idiom: with good manners, people see you positively.","x":["bright"],"l":6,"e":"put you in a good light","ko":"좋은 인상을 주다","tip":"in a good LIGHT = people see you positively."},
+  {"s":"Good food is a fast track to friendship.","g":"Use \"fast track\": good food makes people friends quickly.","x":["road"],"l":6,"e":"a fast track to…","ko":"~로 가는 지름길","tip":"a fast track TO something."},
+  {"s":"I couldn't agree more.","g":"Use an idiom: you agree 100%.","x":["can't"],"l":5,"tr":1,"e":"I couldn't agree more","ko":"전적으로 동의해요","tip":"It sounds negative, but it means \"I agree completely\"."},
+  {"s":"I really want to stay healthy.","g":"Fix it: \"I really want to remain my health condition.\"","x":["remain"],"alt":["I want to stay really healthy."],"l":5,"tip":"stay healthy = the natural phrase."},
+  {"s":"She doesn't like staying in hotels.","g":"Fix it: \"She don't like staying hotel.\"","x":["don't"],"l":5,"tip":"she DOESN'T. Stay IN a hotel."},
+  {"s":"My mother is good at cooking Korean food.","g":"Fix it: \"My mother good at cooking Korean food.\"","x":["in"],"l":5,"tip":"be good AT + -ing. Don't forget \"is\"."},
+  {"s":"When she retires, she wants to go abroad.","g":"Fix it: \"When she retired she go to abroad.\" (This is a future plan.)","x":["retired"],"alt":["She wants to go abroad when she retires."],"l":5,"tip":"when + present for the future. Go abroad, with no \"to\"."},
+  {"s":"I love talking with you.","g":"Fix it: \"I love to talking with you.\"","x":["to"],"l":4,"tip":"love talking OR love to talk. Not both."},
+  {"s":"I started with cheap wine from the convenience store.","g":"Fix it: \"I started very low price wine by convenience store.\"","x":["by"],"l":4,"tip":"start WITH something, FROM a shop."},
+  {"s":"I recently learned how to drink wine.","g":"Fix it: \"I learned how drinking wine recently.\"","x":["drinking"],"alt":["I learned how to drink wine recently.","Recently, I learned how to drink wine."],"l":4,"tip":"learn how TO + verb."},
+  {"s":"Let's play it safe and book early.","g":"Use an idiom: take no risks, book now.","x":["safely"],"alt":["Let's book early and play it safe."],"l":4,"e":"play it safe","ko":"안전하게 하다","tip":"play it SAFE = take no risks."},
+  {"s":"Our company is one of the sponsors of the Australian Open.","g":"Fix it: \"Our company is one of the sponsors to Australia Open.\"","x":["to"],"l":2,"tr":1,"tip":"a sponsor OF something. THE AustraliaN Open."},
+  {"s":"I'm liaising with my co-workers in Australia.","g":"Fix it: \"I'm connecting my co-workers in Australia.\"","x":["connecting"],"l":3,"tr":1,"e":"liaise with","ko":"~와 업무상 협력·조율하다","tip":"liaise WITH = talk and work together, professionally."},
+  {"s":"Our CEO wants to go to the coast.","g":"Fix it: \"Our CEO want to go to the coast.\"","x":["want"],"l":3,"tr":1,"tip":"he / she / our CEO → wantS."},
+  {"s":"I want to recommend it to my client's CEO.","g":"Fix it: \"I want to recommend my client CEO.\" (You recommend the wine, not the CEO!)","x":["for"],"l":3,"tr":1,"tip":"recommend + thing + TO + person."},
+  {"s":"Our office is much smaller than the others.","g":"Fix it: \"Our office is very smaller than others.\"","x":["very"],"l":3,"tip":"MUCH + smaller / bigger / better."},
+  {"s":"We're not allowed to socialise with our competitors.","g":"Say the rule: meeting competitors is not OK in your company.","x":["must"],"l":3,"tip":"be not allowed TO + verb = it's against the rules."},
+  {"s":"I'll get back to you by tomorrow.","g":"You don't know the answer now. Promise an answer by tomorrow.","x":["return"],"l":3,"tr":1,"e":"I'll get back to you","ko":"나중에 다시 연락드릴게요","tip":"The best sentence when you need time."},
+  {"s":"Fair enough, let's do it your way.","g":"Someone gives you a good reason. Accept it.","x":["fairly"],"alt":["Let's do it your way, fair enough."],"l":3,"e":"Fair enough","ko":"그럴 만하네요 / 일리 있네요","tip":"Fair enough = I understand your reason."},
+  {"s":"No worries, take your time.","g":"Aussie style: tell a guest there is no hurry.","x":["problem"],"alt":["Take your time, no worries."],"l":3,"tr":1,"e":"No worries","ko":"괜찮아요 / 천만에요","tip":"Australians say \"No worries\" all day long."},
+  {"s":"It took me about a year to settle in.","g":"Fix it: \"It's about one year I settle in.\"","x":["for"],"l":2,"e":"settle in","ko":"자리를 잡다 / 적응하다","tip":"It took me + time + TO + verb."},
+  {"s":"Let's not rule anything out yet.","g":"Use \"rule out\": all the ideas are still possible.","x":["nothing"],"alt":["Let's not rule out anything yet."],"l":2,"e":"rule out","ko":"배제하다 / 제외하다","tip":"rule out = decide something is not possible."},
+  {"s":"I like to get ahead of my work on Sundays.","g":"Say you do some work early, on Sundays.","x":["before"],"alt":["On Sundays, I like to get ahead of my work."],"l":2,"e":"get ahead of","ko":"미리 앞서 처리하다","tip":"get ahead OF something = do it before you need to."},
+  {"s":"Vegemite isn't my cup of tea.","g":"Use an idiom: you don't like Vegemite. (Be polite!)","x":["coffee"],"l":2,"tr":1,"e":"not my cup of tea","ko":"내 취향이 아니다","tip":"A soft way to say \"I don't like it\"."},
+  {"s":"I'm really looking forward to meeting you.","g":"Write to Ms Taylor before Melbourne. You are happy you will meet.","x":["meet"],"l":2,"tr":1,"e":"look forward to","ko":"~을 기대하다","tip":"look forward TO + -ing."},
+  {"s":"I'll be accompanying my client's CEO.","g":"Say who you will travel with: the CEO of your client.","x":["client"],"l":1,"tr":1,"tip":"accompany = go with someone. My clienT'S CEO."},
+  {"s":"I've been studying English for a long time.","g":"Fix it: \"I had been studying English for a long time.\" (You still study!)","x":["had"],"l":1,"tip":"From the past until now → have been + -ing."},
+  {"s":"I don't think they'll come here.","g":"Fix it: \"I think they won't come here.\"","x":["won't"],"l":1,"tip":"English puts NOT with think: I don't think they will."},
+  {"s":"I really regret going to the cinema.","g":"Fix it: \"I'm very regret to go to the cinema.\"","x":["go"],"l":1,"tip":"regret is a verb: I regret + -ing."}
+];
+const CHOICE = [
+  {"s":"Our bank has ___ a new AI system.","a":"adopted","o":["adapted","adepted"],"clue":"a new AI system","t":"Word choice","f":"adopt = start using · adapt = change to fit","l":7,"rule":"You ADOPT a new system (start using it). You ADAPT a plan (change it).","why":{"adapted":"\"Adapted\" means you changed the system to fit you.","adepted":"This word doesn't exist. \"Adept\" is an adjective (skilful)."}},
+  {"s":"We went to ___ supermarket after class.","a":"the","o":["—","some"],"clue":"supermarket","t":"a / the","f":"the supermarket · the bank · the cinema","l":7,"rule":"Places we all know in our area take THE.","why":{"—":"Korean has no articles, but English needs one here.","some":"\"Some supermarket\" sounds like you don't know which one."}},
+  {"s":"I went to Singapore ___ the FinTech Festival.","a":"to attend","o":["for attend","attending to"],"clue":"FinTech Festival","t":"Purpose","f":"go somewhere + TO + verb","l":7,"rule":"To say WHY you went, use TO + verb.","why":{"for attend":"\"For\" needs a noun: for the festival.","attending to":"\"Attend to\" means to look after a problem."}},
+  {"s":"The flat was cheap, ___ I stayed there.","a":"so","o":["because so","because"],"clue":"cheap","t":"because / so","f":"reason, SO result · result BECAUSE reason","l":7,"rule":"Use \"because\" OR \"so\" in one sentence. Never both.","why":{"because so":"One connecting word is enough.","because":"\"Because\" comes before the reason. \"I stayed there\" is the result."}},
+  {"s":"I was really ___ in their technology.","a":"interested","o":["interesting","interest"],"clue":"I was","t":"-ed / -ing","f":"I'm interestED · it's interestING","l":7,"rule":"People feel -ED. Things are -ING.","why":{"interesting":"\"I was interesting\" means other people enjoyed you!","interest":"After \"was\" you need the adjective."}},
+  {"s":"I ___ this page every morning.","a":"open","o":["connect","connect with"],"clue":"this page","t":"Word choice","f":"open a page · connect TO the internet","l":7,"rule":"You OPEN a page or an app. You connect TO wifi.","why":{"connect":"You connect to the internet, but you open a page.","connect with":"You connect with people."}},
+  {"s":"The big stores are ___ on Christmas Day.","a":"open","o":["opened","opening"],"clue":"are","t":"Adjectives","f":"is / are OPEN · is / are CLOSED","l":6,"rule":"\"Open\" is the adjective. \"Opened\" is the action: It opened at ten.","why":{"opened":"Use \"opened\" for the action: They opened at nine.","opening":"\"Opening\" means it is happening now."}},
+  {"s":"It might be ___ bitter.","a":"a little","o":["little","few"],"clue":"bitter","t":"a little / little","f":"a little = some · little = almost none","l":6,"rule":"A LITTLE + adjective softens it: a little bitter, a little late.","why":{"little":"Without \"a\" it means \"almost not\".","few":"\"Few\" is for things you can count."}},
+  {"s":"They ___ the casks in a cave.","a":"put","o":["input","insert to"],"clue":"in a cave","t":"Word choice","f":"put things · input data","l":6,"rule":"INPUT is for data and computers. Use PUT for real things.","why":{"input":"You input a password, not a cask.","insert to":"You insert a card INTO a machine."}},
+  {"s":"We know what they do in ___ free time.","a":"their","o":["the","they"],"clue":"they do","t":"Possessives","f":"in my / your / their free time","l":6,"rule":"Free time belongs to someone: in THEIR free time.","why":{"the":"Say whose time it is.","they":"\"They\" is the person. \"Their\" shows it belongs to them."}},
+  {"s":"Every grandmother ___ green plum syrup.","a":"makes","o":["make","are making"],"clue":"Every grandmother","t":"he / she + s","f":"every + one noun + verb-S","l":5,"rule":"EVERY is singular: every client wantS, every office haS.","why":{"make":"Every = one by one, so add -s.","are making":"Habits take the present simple."}},
+  {"s":"My wife ___ her steak well done.","a":"likes","o":["is like","like"],"clue":"My wife","t":"he / she + s","f":"she likes","l":5,"rule":"\"Like\" is a verb here: she likeS it.","why":{"is like":"\"She is like…\" means \"she is similar to…\".","like":"She / he / it needs -s."}},
+  {"s":"He is a great ___. His kimchi is the best.","a":"cook","o":["cooker","cooking"],"clue":"His kimchi","t":"Word choice","f":"a cook = person · a cooker = machine","l":5,"rule":"A COOK is a person. A COOKER is a machine in the kitchen.","why":{"cooker":"That's the machine! 😄","cooking":"\"Cooking\" is the activity."}},
+  {"s":"I'm looking ___ a good restaurant for my client.","a":"for","o":["—","at"],"clue":"looking","t":"Prepositions","f":"look FOR = try to find · look AT = see","l":5,"rule":"look FOR something = try to find it.","why":{"—":"\"Look\" needs a preposition.","at":"\"Look at\" means to use your eyes on something."}},
+  {"s":"She's ___ artist, and she teaches kids.","a":"an","o":["—","the"],"clue":"artist","t":"a / the","f":"She's A teacher · She's AN artist","l":4,"rule":"Jobs always need A or AN.","why":{"—":"In English a job needs an article.","the":"\"The artist\" is one special artist we both know."}},
+  {"s":"I don't know much ___ French wine.","a":"about","o":["of","—"],"clue":"know much","t":"Prepositions","f":"know a lot / not much ABOUT something","l":4,"rule":"You know ABOUT a subject.","why":{"of":"\"Know of\" only means you have heard the name.","—":"You need \"about\" after \"know much\"."}},
+  {"s":"He ___ know the way to our office.","a":"doesn't","o":["don't","isn't"],"clue":"He","t":"he / she + s","f":"he / she / it DOESN'T + verb","l":3,"rule":"he / she / it → doesn't.","why":{"don't":"\"Don't\" goes with I / you / we / they.","isn't":"\"Isn't\" can't go before the verb \"know\"."}},
+  {"s":"My client's CEO doesn't like ___ much.","a":"drinking","o":["drink","to drinking"],"clue":"like","t":"Verb patterns","f":"like + -ing","l":3,"rule":"like / love / enjoy + -ING.","why":{"drink":"After \"like\", say \"drinking\" or \"to drink\".","to drinking":"\"to drink\" OR \"drinking\", not both."}},
+  {"s":"I was tired ___ every business trip.","a":"on","o":["in","at"],"clue":"business trip","t":"Prepositions","f":"ON a trip · ON holiday","l":3,"rule":"You are ON a business trip.","why":{"in":"It's always \"on a trip\".","at":"\"At\" is for a place or event: at the office."}},
+  {"s":"It's very hard to ___ new clients.","a":"find","o":["make","do"],"clue":"new clients","t":"Collocation","f":"find / win clients · make friends","l":3,"rule":"You FIND or WIN clients. You MAKE friends.","why":{"make":"\"Make clients\" sounds like a factory!","do":"\"Do\" doesn't go with clients."}},
+  {"s":"We will talk ___ English all day.","a":"in","o":["using by","with"],"clue":"English","t":"Prepositions","f":"speak / talk / write IN English","l":2,"tr":1,"rule":"You speak IN a language.","why":{"using by":"Keep it simple: in English.","with":"You talk with a person."}},
+  {"s":"We're going to ___ the event together.","a":"attend","o":["attend to","attend at"],"clue":"the event","t":"Verb patterns","f":"attend + event (no preposition)","l":2,"tr":1,"rule":"ATTEND takes no preposition: attend a meeting, attend the tennis.","why":{"attend to":"\"Attend to\" means to look after something.","attend at":"No preposition after \"attend\"."}},
+  {"s":"This is my wife. ___ runs an art academy.","a":"She","o":["He","Her"],"clue":"my wife","t":"he / she","f":"wife, sister, Ms → she · husband, brother, Mr → he","l":2,"rule":"Slow down before HE and SHE. It's easy to mix them up when you speak fast.","why":{"He":"wife → she.","Her":"\"Her\" is for possession: her academy."}},
+  {"s":"I have very good ___, so I don't need glasses.","a":"eyesight","o":["eye","sights"],"clue":"glasses","t":"Word choice","f":"good eyesight = you see well","l":1,"rule":"Eyesight = how well you see.","why":{"eye":"One eye? Like a pirate! 🏴‍☠️","sights":"\"Sights\" are famous places for tourists."}},
+  {"s":"You ___ very smart in that suit.","a":"look","o":["look like","are look"],"clue":"smart","t":"look / look like","f":"look + adjective · look like + noun","l":1,"tr":1,"rule":"You LOOK smart. You LOOK LIKE a CEO.","why":{"look like":"\"Look like\" needs a noun.","are look":"\"Look\" is already the verb."}},
+  {"s":"I don't have much ___ of speaking with foreigners.","a":"experience","o":["experiences","experiment"],"clue":"much","t":"Countable?","f":"much experience (skill, no -s)","l":1,"rule":"Experience as a skill is uncountable: much experience, a lot of experience.","why":{"experiences":"With -s it means separate events in your life.","experiment":"An experiment is a science test."}},
+  {"s":"Ms Taylor ___ our Melbourne office.","a":"runs","o":["run","is run"],"clue":"Ms Taylor","t":"he / she + s","f":"introducing people: she runS, he workS, she looks after…","l":7,"tr":1,"rule":"When you introduce someone, listen for the -S: he loveS golf, she runS the office.","why":{"run":"Ms Taylor = she, so add -s.","is run":"This means someone runs Ms Taylor!"}}
+];
+const SOUND = [
+  {"p":["dough","though"],"l":7,"tip":"though: tongue between the teeth. dough: tongue behind the teeth."},
+  {"p":["hit","heat"],"l":7,"tip":"hit is short. heat is long: smile and hold it."},
+  {"p":["long","wrong"],"l":7,"tip":"L: the tongue touches behind the teeth. R: the tongue touches nothing."},
+  {"p":["berry","very"],"l":7,"tip":"V: top teeth on the bottom lip. B: both lips together."},
+  {"p":["lime","rhyme"],"l":6,"tip":"L: the tongue touches. R: the tongue touches nothing."},
+  {"p":["pitch","peach"],"l":6,"tip":"pitch is short. peach is long."},
+  {"p":["share","chair"],"l":6,"tip":"SH is long and soft, like \"quiet please\". CH is short and strong."},
+  {"p":["glass","grass"],"l":6,"tip":"A glass of wine. The green grass."},
+  {"p":["light","right"],"l":6,"tip":"L: the tongue touches. R: round your lips."},
+  {"p":["collect","correct"],"l":6,"tip":"Collect the tickets. That's correct."},
+  {"p":["fan","pan"],"l":6,"tip":"F: teeth on the lip, and air. P: both lips, then a pop."},
+  {"p":["coffee","copy"],"l":6,"tip":"coFFee has the F sound. coPy has P."},
+  {"p":["fast","past"],"l":6,"tip":"F: teeth on the lip. P: both lips."},
+  {"p":["think","sink"],"l":6,"tip":"think: tongue between the teeth. sink: tongue behind them."},
+  {"p":["vest","best"],"l":6,"tip":"V: teeth on the lip, and it buzzes. B: both lips."},
+  {"p":["live","leave"],"l":6,"tip":"live is short. leave is long."},
+  {"p":["full","fool"],"l":6,"tip":"full is short. fool is long: round your lips."},
+  {"p":["play","pray"],"l":6,"tip":"Play tennis. Pray for sunshine."}
+];
+const WORDS_RAW = /*WORDS*/[["convention","noun","A big meeting for people in the same job or industry.","","컨벤션 / 업계 행사","work",7],["wary","adjective","Careful, because something may be a problem.","","경계하는 / 조심스러운","work",7],["take something for granted","idiom","To forget how lucky you are to have something.","","당연하게 여기다","everyday",7],["inventory","noun","All the products a business has.","","재고","work",7],["built in","adjective","Already part of something.","","내장된","work",7],["tailored","adjective","Made specially for one person.","","맞춤형의","work",7],["engaged","adjective","Interested and taking part.","","몰입한 / 적극적으로 참여하는","work",7],["recap","verb / noun","To repeat the main points quickly.","","요점을 되짚다","work",7],["prototype","noun","The first version of a product, made for testing.","","시제품 / 프로토타입","work",7],["take turns","phrase","First you, then me. British English: 'take it in turns'.","","번갈아 하다","everyday",7],["opponent","noun","The person you play against.","","상대 (선수)","everyday",7],["adapt","verb","To change something for a new use.","","조정하다 / 응용하다","work",7],["competitive","adjective","When people try hard to win.","","경쟁적인","work",7],["subscription","noun","Money you pay every month or year for a service.","","구독","work",7],["randomly","adverb","By chance, with no plan.","","우연히","everyday",7],["change your mind","phrase","To make a different decision.","","마음을 바꾸다","work",7],["packed","adjective","Very full of people.","","꽉 찬","everyday",7],["section","noun","One part of a place or thing.","","구역","work",7],["aces in their places","idiom","Your best people, each in the right position.","","적재적소","work",7],["assigned to","phrase","Given a job or place.","","~에 배정된","work",7],["celebrity","noun","A famous person.","","유명 인사","everyday",7],["out of control","phrase","Not managed; in chaos.","","통제가 안 되는","work",7],["figure out","phrasal verb","To find the answer by thinking.","","알아내다","everyday",7],["accommodation","noun","A place to stay. No plural in British English.","","숙소","travel",7],["filthy","adjective","Very, very dirty.","","아주 더러운","everyday",7],["in good shape","phrase","Healthy and fit.","","몸 상태가 좋은","everyday",7],["hilarious","adjective","Very, very funny.","","아주 웃긴","everyday",7],["in the middle of nowhere","idiom","Very far from any town or city.","","외딴곳에","travel",7],["atmosphere","noun","The feeling of a place or time.","","분위기","everyday",6],["souvenir","noun","Something you buy to remember a trip.","","기념품","travel",6],["keep that in mind","phrase","To remember something useful for later.","","명심하다 / 기억해 두다","work",6],["compete with","phrase","To try to do better than another company or product.","","~와 경쟁하다","work",6],["chilled","adjective","Made cold, but not frozen.","","차게 한","food",6],["ratio","noun","How much of one thing compared with another. '2 to 1'.","","비율","work",6],["refined","adjective","Elegant, with good taste.","","세련된 / 품격 있는","work",6],["underrated","adjective","Better than most people think.","","과소평가된","everyday",6],["diluted","adjective","Made weaker by adding liquid. Opposite: concentrated.","","희석된","food",6],["shocked","adjective","Very, very surprised. (Not 'heavily surprised'.)","","깜짝 놀란","everyday",6],["advantageous","adjective","Helpful; giving you an advantage.","","유리한 / 이로운","work",6],["warehouse","noun","A big building for storing things.","","창고","work",6],["angel's share","noun","The part of the alcohol that disappears into the air while it ages in the cask.","","천사의 몫 (숙성 중 증발하는 술)","food",6],["win someone over","phrasal verb","To make someone like you or agree with you.","","마음을 사로잡다","work",6],["put you in a good light","idiom","To make people see you in a positive way.","","좋은 인상을 주다","work",6],["fast track","noun","The quickest way to reach something.","","지름길","work",6],["stereotype","noun","A simple, often wrong idea about a group of people.","","고정관념","everyday",6],["perceive","verb","To see or think of someone in a certain way.","","인식하다","work",6],["get together","phrasal verb","To meet and spend time with people.","","모이다","everyday",6],["swap","verb","To give one thing and get another.","","교환하다","everyday",5],["all year round","phrase","In every month of the year.","","일 년 내내","everyday",5],["pay for itself","phrase","It saves or earns as much as it costs.","","본전을 뽑다","work",5],["bucket list","noun","Things you want to do in your life.","","버킷 리스트","travel",5],["go abroad","phrase","To travel to another country. (No 'to'!)","","해외로 가다","travel",5],["outstanding","adjective","Extremely good.","","뛰어난","food",5],["it could have been worse","phrase","It was bad, but not too bad.","","그만하길 다행이다","everyday",5],["cuisine","noun","The cooking style of a country.","","요리 (한 나라의)","food",5],["leftovers","noun","Food that is not eaten and is kept for later.","","남은 음식","food",5],["couldn't agree more","phrase","I agree 100%.","","전적으로 동의해요","everyday",5],["run out of","phrasal verb","To have no more of something.","","~이 다 떨어지다","everyday",5],["at your convenience","phrase","Whenever is good for you. Very polite.","","편하실 때","work",5],["guilty pleasure","noun","Something you enjoy but feel a little bad about.","","길티 플레저 (죄책감이 드는 즐거움)","everyday",4],["unwind","verb","To relax after work or stress.","","긴장을 풀다","everyday",4],["hardly ever","adverb","Almost never. 'I hardly ever drink now.'","","거의 ~하지 않다","everyday",4],["goes well with","phrase","Tastes good together with something.","","~와 잘 어울리다","food",4],["knowledgeable","adjective","Knowing a lot about a subject.","","아는 것이 많은","work",4],["well balanced","adjective","Not too sweet, dry or strong.","","균형 잡힌","food",4],["niche","noun","A small, special area that only some people know.","","틈새","work",4],["undervalued","adjective","Worth more than people think. Opposite: overvalued.","","저평가된","work",4],["supplier","noun","A company that sells products to a business.","","공급업체","work",4],["apprehensive","adjective","A little worried about something you have to do.","","걱정되는 / 불안한","everyday",4],["negotiation tactics","noun","Clever ways to get a good deal.","","협상 전술","work",4],["price range","noun","From the lowest to the highest price.","","가격대","work",4],["misconception","noun","A wrong idea that many people believe.","","오해","everyday",4],["play it safe","idiom","To avoid risks.","","안전하게 하다","everyday",4],["likewise","adverb","'Me too' or 'the same to you'.","","저도 마찬가지예요","everyday",4],["appropriate","adjective","Right or suitable for the situation. 'It's an appropriate drink for clients.'","","적절한","work",3],["optimal","adjective","The best possible. 'The optimal temperature.'","","최적의","work",3],["competent","adjective","Able to do something well and safely.","","유능한 / 능숙한","work",3],["wine and dine (someone)","idiom","To take someone (often a client) out for nice food and drinks to build a relationship. Past: wined and dined.","","접대하다 (좋은 식사와 술로)","work",3],["hospitality","noun","Being friendly and generous to guests: food, drinks, looking after them.","","환대 / 접대","work",3],["accomplish","verb","To succeed in doing something.","","성취하다 / 해내다","work",3],["accompany","verb","To go somewhere with someone. 'I'm going to accompany our CEO.'","","동행하다 / 수행하다","work",3],["venue","noun","The place where an event happens.","","행사장 / 장소","work",3],["liaise (with)","verb","To work closely with people you already know: communicate, plan and organise together. 'I'm liaising with the Australian office.'","","(업무상) 연락·협력하다 / 조율하다","work",3],["I'll get back to you","phrase","I'll reply to you later (after I check).","","나중에 다시 연락드릴게요","work",3],["headquarters (HQ)","noun","A company's main office.","","본사","work",3],["productivity","noun","How much work people get done.","","생산성","work",3],["flexibility","noun","Being able to change when and where you work.","","유연성","work",3],["downside","noun","The bad part of something that is mostly good.","","단점 / 불리한 면","everyday",3],["workforce","noun","All the people who work in a country or company. 'The workforce is shrinking.'","","노동력 / 인력","work",3],["conservative","adjective","Slow to change; prefers traditional ways.","","보수적인","work",3],["struggle","verb","To find something very difficult.","","고군분투하다 / 어려움을 겪다","work",3],["reconciliation","noun","Checking that two sets of records (e.g. bank and card payments) match.","","대사 / 정산 확인","work",3],["glitch","noun","A small technical problem.","","작은 오류 / 결함","work",3],["Fair enough","phrase","I understand / that's reasonable.","","그럴 만하네요 / 일리 있네요","everyday",3],["networking","noun","Meeting people at events to build useful work relationships.","","인맥 쌓기 / 네트워킹","work",2],["bubbly","adjective","Happy, lively and full of energy.","","활발한 / 명랑한","people",2],["part and parcel (of)","idiom","A normal, expected part of something. 'Drinking is part and parcel of sport in Australia.'","","~의 일부 / 당연한 부분","aussie",2],["expectations","noun","What you think will happen. 'What are your expectations for the trip?'","","기대 / 예상","work",2],["judgmental","adjective","Quick to criticise other people. Australians are NOT judgmental.","","남을 쉽게 판단하는 / 비판적인","people",2],["easygoing","adjective","Relaxed and not easily worried or annoyed.","","느긋한 / 태평한","people",2],["in high demand","phrase","Wanted by a lot of people or companies.","","수요가 많은","work",2],["(not) my cup of tea","idiom","A polite way to say you (don't) like something.","","내 취향이 (아니)다","idioms",2],["wind down","phrasal verb","To slow down and relax, e.g. at the end of the year.","","서서히 마무리하다 / 긴장을 풀다","idioms",2],["rule out","phrasal verb","To decide something is not possible or not an option.","","배제하다 / 제외하다","idioms",2],["settle in","phrasal verb","To get comfortable in a new home or job. 'It took me a year to settle in.'","","자리를 잡다 / 적응하다","idioms",2],["get ahead of","phrase","To do something early, before it becomes a problem.","","미리 앞서 처리하다","idioms",2],["preemptively","adverb","Doing something before a problem can happen.","","선제적으로 / 미리","work",2],["meet a deadline","collocation","To finish work on time.","","마감 기한을 지키다","work",2],["the grass is (always) greener","idiom","Other people's lives or jobs always seem better than yours (but they aren't!).","","남의 떡이 더 커 보인다","idioms",2],["cadence","noun","The rhythm and rise and fall of your voice when you speak.","","말의 리듬 / 억양","learning",1],["mimic","verb","To copy how someone speaks or moves.","","흉내 내다 / 따라 하다","learning",1],["worth it","phrase","Good enough for the money or time you spent.","","그만한 가치가 있는","everyday",1],["client","noun","A person or company that pays for your services.","","고객 / 거래처","work",1],["spare time","noun","Free time, when you are not working.","","여가 시간","everyday",1],["curious","adjective","Wanting to know more about something.","","궁금한 / 호기심 있는","everyday",1],["regret","verb","To feel sorry about something you did. Say: I regret going…","","후회하다","everyday",1],["business trip","noun","Travel for your job.","","출장","work",1],["unfamiliar (with)","adjective","Not known to you; not used to something. Opposite: familiar with.","","익숙하지 않은 / 낯선","work",1],["hospitable","adjective","Friendly and welcoming to guests.","","손님을 환대하는 / 친절한","travel",1],["recommendation","noun","Telling someone something is good to try.","","추천","travel",1],["patient","adjective","Calm, and happy to wait or explain again.","","인내심 있는","travel",1]]/*END*/;
+const WRITE_PROMPTS = [
+  {"p":"What did you do at the FinTech Festival in Singapore? Tell me the story.","use":["the financial industry","attend","adopt"]},
+  {"p":"Introduce your CEO to Ms Taylor in Melbourne.","use":["I'd like you to meet","runs","have a lot in common"]},
+  {"p":"Describe your day in 3 sentences.","use":["It took me … to","in detail","by the way"]},
+  {"p":"Explain one thing about Korean food to an Australian guest.","use":["made from","goes well with","share with"]},
+  {"p":"How has AI changed your job?","use":["has changed","tailored","take … for granted"]},
+  {"p":"What do Korean clients expect at a business dinner?","use":["wine and dine","appropriate","put you in a good light"]},
+  {"p":"Describe your office to a new co-worker.","use":["much smaller than","not allowed to","flexibility"]},
+  {"p":"What are you looking forward to in Melbourne?","use":["look forward to + -ing","accompany","venue"]},
+  {"p":"Tell me about something you cooked or baked with your wife.","use":["made from","It took us … to","outstanding"]},
+  {"p":"Write a short message to Ms Taylor after the tennis.","use":["It was great to meet you","keep that in mind","get back to you"]}
+];
+const LESSON = { n: 7, title: 'Battleships, AI & a restaurant', desc: "Lesson 7 (26 Dec): your own sentences, new words and sound pairs" };
+/*ENDDATA*/
+
+/* ========================================================= */
+const KEY = 'donghyun_english_v1';
+let S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null,
+          srs: {}, days: {}, newDay: { d: null, n: 0 }, writing: {}, outbox: [], dv: null, srsInit: false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (ds, n) => { const [y, m, dd] = ds.split('-').map(Number); return day(new Date(y, m - 1, dd + n)); };
+const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+
+function load() { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* =========================================================
+   DAILY PRACTICE (spaced repetition, Anki / SM-2 style)
+   ========================================================= */
+const NEW_PER_DAY = 10, MAX_REVIEWS = 20;
+function ivlFor(c) {
+  if (!c || !c.reps) return { again: 1, hard: 1, good: 1, easy: 4 };
+  const cur = Math.max(1, c.ivl), e = c.ease || 2.5;
+  const hard = Math.max(cur + 1, Math.round(cur * 1.2));
+  const good = Math.max(hard + 1, Math.round(cur * e));
+  const easy = Math.max(good + 1, Math.round(cur * e * 1.3));
+  return { again: 1, hard, good, easy };
+}
+function applyGrade(id, g) {
+  const c = S.srs[id] || { ivl: 0, ease: 2.5, reps: 0, lapses: 0 };
+  if (!S.srs[id]) { if (S.newDay.d !== day()) S.newDay = { d: day(), n: 0 }; S.newDay.n++; }
+  const iv = ivlFor(c)[g];
+  c.ease = Math.max(1.3, (c.ease || 2.5) + ({ again: -0.2, hard: -0.15, good: 0, easy: 0.15 })[g]);
+  if (g === 'again') { c.lapses = (c.lapses || 0) + 1; c.reps = 0; } else c.reps = (c.reps || 0) + 1;
+  c.ivl = iv; c.due = addDays(day(), iv); c.last = day();
+  S.srs[id] = c; touch(); save();
+  return iv;
+}
+const fmtIvl = n => n <= 1 ? 'tomorrow' : n < 30 ? n + ' days' : n < 365 ? Math.round(n / 30) + ' mo' : (n / 365).toFixed(1) + ' yr';
+function newLeft() { return Math.max(0, NEW_PER_DAY - (S.newDay.d === day() ? S.newDay.n : 0)); }
+function dueCards() {
+  const t = day();
+  return ITEMS.filter(x => usable(x) && S.srs[x.id] && S.srs[x.id].due <= t).sort((a, b) => S.srs[a.id].due < S.srs[b.id].due ? -1 : 1);
+}
+function newCards() {
+  // this week's lesson first, then old mistakes, then Melbourne sentences, then the rest; kinds interleaved
+  const les = new Set(lessonItems().map(x => x.id)), tr = new Set(travelItems().map(x => x.id)), mis = new Set(S.mistakes);
+  const rank = x => (les.has(x.id) ? 0 : mis.has(x.id) ? 1 : tr.has(x.id) ? 2 : 3);
+  const order = { build: 0, choice: 1, words: 2, sound: 3 }, seq = {};
+  return ITEMS.filter(x => usable(x) && !S.srs[x.id])
+    .map(x => { const k = rank(x) + '|' + x.kind; seq[k] = (seq[k] || 0) + 1; return [x, seq[k]]; })
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1] || order[a[0].kind] - order[b[0].kind])
+    .map(p => p[0]);
+}
+function initSrs() { if (!S.srsInit) { S.srsInit = true; save(); } }
+function logDay(ok) {
+  const t = day(), d = S.days[t] || (S.days[t] = { n: 0, ok: 0 });
+  d.n++; if (ok) d.ok++;
+}
+
+/* =========================================================
+   CLOUD LOG → Lewis's Firebase (append-only; nothing can be read back from the web)
+   ========================================================= */
+const LOG_URL = 'https://esl-games-lewis-34-default-rtdb.firebaseio.com/practice/donghyun/events.json';
+function logEvent(it, ok, yours, g, iv) {
+  if (!S.dv) S.dv = Math.random().toString(36).slice(2, 10);
+  const ev = { d: day(), ts: Date.now(), id: it.id, k: it.kind, m: (R && R.mode) || '', ok: !!ok, a: String(yours || '').slice(0, 160), dv: S.dv };
+  if (g) ev.g = g;
+  if (iv != null) ev.iv = iv;
+  S.outbox.push(ev); if (S.outbox.length > 2000) S.outbox = S.outbox.slice(-2000);
+  save(); flushSoon();
+}
+let flushing = false, flushT = null;
+function flushSoon() { clearTimeout(flushT); flushT = setTimeout(flush, 400); }
+async function flush() {
+  if (flushing || !S.outbox.length || navigator.onLine === false) return;
+  flushing = true;
+  try {
+    while (S.outbox.length) {
+      const r = await fetch(LOG_URL, { method: 'POST', body: JSON.stringify(S.outbox[0]), keepalive: true });
+      if (r.ok) { S.outbox.shift(); save(); }
+      else if (r.status === 401 || r.status === 400) { S.outbox.shift(); save(); }
+      else break;
+    }
+  } catch (e) {}
+  flushing = false;
+}
+window.addEventListener('online', flushSoon);
+
+function touch() { S.ts = Date.now(); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+
+// One list of items with stable ids
+const WORDS = WORDS_RAW.map(w => ({ word: w[0], pos: w[1], def: w[2], gr: w[3], pt: w[4], cat: w[5], l: w[6] }));
+const ITEMS = [
+  ...BUILD.map((q, i) => ({ ...q, id: 'b' + i, kind: 'build' })),
+  ...CHOICE.map((q, i) => ({ ...q, id: 'c' + i, kind: 'choice' })),
+  ...WORDS.map((q, i) => ({ ...q, id: 'w' + i, kind: 'words' })),
+  ...SOUND.map((q, i) => ({ ...q, id: 's' + i, kind: 'sound' })),
+];
+const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const usable = x => x.kind !== 'sound' || CAN_SPEAK;
+const byId = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+const WORD_ITEMS = ITEMS.filter(x => x.kind === 'words');
+
+/* ---------- sound & speech ---------- */
+let ac;
+function tone(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    (ok ? [[587, 0], [880, .08]] : [[220, 0]]).forEach(([f, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.07, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .2);
+      o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .22);
+    });
+  } catch (e) {}
+  if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [25, 40, 25]); } catch (e) {}
+}
+function say(text) {
+  if (!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = .85;
+  const v = speechSynthesis.getVoices().find(v => v.lang === 'en-GB');
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+const sayCur = () => { const it = R && R.queue[R.i]; if (!it) return; say(it.kind === 'sound' ? R.wordAns : it.kind === 'build' ? it.s : it.kind === 'words' ? it.word : plain(it, it.a)); };
+
+/* ---------- home ---------- */
+function show(id) { ['home', 'quiz', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+function goHome() { R = null; renderHome(); show('home'); }
+const meter = list => { const done = list.filter(x => S.right[x.id]).length; return `${done}/${list.length}<div class="bar"><i style="width:${Math.round(done / Math.max(1, list.length) * 100)}%"></i></div>`; };
+
+function renderHome() {
+  if (S.lastDay && S.lastDay !== day() && S.lastDay !== day(new Date(Date.now() - 864e5))) S.streak = 0;
+  $('streak').textContent = S.streak;
+  const h = new Date().getHours();
+  $('hello').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Hello' : 'Good evening') + ', Donghyun 👋';
+  renderWrite(); renderExpr();
+  $('sound-btn').classList.toggle('hidden', !CAN_SPEAK);
+  ['build', 'words', 'choice', 'sound'].forEach(k => { $('m-' + k).innerHTML = meter(ITEMS.filter(x => x.kind === k)); });
+  $('m-travel').innerHTML = meter(travelItems());
+  $('lesson-title').textContent = `Lesson ${LESSON.n}: ${LESSON.title}`;
+  $('lesson-desc').textContent = LESSON.desc;
+  $('m-lesson').innerHTML = meter(lessonItems());
+  const due = Math.min(dueCards().length, MAX_REVIEWS), nw = Math.min(newLeft(), newCards().length);
+  const rb = $('review-btn');
+  if (due + nw > 0) {
+    rb.innerHTML = `📅&nbsp; Today's practice · ${due} review · ${nw} new`;
+    const missed = S.lastDay ? daysBetween(S.lastDay, day()) - 1 : 0;
+    $('review-sub').textContent = (missed > 0 && due ? `You missed ${missed} day${missed > 1 ? 's' : ''}, no problem! ` : '') + 'About ' + Math.max(2, Math.round((due + nw) * 0.35)) + ' minutes.';
+  } else {
+    const next = Object.values(S.srs).map(c => c.due).sort()[0];
+    rb.innerHTML = '✅&nbsp; All done for today!';
+    $('review-sub').textContent = next ? `Next practice: ${next === addDays(day(), 1) ? 'tomorrow' : next}. Extra practice below if you like.` : '';
+  }
+  renderCal();
+  const n = S.mistakes.length;
+  $('mistakes-btn').classList.toggle('hidden', n === 0);
+  $('m-mistakes').textContent = n;
+}
+
+function renderCal() {
+  const t = new Date(), dow = (t.getDay() + 6) % 7, cells = [];
+  const start = new Date(t.getFullYear(), t.getMonth(), t.getDate() - dow - 7 * 15);
+  for (let i = 0; i < 112; i++) {
+    const ds = day(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+    const n = (S.days[ds] || {}).n || 0;
+    const lv = n === 0 ? 0 : n < 10 ? 1 : n < 25 ? 2 : 3;
+    const cls = [ds > day() ? 'future' : 'l' + lv, ds === day() ? 'today' : ''].join(' ');
+    cells.push(`<i class="${cls}" title="${ds}: ${n} answers"></i>`);
+  }
+  $('cal').innerHTML = cells.join('');
+  const td = S.days[day()];
+  $('cal-today').textContent = td ? `Today: ${td.n} answers · ${Math.round(td.ok / td.n * 100)}% right` : 'Today: not yet';
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null, srs: {}, days: {}, newDay: { d: null, n: 0 }, writing: S.writing || {},
+        outbox: S.outbox, dv: S.dv, srsInit: true }; touch(); save(); renderHome();
+}
+
+function lessonItems() { return ITEMS.filter(x => x.l === LESSON.n && usable(x)); }
+function travelItems() { return ITEMS.filter(x => x.tr); }
+
+
+/* ---------- expression of the day ---------- */
+const EXPR = ITEMS.filter(x => x.e);
+function todaysExpr() { const n = daysBetween('2026-12-26', day()); return EXPR[((n % EXPR.length) + EXPR.length) % EXPR.length]; }
+function renderExpr() {
+  const x = todaysExpr();
+  $('expr-card').innerHTML = `
+    <p class="wp">${esc(x.e)}</p><p class="ko">${esc(x.ko)}</p>
+    <p class="explain">“${esc(x.s)}”</p><p class="use" style="margin-top:8px">${esc(x.tip)}</p>
+    <div class="write-row"><button class="ghost" onclick="say(todaysExpr().s)">🔊 Listen</button><button class="ghost" onclick="startOne(todaysExpr())">🧩 Try it</button></div>`;
+}
+function startOne(it) {
+  R = { mode: 'expr', queue: [it], base: 1, i: 0, results: [], wrongLog: [], retried: new Set(), answered: false, graded: new Set(), re: {}, pending: null };
+  show('quiz'); render();
+}
+
+/* ---------- today's 3 sentences ---------- */
+function todaysPrompt() { const n = daysBetween('2026-12-26', day()); return WRITE_PROMPTS[((n % WRITE_PROMPTS.length) + WRITE_PROMPTS.length) % WRITE_PROMPTS.length]; }
+function renderWrite() {
+  const p = todaysPrompt(), w = (S.writing || {})[day()] || {};
+  $('write-card').innerHTML = `
+    <p class="wp">${esc(p.p)}</p>
+    <p class="use">Try to use: ${p.use.map(u => `<b>${esc(u)}</b>`).join(' · ')}</p>
+    <textarea id="wtxt" placeholder="Write 3–5 sentences…" oninput="saveWrite(false)">${esc(w.t || '')}</textarea>
+    <div class="write-row"><button class="ghost" onclick="copyWrite()">📋 Copy</button><button class="start" onclick="saveWrite(true)">${w.sent ? '✓ Sent to Lewis' : 'Send to Lewis'}</button></div>
+    <p class="write-st" id="wst">${w.sent ? 'Lewis will look at it before your next lesson.' : 'Lewis checks these in detail with you in the next lesson.'}</p>`;
+}
+function saveWrite(send) {
+  const t = $('wtxt').value.trim(); S.writing = S.writing || {};
+  const w = S.writing[day()] = Object.assign(S.writing[day()] || {}, { t, p: todaysPrompt().p });
+  if (send && t) {
+    if (!S.dv) S.dv = Math.random().toString(36).slice(2, 10);
+    const ts = Date.now(), parts = t.match(/[\s\S]{1,150}/g) || [];
+    parts.forEach((a, i) => S.outbox.push({ d: day(), ts: ts + i, id: 'wr' + (i + 1) + '/' + parts.length, k: 'write', m: 'write', ok: true, a, dv: S.dv }));
+    w.sent = true; flushSoon();
+    if (S.lastDay !== day()) { S.streak = S.lastDay === day(new Date(Date.now() - 864e5)) ? S.streak + 1 : 1; S.lastDay = day(); $('streak').textContent = S.streak; }
+    renderWrite();
+  }
+  touch(); save();
+}
+function copyWrite() {
+  const t = $('wtxt').value.trim(); if (!t) return;
+  const done = () => { $('wst').textContent = 'Copied!'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(todaysPrompt().p + '\n\n' + t).then(done, () => {}); else { $('wtxt').select(); document.execCommand('copy'); done(); }
+}
+
+/* ---------- round ---------- */
+let R = null;
+function pick(list, n) { return shuffle(list).sort((a, b) => (S.right[a.id] ? 1 : 0) - (S.right[b.id] ? 1 : 0)).slice(0, n); }
+function mix(list, nb, nc, nw) {
+  const q = [...pick(list.filter(x => x.kind === 'build'), nb), ...pick(list.filter(x => x.kind === 'choice'), nc), ...pick(list.filter(x => x.kind === 'words'), nw)];
+  while (q.length < nb + nc + nw && q.length < list.length) q.push(pick(list.filter(x => !q.includes(x)), 1)[0]);
+  return shuffle(q);
+}
+
+function start(mode) {
+  let q;
+  if (mode === 'mistakes') q = shuffle(S.mistakes.map(id => byId[id]).filter(Boolean)).slice(0, 10);
+  else if (mode === 'mixed') {
+    const mist = shuffle(S.mistakes.map(id => byId[id]).filter(Boolean)).slice(0, 2);
+    q = shuffle([...mist, ...mix(ITEMS.filter(x => usable(x) && !mist.includes(x)), 3, 2, 3), ...pick(ITEMS.filter(x => x.kind === 'sound' && usable(x) && !mist.includes(x)), 2)]).slice(0, 10);
+  } else if (mode === 'lesson') q = mix(lessonItems(), 4, 3, 3);
+  else if (mode === 'travel') q = mix(travelItems(), 4, 3, 3);
+  else if (mode === 'review') {
+    q = [...shuffle(dueCards().slice(0, MAX_REVIEWS)), ...newCards().slice(0, newLeft())];
+    if (!q.length) return start('mixed');
+  } else q = pick(ITEMS.filter(x => x.kind === mode), 10);
+  q = q.filter(usable);
+  if (!q.length) return mode === 'mixed' ? goHome() : start('mixed');
+  R = { mode, queue: q, base: q.length, i: 0, results: [], wrongLog: [], retried: new Set(), answered: false,
+        graded: new Set(), re: {}, pending: null };
+  show('quiz');
+  render();
+}
+
+function renderDots() {
+  const d = $('dots'); d.innerHTML = '';
+  for (let k = 0; k < R.base; k++) {
+    const i = document.createElement('i');
+    const r = R.results[k];
+    i.className = r === true ? 'ok' : r === false ? 'bad' : k === Math.min(R.i, R.base - 1) && R.i < R.base ? 'now' : '';
+    d.appendChild(i);
+  }
+  $('count').textContent = R.i >= R.base ? 'Second try ↻' : `${R.i + 1} / ${R.base}`;
+}
+
+function render() {
+  R.answered = false;
+  renderDots();
+  const it = R.queue[R.i];
+  it.kind === 'build' ? renderBuild(it) : it.kind === 'words' ? renderWord(it) : it.kind === 'sound' ? renderSound(it) : renderChoice(it);
+}
+
+/* ---------- grammar (choice) ---------- */
+function sentenceHTML(it, filled, highlight) {
+  let s = esc(it.s);
+  if (highlight && it.clue) { const c = esc(it.clue); s = s.replace(c, `<mark class="clue">${c}</mark>`); }
+  s = s.replace(/___/g, () => filled ? `<span class="fill">${esc(filled)}</span>` : '<span class="blank">&nbsp;</span>');
+  if (!filled && it.v) s += ` <span class="verb-hint">(${esc(it.v)})</span>`;
+  return s;
+}
+function plain(it, ans) { return it.s.replace(/___/g, ans); }
+
+function renderChoice(it) {
+  const opts = shuffle([it.a, ...it.o]);
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">🎯 Small fixes</span>
+        <button class="listen" aria-label="Listen" onclick="R.answered && sayCur()">🔊</button></div>
+      <p class="sentence" id="sent">${sentenceHTML(it)}</p>
+    </div>
+    <div class="opts" id="opts">
+      ${opts.map((o, k) => `<button class="opt" data-o="${esc(o)}" onclick="answer(this)"><span class="k">${k + 1}</span><span>${esc(o)}</span><span class="m"></span></button>`).join('')}
+    </div>
+    <div id="fb"></div>`;
+}
+
+function markOpts(btn, right) {
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.o === right) { b.classList.add('right'); b.querySelector('.m').textContent = '✓'; }
+    else if (b === btn) { b.classList.add('wrong'); b.querySelector('.m').textContent = '✗'; }
+    else b.classList.add('dim');
+  });
+}
+
+function answer(btn) {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i], chosen = btn.dataset.o, ok = chosen === it.a;
+  markOpts(btn, it.a);
+  $('sent').innerHTML = sentenceHTML(it, it.a, true);
+  record(it, ok, chosen, it.a);
+  tone(ok);
+  const why = !ok && it.why && it.why[chosen];
+  const gr = '';
+  $('fb').innerHTML = ok ? `
+    <div class="fb ok">
+      <h3>✓ ${praise()}</h3>
+      ${gr}
+      <p class="explain">${esc(it.rule)}</p>
+      <span class="formula">${esc(it.f)}</span>
+      ${nextBtn()}
+    </div>` : `
+    <div class="fb bad">
+      <h3>✗ Not quite. Here's why</h3>
+      <div class="compare">
+        <div class="you"><small>You chose</small><s>${esc(chosen)}</s></div>
+        <div class="right"><small>Correct</small><b>${esc(it.a)}</b></div>
+      </div>
+      ${gr}
+      ${why ? `<p class="explain"><span class="label">Why not “${esc(chosen)}”?</span>${esc(why)}</p>` : ''}
+      <p class="explain"><span class="label">The rule</span>${esc(it.rule)}</p>
+      <span class="formula">${esc(it.f)}</span>
+      ${retryNote()}
+      ${nextBtn()}
+    </div>`;
+  focusNext();
+}
+
+/* ---------- build the sentence (word tiles) ---------- */
+function splitS(s) { const m = s.match(/^(.*?)([.?!])$/); return m ? { words: m[1].split(' '), end: m[2] } : { words: s.split(' '), end: '' }; }
+const normS = s => norm(s).replace(/[.?!,]/g, '').replace(/\s+/g, ' ').trim();
+
+function renderBuild(it) {
+  const { words, end } = splitS(it.s);
+  let order;
+  do { order = shuffle([...words, ...(it.x || [])]); } while (words.length > 2 && order.slice(0, words.length).join(' ') === words.join(' '));
+  R.tiles = order.map(w => ({ w, used: false }));
+  R.built = []; R.end = end;
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">🧩 Say it better</span>
+        <button class="listen" aria-label="Listen" onclick="R.answered && sayCur()">🔊</button></div>
+      <p class="gr-prompt">💬 ${esc(it.g)}</p>
+      <div class="answer-line" id="line"></div>
+      <div class="tiles" id="tiles"></div>
+      ${it.x && it.x.length ? `<p class="hint-x">⚠️ One word is extra. Don't use it!</p>` : ''}
+      <div class="build-btns" id="bbtns"><button class="ghost" onclick="clearBuild()">↺ Clear</button><button class="start" id="chk" onclick="checkBuild()" disabled>Check</button></div>
+    </div>
+    <div id="fb"></div>`;
+  drawBuild();
+}
+function drawBuild() {
+  $('line').innerHTML = R.built.length
+    ? R.built.map((t, j) => `<button class="tile in" onclick="unpick(${j})">${esc(t.w)}${j === R.built.length - 1 ? esc(R.end) : ''}</button>`).join('')
+    : '<span class="line-ph">Tap the words in the right order 👇</span>';
+  $('tiles').innerHTML = R.tiles.map((t, k) => `<button class="tile${t.used ? ' used' : ''}" onclick="pickTile(${k})" ${t.used ? 'disabled' : ''}>${esc(t.w)}</button>`).join('');
+  $('chk').disabled = !R.built.length;
+}
+function pickTile(k) { if (R.answered) return; const t = R.tiles[k]; if (t.used) return; t.used = true; R.built.push(t); drawBuild(); }
+function unpick(j) { if (R.answered) return; const t = R.built.splice(j, 1)[0]; t.used = false; drawBuild(); }
+function clearBuild() { if (R.answered) return; R.tiles.forEach(t => t.used = false); R.built = []; drawBuild(); }
+
+function checkBuild() {
+  if (R.answered || !R.built.length) return;
+  R.answered = true;
+  const it = R.queue[R.i];
+  const yours = R.built.map(t => t.w).join(' ') + R.end;
+  const ok = [it.s, ...(it.alt || [])].map(normS).includes(normS(yours));
+  const target = splitS(it.s).words.map(normS);
+  $('line').innerHTML = R.built.map((t, j) => `<span class="tile ${ok || normS(t.w) === target[j] ? 'good' : 'badw'}">${esc(t.w)}${j === R.built.length - 1 ? esc(R.end) : ''}</span>`).join('');
+  $('tiles').classList.add('hidden'); $('bbtns').classList.add('hidden');
+  const hx = document.querySelector('.hint-x'); if (hx) hx.classList.add('hidden');
+  record(it, ok, yours, it.s);
+  tone(ok);
+  if (ok) say(yours);
+  $('fb').innerHTML = ok ? `
+    <div class="fb ok">
+      <h3>✓ ${praise()}</h3>
+      <p class="explain"><b>${esc(yours)}</b></p>
+      ${it.ko ? `<p class="ko">🇰🇷 ${esc(it.ko)}</p>` : ''}${it.tip ? `<p class="explain">${esc(it.tip)}</p>` : ''}
+      <p class="say-row"><button class="say-btn" onclick="sayCur()">🔊 Listen again</button></p>
+      ${nextBtn()}
+    </div>` : `
+    <div class="fb bad">
+      <h3>✗ Almost! Look at the order</h3>
+      <div class="compare">
+        <div class="you"><small>You wrote</small><span>${esc(yours)}</span></div>
+        <div class="right"><small>Correct</small><b>${esc(it.s)}</b></div>
+      </div>
+      ${it.ko ? `<p class="ko">🇰🇷 ${esc(it.ko)}</p>` : ''}${it.tip ? `<p class="explain"><span class="label">Tip</span>${esc(it.tip)}</p>` : ''}
+      <p class="say-row"><button class="say-btn" onclick="sayCur()">🔊 Listen</button></p>
+      ${retryNote()}
+      ${nextBtn()}
+    </div>`;
+  focusNext();
+}
+
+/* ---------- words (word ↔ meaning; Korean appears after answering) ---------- */
+// Questions use a short definition: sentences that contain the word itself would give the answer away
+function ask(x) {
+  const keys = x.word.toLowerCase().replace(/[^a-z' ]/g, '').split(' ').filter(w => w.length > 3).map(w => w.slice(0, 5));
+  const parts = x.def.split(/(?<=[.?!)]['’]?\)?)\s+/), keep = parts.filter(t => !keys.some(k => new RegExp('\\b' + k).test(t.toLowerCase())));
+  return (keep.length ? keep : parts.filter((t, i) => !i || !/^['‘]/.test(t))).join(' ');
+}
+// Words too close in meaning to be offered together
+const CLOSE = [['underrated', 'undervalued'], ['unwind', 'wind down', 'get together'], ['wary', 'apprehensive'], ['accomplish', 'competent'], ['rule out', 'play it safe'], ['swap', 'take turns'], ['adapt', 'change your mind'], ['hospitality', 'hospitable', 'wine and dine (someone)'], ['perceive', 'put you in a good light'], ['outstanding', 'optimal'], ['business trip', 'go abroad'], ['appropriate', 'optimal', 'competent'], ['get ahead of', 'preemptively', 'meet a deadline'], ['likewise', "couldn't agree more", 'Fair enough']];
+const tooClose = (a, b) => CLOSE.some(g => g.includes(a.word) && g.includes(b.word));
+function renderWord(it) {
+  const dir = Math.random() < .5 ? 'en' : 'def';
+  const val = x => dir === 'en' ? ask(x) : x.word;
+  const pool = shuffle(WORD_ITEMS.filter(x => x !== it && x.def !== it.def && !tooClose(x, it)));
+  const ds = [...pool.filter(x => x.cat === it.cat), ...pool.filter(x => x.cat !== it.cat)].slice(0, 2);
+  R.wordAns = val(it); R.dir = dir;
+  const opts = shuffle([it, ...ds]).map(val);
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">📖 Words · ${dir === 'en' ? 'What does it mean?' : 'Which word?'}</span>
+        <button class="listen" aria-label="Listen" onclick="(R.dir === 'en' || R.answered) && sayCur()">🔊</button></div>
+      ${dir === 'en'
+        ? `<p class="word-big">${esc(it.word)}</p><p class="word-sub">${esc(it.pos)} · What does it mean?</p>`
+        : `<p class="sentence" style="font-size:19px">${esc(ask(it))}</p><p class="word-sub">Which word or phrase is this?</p>`}
+    </div>
+    <div class="opts" id="opts">
+      ${opts.map((o, k) => `<button class="opt" data-o="${esc(o)}" onclick="answerWord(this)"><span class="k">${k + 1}</span><span>${esc(o)}</span><span class="m"></span></button>`).join('')}
+    </div>
+    <div id="fb"></div>`;
+  if (dir === 'en') setTimeout(() => say(it.word), 250);
+}
+
+function answerWord(btn) {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i], chosen = btn.dataset.o, ok = chosen === R.wordAns;
+  markOpts(btn, R.wordAns);
+  record(it, ok, chosen, R.wordAns);
+  tone(ok);
+  if (R.dir === 'def') say(it.word);
+  const card = `
+      <p class="explain"><b style="font-size:18px">${esc(it.word)}</b> <span class="word-sub">(${esc(it.pos)})</span></p>
+      <p class="explain">${esc(it.def)}</p><p class="ko">🇰🇷 ${esc(it.pt)}</p>`;
+  $('fb').innerHTML = ok ? `<div class="fb ok"><h3>✓ ${praise()}</h3>${card}${nextBtn()}</div>` : `
+    <div class="fb bad"><h3>✗ Not quite</h3>
+      <div class="compare">
+        <div class="you"><small>You chose</small><s>${esc(chosen)}</s></div>
+        <div class="right"><small>Correct</small><b>${esc(R.wordAns)}</b></div>
+      </div>${card}${retryNote()}${nextBtn()}</div>`;
+  focusNext();
+}
+
+/* ---------- sounds: which word do you hear? ---------- */
+function renderSound(it) {
+  R.wordAns = it.p[Math.random() * 2 | 0];
+  $('stage').innerHTML = `
+    <div class="card" style="text-align:center">
+      <div class="card-top"><span class="tag">👂 Sounds · Which word do you hear?</span></div>
+      <button class="big-listen" aria-label="Play the word" onclick="sayCur()">🔊</button>
+      <p class="word-sub">Tap to hear it again</p>
+    </div>
+    <div class="opts" id="opts">
+      ${it.p.map((o, k) => `<button class="opt" data-o="${esc(o)}" onclick="answerSound(this)"><span class="k">${k + 1}</span><span>${esc(o)}</span><span class="m"></span></button>`).join('')}
+    </div>
+    <div id="fb"><p class="foot" style="margin-top:16px"><button onclick="skipItem()">I can't listen now: skip</button></p></div>`;
+  setTimeout(sayCur, 250);
+}
+function answerSound(btn) {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i], chosen = btn.dataset.o, ok = chosen === R.wordAns;
+  markOpts(btn, R.wordAns);
+  record(it, ok, chosen, R.wordAns);
+  tone(ok);
+  $('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><h3>${ok ? '✓ ' + praise() : '✗ It was “' + esc(R.wordAns) + '”'}</h3>
+    <p class="explain">${esc(it.tip)}</p>
+    <p class="explain">Now say both words out loud:</p>
+    <p class="say-row">${it.p.map(w => `<button class="say-btn" onclick="say('${w}')">🔊 ${w}</button>`).join(' ')}</p>
+    ${ok ? '' : retryNote()}${nextBtn()}</div>`;
+  focusNext();
+}
+function skipItem() {
+  if (R.answered) return;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  R.queue.splice(R.i, 1); if (R.i < R.base) R.base--;
+  if (R.i < R.queue.length) render(); else if (R.base) results(); else goHome();
+}
+
+/* ---------- shared ---------- */
+const norm = s => String(s).trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
+const PRAISE = ['Correct!', 'Perfect!', 'Exactly!', 'Well done!', 'Bravo!', 'Brilliant!', 'Spot on!'];
+const praise = () => PRAISE[Math.random() * PRAISE.length | 0];
+const nextBtn = () => {
+  if (R.pending) {
+    const iv = ivlFor(S.srs[R.pending.it.id]);
+    return `<p class="grade-q">How easy was it? (it comes back in…)</p><div class="grades">
+      <button class="hard" onclick="grade('hard')">Hard<small>${fmtIvl(iv.hard)}</small></button>
+      <button class="good" id="next" onclick="grade('good')">Good<small>${fmtIvl(iv.good)}</small></button>
+      <button class="easy" onclick="grade('easy')">Easy<small>${fmtIvl(iv.easy)}</small></button></div>`;
+  }
+  return `<button class="next" id="next" onclick="next()">${R.i + 1 >= R.queue.length ? 'See my results' : 'Continue →'}</button>`;
+};
+function grade(g) {
+  const p = R.pending; if (!p) return next();
+  R.pending = null; R.graded.add(p.it.id);
+  logEvent(p.it, true, p.yours, g, applyGrade(p.it.id, g));
+  next();
+}
+const retryNote = () => R.justQueued ? `<p class="again-note">↻ This one will come back at the end.</p>` : '';
+function focusNext() { setTimeout(() => { const n = $('next'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 80); }
+
+function record(it, ok, yours, right) {
+  R.justQueued = false;
+  if (R.i < R.base) R.results[R.i] = ok;
+  S.seen[it.id] = (S.seen[it.id] || 0) + 1;
+  if (ok) {
+    S.right[it.id] = true;
+    if (R.i < R.base) S.mistakes = S.mistakes.filter(x => x !== it.id);
+  } else {
+    delete S.right[it.id];
+    if (!S.mistakes.includes(it.id)) S.mistakes.push(it.id);
+    if (R.i < R.base) R.wrongLog.push({ it, yours, right });
+    if (R.mode === 'review') {
+      R.re[it.id] = (R.re[it.id] || 0) + 1;
+      if (R.re[it.id] <= 3) { R.queue.push(it); R.justQueued = true; }
+    } else if (!R.retried.has(it.id)) { R.retried.add(it.id); R.queue.push(it); R.justQueued = true; }
+  }
+  logDay(ok);
+  R.pending = null;
+  if (R.mode === 'review' && !R.graded.has(it.id)) {
+    if (ok) R.pending = { it, yours };
+    else { R.graded.add(it.id); logEvent(it, false, yours, 'again', applyGrade(it.id, 'again')); }
+  } else logEvent(it, ok, yours);
+  if (S.lastDay !== day()) { S.streak = S.lastDay === day(new Date(Date.now() - 864e5)) ? S.streak + 1 : 1; S.lastDay = day(); }
+  $('streak').textContent = S.streak;
+  touch(); save();
+  renderDots();
+}
+
+function next() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (R.i + 1 < R.queue.length) { R.i++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else results();
+}
+
+function results() {
+  const score = R.results.filter(x => x).length, n = R.base;
+  const msg = score === n ? ['Perfect round! 🎉', 'Everything was right.']
+            : score >= n * .7 ? ['Great work! 💪', 'Just a few to learn. Look at them below.']
+            : ['Good practice 🙂', 'These are exactly the ones to learn. Read them below.'];
+  if (R.mode === 'review') {
+    const tm = addDays(day(), 1), dueTm = Object.values(S.srs).filter(c => c.due <= tm).length;
+    msg[0] = 'Today\'s practice is done ✅';
+    msg[1] = `${score}/${n} right the first time. Tomorrow: about ${dueTm} reviews + new ones. See you tomorrow!`;
+  }
+  const line = w => w.it.kind === 'sound' ? `<b>${esc(w.right)}</b><p>You chose: <s>${esc(w.yours)}</s>. ${esc(w.it.tip)}</p>` : w.it.kind === 'build' ? `<b>${esc(w.it.s)}</b><p>You wrote: <s>${esc(w.yours)}</s></p>`
+    : w.it.kind === 'words' ? `<b>${esc(w.it.word)}</b> ${esc(w.it.pt)}<p>${esc(w.it.def)}</p>`
+    : `${esc(plain(w.it, w.it.a)).replace(esc(w.it.a), `<b>${esc(w.it.a)}</b>`)}<p>Not “${esc(w.yours)}”. ${esc(w.it.rule)}</p>`;
+  $('results').innerHTML = `
+    <div class="card result-hero">
+      <div class="big">${score}/${n}</div>
+      <h2>${msg[0]}</h2><p>${msg[1]}</p>
+    </div>
+    ${R.wrongLog.length ? `<div class="section-title">Learn these</div><div class="review">${R.wrongLog.map(w => `<div class="item">${line(w)}</div>`).join('')}</div>` : ''}
+    <div class="row">
+      ${S.mistakes.length ? `<button class="start" onclick="start('mistakes')">🎯 Practise my mistakes (${S.mistakes.length})</button>` : ''}
+      <button class="${S.mistakes.length ? 'ghost' : 'start'}" onclick="start('${R.mode === 'mistakes' || R.mode === 'review' || R.mode === 'expr' ? 'mixed' : R.mode}')">▶ ${R.mode === 'review' ? 'Extra practice: 10 more' : 'Another 10'}</button>
+      <button class="ghost" onclick="goHome()">Home</button>
+    </div>`;
+  show('results');
+  if (score >= n * .7) confetti();
+}
+
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#245c46', '#d9a441', '#1d4f91', '#ffffff', '#e4f1ea'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = cols[i % cols.length];
+    p.style.animationDelay = Math.random() * .5 + 's';
+    p.style.animationDuration = 1.2 + Math.random() * .9 + 's';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 2600);
+}
+
+document.addEventListener('keydown', e => {
+  if (!R || $('quiz').classList.contains('hidden')) return;
+  const it = R.queue[R.i];
+  if (!R.answered && /^[1-3]$/.test(e.key) && it.kind !== 'build') {
+    const b = document.querySelectorAll('.opt')[+e.key - 1]; if (b) b.click();
+  } else if (!R.answered && e.key === 'Enter' && it.kind === 'build') { e.preventDefault(); checkBuild();
+  } else if (!R.answered && e.key === 'Backspace' && it.kind === 'build' && R.built.length) { e.preventDefault(); unpick(R.built.length - 1);
+  } else if (R.answered && R.pending && /^[1-3]$/.test(e.key)) { grade(['hard', 'good', 'easy'][+e.key - 1]);
+  } else if (R.answered && e.key === 'Enter' && document.activeElement.id !== 'next') { e.preventDefault(); R.pending ? grade('good') : next(); }
+});
+
+load();
+initSrs();
+flushSoon();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+renderHome();
+</script>
+</body>
+</html>
