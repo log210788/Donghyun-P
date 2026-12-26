@@ -12,3 +12,4 @@ Lesson transcripts with hover translations (Korean), CEFR level and pronunciatio
 | 04 | 23 Dec 2026 (morning) | Wine, cava, daiquiris, hosting clients |
 | 05 | 23 Dec 2026 (evening) | Allotments, limoncello, green plum syrup, home cooking |
 | 06 | 25 Dec 2026 | Sherry, bitters, casks and the angel's share, sharing culture with clients |
+| 07 | 26 Dec 2026 | Singapore FinTech Festival, AI, battleships listening game (dough / though), running a restaurant near Ninh Binh |
